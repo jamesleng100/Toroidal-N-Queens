@@ -1,0 +1,30 @@
+m=2 atom weight=-3 recurrence=-3
+m=3 atom weight=48 recurrence=48
+m=4 atom weight=24 recurrence=-408
+m=5 atom weight=-2880 recurrence=31680
+m=6 atom weight=-6240 recurrence=-269760
+m=7 atom weight=1295280 recurrence=50888880
+m=8 atom weight=3286080 recurrence=-439387200
+m=9 atom weight=-710760960 recurrence=154115619840
+m=10 atom weight=-4395202560 recurrence=-1343579892480
+m=11 atom weight=656631360000 recurrence=757415372313600
+m=12 atom weight=10472092646400 recurrence=-6651794788531200
+K1 1 3 68 2248 87180 3702546
+K2 -1 -6 -145 -4904 -192472 -8233900
+K3 2 18 462 15990 635424
+m=2 leading=-3 divided by m! gives -3/2
+m=3 leading=48 divided by m! gives 8
+m=4 leading=-408 divided by m! gives -17
+m=5 leading=31680 divided by m! gives 264
+m=6 leading=-269760 divided by m! gives -1124/3
+m=7 leading=50888880 divided by m! gives 10097
+m=8 leading=-439387200 divided by m! gives -21795/2
+m=9 leading=154115619840 divided by m! gives 1274104/3
+m=10 leading=-1343579892480 divided by m! gives -1851273/5
+m=11 leading=757415372313600 divided by m! gives 18974852
+m=12 leading=-6651794788531200 divided by m! gives -41660371/3
+Combined contribution to order five 15264185/3
+p=5 L9=154540915200 L10=-1342592858880 shifts=425295360,987033600
+p=7 L9=154129167360 L10=-1343579892480 shifts=13547520,0
+p=11 L9=154115619840 L10=-1343579892480 shifts=0,0
+p=13 L9=154115619840 L10=-1343579892480 shifts=0,0

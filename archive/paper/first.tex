@@ -1,0 +1,19 @@
+To get the next term, define the cross of a cell to be the union of the four lines through it, of size $4n-3$. Two nonattacking centers have crosses meeting in exactly 12 points. Two lines in distinct directions, one from each center, give a unique intersection. A repeated intersection would have to be a center, which would force an attack. Thus
+\begin{equation}\label{eq:H23}
+ H_2=(1-u)(1-3u),\qquad H_3=H_2(1-8u+18u^2).
+\end{equation}
+For three nonattacking centers the number of choices for a fourth cell is $n^2-12n+45-I$, where $I$ is the size of the triple intersection of their crosses. Sum $I$ by fixing the common point in $n^2$ ways and the distinct directions to the three ordered centers in 24 ways. The directions are unique for each incidence. Translate the common point to zero. The map $(x,y)\mapsto(x-y,x+y)$ cycles the directions, so by this map and reordering the centers we can use
+\[
+ (a,0),\qquad(0,b),\qquad(c,c).
+\]
+The conditions are $a\ne0$, $b\notin\{0,a,-a\}$ and $c\notin\{0,a,a/2,b,b/2\}$. The last forbidden set has size five except when $b=2a$ or $b=a/2$, when it has size four. These two cases are distinct and both allowed since two and three are units. The number for each fixed incidence point and direction assignment is therefore $(n-1)((n-3)(n-5)+2)$. Dividing the total by $n^8$ gives
+\begin{equation}\label{eq:H4}
+ H_4=H_3(1-12u+45u^2)-24u^3(1-u)(1-8u+17u^2).
+\end{equation}
+
+Substituting into \eqref{eq:W} gives $C_3=W_3=48u+O(u^2)$ and $W_4=27-480u+O(u^2)$. Hence $C_4=W_4-3W_2^2=-408u+O(u^2)$. Put $g(t)=\e^{-3t^2/2}$. By \eqref{eq:series} the coefficient of $u$ after dividing by $g(t)$ is
+\[
+ P_1(t)=2t^2+8t^3-17t^4+\frac{3t^2g''(t)}{2g(t)}
+       =-\frac52t^2+8t^3-\frac72t^4.
+\]
+In particular $P_1(1)=2$.

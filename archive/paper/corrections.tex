@@ -1,0 +1,81 @@
+\section{The first coefficients}\label{sec:corrections}
+
+\subsection{The main term and the first correction}
+At order zero \eqref{eq:series} gives $\exp(-3t^2/2)$ from $C_2=-3+O(u)$. The $-3$ can be seen directly in \eqref{eq:connected}. A pair of rows tied in at least three columns has a leading contribution of $(-1)^j$ if $j$ columns are tied. Indeed the $\nu$-probability is $n^{-2}$ and the terms using $\nu_0$ have probability $n^{-j}$. There are four choices with $j=3$ and one with $j=4$. With fewer ties the signed integral vanishes.
+
+\input{first}
+Together with \eqref{eq:R}, \eqref{eq:reduction} and \eqref{eq:localb} this proves \cref{th:queens,th:abelian}. The ordinary Fourier balls in \cref{sec:intro} have total contribution $n^2$ times \eqref{eq:localb}, since translation of a frequency pair by constants changes none of the four coefficients in \eqref{eq:fourier}.
+
+\subsection{The first dependence on the order}
+Write $g_p=|G[p]|$. The only possible arithmetic terms at ordinary degree three come from $C_m$ with $m\le6$, by \eqref{eq:filtration}. In \cref{sec:wheel} we show directly that the part with nontrivial $A$ in \eqref{eq:smith}, through degree nine, is
+\[
+ H_5^{\rm ar}=240g_5u^8,\qquad
+ H_6^{\rm ar}\equiv1440g_5u^8-28800g_5u^9\pmod{u^{10}}.
+\]
+The corresponding parts of $H_0,\ldots,H_4$ vanish. In $u^6W_6$ we subtract $6(1-5u)^4 H_5^{\rm ar}$ from $H_6^{\rm ar}$, canceling both degrees eight and nine. Therefore the sole arithmetic term in $W_2,\ldots,W_6$ through ordinary degree three is $240g_5u^3$ in $W_5$. It is unchanged in $C_5$ and cannot affect $C_6$, as $C_1=0$. In \eqref{eq:Pj} we get a contribution $2\gcd(n,5)t^5$ to $P_{3,n}$ on cyclic boards. This proves, independently of numerical evaluations of the higher coefficients, that
+\begin{equation}\label{eq:a3}
+ a_2(n)=a_2,\qquad a_3(n)=c+2\gcd(n,5)
+\end{equation}
+for rational constants $a_2,c$. In particular the first two corrections are independent of the factorization and the third takes two values differing by eight on the subsequences $5^k$ and $7^k$.
+
+For general $G$, the same $240g_5u^3$ term can have size of order $u^2$. In \cref{sec:wheel} we verify that the degree-ten arithmetic terms for $H_6$ have $w(A)\le1$, so these are $O(u^3)$ after division by $u^6$. By \eqref{eq:series} the uniform second-order formula is
+\begin{equation}\label{eq:noncyclic2}
+ \frac{R(G)}{n^2|\calB(G)|}
+ =\e^{-3/2}\left(1+2u+\big(a_2+2g_5/n\big)u^2+O(u^3)\right).
+\end{equation}
+Thus the coefficient at this precision is shifted by two for elementary abelian groups of exponent five.
+
+
+\subsection{A small finite calculation for the second correction}
+The following calculation gives $a_2=-19/6$. We include explicit finite sums for the numerical inputs. They use only two prime boards, of orders 11 and 13, and are implemented in \code{experiments/interpolate.py}.
+
+Let $H_m^*$ be $H_m$ with all arithmetic factors set to one. Since the odd part of the lattice index is at most $F_*(\floor{r/2})$ and $r\le10$ for $m\le6$, the index has no prime factor larger than seven in this range. Thus $H_m^*$ evaluated at $u=1/n$ gives the actual probability when $n=1,11,13$. Consider the polynomial
+\[
+ Q_m(x)=x^{2m-2}H_m^*(1/x).
+\]
+For $m=5,6$ the coefficients of $H_m^*$ through degree $m+1$ are determined by smaller $H_i^*$. Indeed \eqref{eq:filtration} gives $C_5,C_6=O(u^2)$ formally, and the exponential formula gives, modulo $u^2$,
+\[
+ W_5\equiv 10C_2 C_3,\qquad
+ W_6\equiv 15C_2 C_4+10C_3^2+15C_2^3.
+\]
+Now apply \eqref{eq:W} successively. This leaves only a polynomial of degree $m-4$ in $Q_m$ to determine. Use $Q_m(1)=0$ and the following data for $Q_m(11)$ and $Q_m(13)$.
+
+By translation fix the first cell at zero. For a prime order the second point can be scaled to $(1,j)$ with $j\notin\{0,1,-1\}$. Reflecting, interchanging coordinates and passing to sum and difference gives the orbit of slopes
+$\{\pm j,\pm j^{-1},\pm(1-j)/(1+j),\pm(1+j)/(1-j)\}$. For each representative $j$ form the list $P$ of points attacking neither of the fixed points, in lexicographic order. Let $E_i$ be the set of later indices compatible with the $i$th point in $P$. The following are the triangle and four-clique counts on that list.
+\[
+ \begin{array}{ccrrrr}
+ \toprule
+ n&j&\text{orbit size }d& |P| & T_3 & T_4\\
+ \midrule
+ 11&2&8&51&4704&11076\\
+ 13&2&8&83&27576&151658\\
+ 13&5&2&83&27721&153728\\
+ \bottomrule
+ \end{array}
+\]
+
+For clarity the sums yielding the entries and the interpolation values are
+\begin{align*}
+ T_3&=\sum_i\sum_{h\in E_i}|E_i\cap E_h|,
+ & T_4&=\sum_i\sum_{h\in E_i}\sum_{l\in E_i\cap E_h}|E_i\cap E_h\cap E_l|,\\
+ Q_m(n)&=(n-1)(m-2)!\sum_{j\ \mathrm{reps}}d\,T_{m-2}.
+\end{align*}
+The normalization by translation has already divided the labelled count by $n^2$. Substituting into \eqref{eq:W} and taking the connected logarithm gives
+\[
+ \begin{array}{c|rrr}
+ m &[u^0]C_m&[u^1]C_m&[u^2]C_m\\
+ \midrule
+ 2&-3&4&-1\\
+ 3&0&48&-240\\
+ 4&0&-408&2334\\
+ 5&0&0&31680\\
+ 6&0&0&-269760
+ \end{array}
+\]
+These coefficients apply on all cyclic boards by \eqref{eq:a3} and its proof. By \eqref{eq:series}, using $V_2(m)=\tfrac32\sum_{i=0}^{m-1}i^2+V_1(m)^2/2$, we obtain
+\[
+ P_2(t)=-\tfrac72t^2+32t^3-\tfrac{475}{8}t^4+28t^5
+       +\tfrac{259}{12}t^6-28t^7+\tfrac{49}{8}t^8 .
+\]
+This gives $a_2=P_2(1)=-19/6$. The companion files provide two further computations by line intersections and by inclusion-exclusion over partitions.
+

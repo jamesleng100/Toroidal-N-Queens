@@ -1,0 +1,115 @@
+% A self-contained shorter route to the main result.
+% Compile twice in this directory with pdflatex short.tex.
+\input{preamble}
+\hypersetup{pdftitle={A relative asymptotic for toroidal queens}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\sffamily\small\color{teal} SHORT PROOF \quad $\cdot$ \quad RESEARCH DRAFT \quad $\cdot$ \quad 29 DECEMBER 2026\par}
+\vspace{10pt}
+{\LARGE\bfseries\color{ink} A relative asymptotic for toroidal queens\par}
+\vspace{9pt}
+{\small OpenAI Codex\par}
+\end{center}
+
+\section{The count and its exponential scale}
+Take $G=\Z/n\Z$. A toroidal board is a permutation $f$ of $G$ for which both $x\mapsto f(x)+x$ and $x\mapsto f(x)-x$ are permutations. We count labelled boards. Pólya's criterion says they exist exactly when $(n,6)=1$. Indeed the sum of the residues must be zero by the first condition, forcing odd order. Adding the sums of the squares for the two conditions forces the sum of all squared residues to vanish too, which rules out odd multiples of three by the sum of squares formula. Conversely $f(x)=2x$ works for every remaining order.
+
+\begin{theorem}\label{th:short}
+The number $T(n)$ of such boards satisfies, as $n\to\infty$ through integers coprime to six,
+\[
+ T(n)=\e^{-3/2}n^3\,\frac{(n!)^3}{n^{2n}}
+          \left(1+\frac{2}{n}+O(n^{-2})\right).
+\]
+\end{theorem}
+
+Bowtell and Keevash \cite[Theorem 1.2]{BK} proved $\log T(n)=n\log n-3n+o(n)$. Green's comments on Problem 97 \cite{Green} ask for a relative asymptotic. For one diagonal Eberhard, Manners and Mrazović \cite{EMM} found the correction $\e^{-1/2}$ after a linear symmetry factor. Here an additional quadratic symmetry is essential. We prove the formula above without numerical input. The longer paper \emph{Sharp enumeration of toroidal queens by quadratic localization} studies all orders of the expansion, as well as abelian groups, sparse Fourier supports, uniformity and partial configurations.
+
+Let $S\subseteq G^n$ be the bijections from $[n]=\{1,\ldots,n\}$ to $G$. Use the notation
+\[
+ p=\frac{n!}{n^n},\qquad F=p^{-1}\one_S,\qquad
+ L(x,y)=(x,y,x+y,x-y).
+\]
+Write $L_i$ for the four entries. For uniform independent $a,b$ in $G^n$ put
+\begin{equation}\label{eq:R}
+ R(G)=\E_{a,b} F(a)F(b)F(a+b)F(a-b)=\frac{n^{2n}T(n)}{(n!)^3}.
+\end{equation}
+Indeed the four permutations give an ordered list of the queens, and every board permits $n!$ orderings. Negating the difference column preserves bijectivity. The same identity holds with $T(G)$ on any abelian group, though we need only cyclic boards here.
+
+For four blocks of variables $z_i\in\C^G$ consider the four-linear form
+\[
+ X(z)=\sum_{x,y\in G}\prod_{i=1}^4 z_i(L_i(x,y)).
+\]
+The coefficient containing each variable exactly once counts the ordered boards. Thus
+\begin{equation}\label{eq:extraction}
+ n^{-2n}\left[\prod_{i,x}z_i(x)\right]X(z)^n
+   =\frac{n! T(n)}{n^{2n}}=p^4R(G).
+\end{equation}
+Since $p^4=\e^{-4n+O(\log n)}$, we need control on an exponential scale. We deform a complex Gaussian integral to make the main contribution come from flat maximizers of $X$. The flatness requirement comes from the monomial in the coefficient extraction. Three differences along kernels of the $L_i$ identify all such near-maximizers up to a small error. The remaining terms can be summed using connected equality patterns \cite{HallPaige} and a bound on the coefficients of an arrangement polynomial.
+
+Use $\ang{z}{w}=\sum_j z_j\overline{w_j}$ and counting measure for Euclidean norms. Use probability measure for $L^2$ and averages. Write $e_n(a)=\exp(2\pi\ii a/n)$ and write $\calB(G)$ for the maps from $G\times G$ to the unit circle that are characters in each argument and symmetric under interchange of the arguments.
+
+\input{smooth}
+\input{rigidity}
+
+\section{The local sum}
+Keep $G$ abelian with $(|G|,6)=1$, and use the notation of the preceding sections.
+\input{interpolation}
+For $0\le m\le n$ put $U_m=n^m/(n)_m$, where $(n)_m=n(n-1)\cdots(n-m+1)$. In particular $U_0=1$.
+\input{connected}
+
+\section{A summable bound and evaluation}
+\subsection{Freezing the arithmetic}
+From now on take $G=\Z/n\Z$ with $(n,6)=1$. The probability $H_m$ can be expanded by inclusion-exclusion over individual attacks. An attack equates the labels in one column of two different rows. If a system of these comparisons has rational rank $r$ with nonzero Smith factors $d_1,\ldots,d_r$, its probability is
+\begin{equation}\label{eq:smith}
+ u^r\prod_{i=1}^r\gcd(n,d_i),\qquad u=1/n .
+\end{equation}
+This follows immediately by unimodular row and column operations over the integers, which are invertible over $G$. Since the rows have norm at most two, every nonzero maximal minor has absolute value at most $2^r$. The product of the $d_i$ divides each such minor.
+
+\input{greedy}
+
+For fixed $m$ form $W_m(z;n)$ by \eqref{eq:W} with the frozen polynomials $H_j(z;n)$ and variable $z$ in place of $u$. Then form $C_m(z;n)$ by the formal logarithm. These are initially Laurent polynomials. In fact $C_1(z;n)=0$ and
+\[
+ z^{\ceil{m/2-1}}\ \text{divides}\ C_m(z;n)\qquad(m\ge2).
+\]
+Indeed choose a positive common multiple $M$ of six and all the finitely many Smith factors on at most $m$ points. For sizes $n'=n+kM$ the same polynomials evaluated at $1/n'$ give the actual $C_m$ on those boards. The bound in \cref{lem:connected} forces all lower powers to vanish by taking $k\to\infty$. Exponentiating shows that $W_m(z;n)$ is also a polynomial.
+
+\subsection{Uniform control on shrinking disks}
+\input{disks}
+
+Set $b_0(z;n)=1$. Reduce $\delta$ in \eqref{eq:localb} if necessary to have $\delta<\rho/2$. For $1\le m\le\delta n$, Taylor expansion on $|z|\le\rho/m$ at $z=0$ gives
+\[
+ b_m=b_m(1/n;n)=b_m(0;n)+u b'_m(0;n)+O(4^{-m}m^2u^2)
+\]
+by Cauchy's estimate. The same estimate bounds $b_m(0;n)$ and $b'_m(0;n)$ by $O((1+m)4^{-m})$ for all $m\ge1$. Thus the Taylor errors sum to $O(u^2)$ and the two Taylor coefficients may be summed to infinity at an exponentially small cost.
+
+To evaluate the sums put $D=t\,\diff/\diff t$. The coefficient of $z$ in the denominator product $\prod_{i=0}^{m-1}(1-iz)^{-3}$ is $3m(m-1)/2$. By the formal exponential identity, with all $C_m$ evaluated at $(z;n)$, we have
+\begin{equation}\label{eq:series}
+ \sum_{m\ge0} b_m(z;n)t^m
+ \equiv
+ \left(1+\frac32 zD(D-1)\right)
+ \exp\left(\sum_{a=2}^4 C_a(z;n)\frac{t^a}{a!}\right)
+ \pmod{z^2}.
+\end{equation}
+The divisibility above removes all $a\ge5$. This is an identity coefficientwise in $t$ through the first two powers of $z$. At each of those powers we can therefore evaluate at $t=1$ by absolute convergence. Its constant term in $z$ is $g(t)=\e^{-3t^2/2}$ by the value of $C_2$.
+
+\subsection{The first correction}
+We use $u$ in the following polynomial calculations. All formulas for $H_j$ for $j\le4$ below are independent of $n$ except through $u$. Consequently they hold as polynomial identities with $u$ replaced by $z$, by the same arithmetic progression argument.
+\input{first}
+Hence \eqref{eq:localb} gives $\calC(P_0)/p^4=\e^{-3/2}(1+2/n+O(n^{-2}))$. Using $|\calB(G)|=n$ and \eqref{eq:reduction}, then \eqref{eq:R}, proves \cref{th:short}.\hfill$\square$
+
+\section*{Status}
+This is an AI-generated proof draft. It has received checks by other AI agents. Independent human peer review and formal verification remain outstanding.
+
+\begin{thebibliography}{9}
+\bibitem{BK} C. Bowtell and P. Keevash.
+\emph{The $n$-queens problem}. \arxiv{2109.08083}.
+\bibitem{EMM} S. Eberhard, F. Manners and R. Mrazović.
+\emph{Additive triples of bijections, or the toroidal semiqueens problem}. \arxiv{1510.05987}.
+\bibitem{HallPaige} S. Eberhard, F. Manners and R. Mrazović.
+\emph{An asymptotic for the Hall--Paige conjecture}. \arxiv{2003.01798}.
+\bibitem{Green} B. Green.
+\emph{100 open problems}, Problem 97 and comments, pp.\ 45--46.
+\href{https://people.maths.ox.ac.uk/greenbj/papers/open-problems.pdf}{Author's PDF}.
+\end{thebibliography}
+\end{document}

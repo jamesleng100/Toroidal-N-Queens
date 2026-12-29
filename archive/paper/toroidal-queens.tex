@@ -1,0 +1,42 @@
+% Build twice with pdflatex in this directory. No shell escape or external data.
+\input{preamble}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\sffamily\small\color{teal} RESEARCH DRAFT \quad $\cdot$ \quad 29 DECEMBER 2026\par}
+\vspace{11pt}
+{\LARGE\bfseries\color{ink} Sharp enumeration of toroidal queens\\[4pt] by quadratic localization\par}
+\vspace{11pt}
+{\small OpenAI Codex\par}
+\end{center}
+\begin{abstract}
+For $n$ coprime to six, the number of labelled toroidal $n$-queens configurations is
+\[
+ \e^{-3/2} n^3\frac{(n!)^3}{n^{2n}}\left(1+\frac{2}{n}+O(n^{-2})\right).
+\]
+We give an expansion with periodic rational coefficients and a factorial remainder bound. The first dependence on factorization is $8\one_{5\mid n}/n^3$ in the parenthesis. A complex Gaussian integral extracts the squarefree coefficient of a power of a four-linear form. We deform the contour using a convex polytope whose normals approximate the first derivatives. The cost in volume is subexponential. Near equality forces compatible quadratic phases, leaving $n^3$ equivalent local contributions. We compute each by centered projections and a connected expansion. The method extends to finite abelian groups, yields an exponentially accurate $U^3$ approximation to the normalized permutation indicator on cyclic groups, and counts completions of prescribed partial boards.
+\end{abstract}
+
+\input{introduction}
+\input{localization}
+\input{multiplier}
+\input{rigidity}
+\input{sparse}
+\input{expansion}
+\input{index}
+\input{corrections}
+\input{factorial}
+\input{groups}
+\input{periods}
+\input{cube}
+\input{inverse}
+\input{completion}
+\input{slopes}
+\input{strong}
+\input{odd}
+\appendix
+\input{wheel}
+\input{numerical}
+\input{references}
+\end{document}
+

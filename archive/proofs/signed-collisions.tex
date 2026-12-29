@@ -1,0 +1,56 @@
+\subsection{Removing the pair contribution}
+For fixed labels on $m$ rows form the graph $G_*$ with one edge of color $i$ between each pair of rows agreeing in column $i$. Parallel edges of distinct colors are allowed. For any such graph $D$ write
+\[
+ S(D)=\sum_{F\subseteq E(D)}(-1)^{|F|}
+          \prod_{v}\one_{|T_v(F)|\ge3},
+\]
+where $T_v(F)$ is the set of colors used at $v$. For the empty vertex set the value is one. In the integral for $W_m$ we may replace $I_m$ by $S(G_*)$. In fact inclusion-exclusion gives the sum without the color test, and each fixed set of comparisons involving some vertex in at most two colors integrates to zero there by pair independence. Also
+\begin{equation}\label{eq:S}
+ |S(D)|\le18^m .
+\end{equation}
+Indeed expand each test as $\sum_{J\supseteq T_v(F)}c_{|J|}$ over subsets of the four colors with $(c_0,\ldots,c_4)=(-3,2,-1,0,1)$. For fixed allowed sets $J$ the signed sum over all permitted edge subsets is zero or one. The absolute coefficients sum to 18 per vertex.
+
+Let $S_*(D)$ impose the additional condition that the selected graph has no component of size two. Define $Z_m=n^m\int S_*(G_*)\,\diff\mu^{\otimes m}/m!$. Decomposing the selected graph into its two-vertex components and the remainder gives the formal identity
+\begin{equation}\label{eq:dec}
+ \sum_{m\ge0}\frac{W_m}{m!}t^m
+ =\exp(W_2t^2/2)\sum_{m\ge0}Z_m t^m.
+\end{equation}
+Indeed the integrals multiply on disjoint vertices and choosing $a$ unordered pairs leaves the factor $1/(2^a a!)$ after division by the labelling factorials. Here $Z_0=1$ and $Z_1=Z_2=0$.
+
+\begin{lemma}\label{lem:Z}
+For any fixed $K>0$ and sufficiently small $\delta>0$,
+\[
+ \sum_{5\le m\le\delta n}\e^{Km}|Z_m|=O_K(n^{-2}).
+\]
+\end{lemma}
+
+\begin{proof}
+For $S_*(G_*)$ to be nonzero the full graph must have at least three incident colors at every vertex and all components of size at least three. Expand each $\mu$ into its two laws at a cost $2^m$. In every resulting product law, if a vertex in an exposure order agrees with earlier vertices in $a$ specified columns, the probability cost is at most $(m/n)^{\min(2,a)}$ by pair independence. We need only specify which columns have earlier witnesses, costing at most $16^m$ choices over the order. Denote by $A$ the sum of these capped counts.
+
+We first show $Z_m=O_m(n^{-2})$ for fixed $m\ge5$. For any order and its reverse the two values of $A$ sum to at least $2m$ plus the number of vertices with neighbors on both sides. Every connected component admits an order with at least one such vertex, by taking a path on three vertices. Thus if there are two or more components we can gain at least one per component by choosing its better order.
+
+A connected graph here on at least five vertices has a path on five vertices. Indeed two leaves cannot have the same neighbor since their color sets there would overlap, making them adjacent. If a longest path had just three vertices the graph would be a star. If it had four, say $a,b,c,d$, pick a vertex outside adjacent to the path. It can attach only to $b$ or $c$, say $b$ by symmetry. It has no other neighbor, for an edge to $c$ would insert it into the path and an outside neighbor would extend the path through $b,c,d$. Also $a$ cannot see $c$ or $d$, which would again give a longer path. This gives two leaves at $b$, a contradiction. Ordering along a five-vertex path gives three internal vertices, so the better order has $A\ge m+2$ by integrality. For fixed $m$ sum over all possible orders and bound $S_*$ by the number of edge subsets. This proves the fixed-$m$ assertion.
+
+For growing $m$ we show that, for an absolute $C$ and $m\le n$,
+\begin{equation}\label{eq:uniformz}
+ |Z_m|\le C^m(m/n)^{m/24}\qquad (m\ge1).
+\end{equation}
+We need \eqref{eq:S} without a superexponential cost for excluding two-vertex components. By inclusion-exclusion on those selected components,
+\[
+ S_*(D)=\sum_{M}(-1)^{|M|}
+    \prod_{\{i,j\}\in M} S(D[\{i,j\}])\ \cdot S(D[V(D)\setminus V(M)]),
+\]
+summing over all collections $M$ of disjoint pairs. Indeed a selected component excludes every edge leaving it, and the remaining graph is unrestricted. We apply this on the event already described for the full graph. In the induced graph on the unused vertices, separate out all components of size two. Combine them with the marked pairs in $M$, giving $a$ pairs in total and $r=m-2a$ residual vertices. There are at most $m!/(a!r!)$ choices including which pairs were marked. By \eqref{eq:S}, at fixed choices the absolute integrand costs at most $18^m$. Each pair must agree in at least three colors. The graph induced on the residual vertices has at least three colors per vertex and no components of size one or two.
+
+Expose the residual vertices first. In a uniformly random order, a vertex with only one neighbor contributes one in expectation to $A$. For any vertex with at least two neighbors, choose three colors with witnesses using at least two distinct neighbors. With distinct witnesses the expected capped count from these is $(0+1+2+2)/4=5/4$. With multiplicities two and one it is $(0+0+1+2+2+2)/6=7/6$. Since leaves inject into nonleaves, $\E A\ge r+r/12$ on the residual graph. As $A\le2r$, a fixed positive fraction of orders have $A\ge r+r/24$. Averaging the exposure bounds for fixed orders thus gives probability at most $C^r(m/n)^{r+r/24}$, including $r=0$ with bound one.
+
+Each of the $a$ pairs must share some label with a row outside that pair since the full graph has no two-vertex component. In a uniformly random order of pairs at least $a/2$ pairs in expectation meet a previously exposed label, including all residual labels. Thus a fixed positive fraction of orders achieve at least $a/4$. In a fixed order each pair costs at most $C/n^2$ in probability. When a previous label must be met, first expose the endpoint witnessing it, at cost at most $4m/n$, and then its partner at cost at most $C/n^2$. The choices of endpoint and which pairs must hit cost at most $4^a$. Averaging gives an additional probability factor at most $(C/n^2)^a(m/n)^{a/4}$. Both order arguments count assignments by first observing that each successful assignment admits a positive fraction of good orders, then bounding the event for each fixed order under the original independent laws.
+
+Including the normalization and enlarging $C$ gives
+\[
+ |Z_m|\le C^m\sum_{2a+r=m}
+ \frac{n^m}{a!r!}\left(\frac mn\right)^{r+r/24}
+ n^{-2a}\left(\frac mn\right)^{a/4}.
+\]
+Since $m^r/r!\le\e^m$, this proves \eqref{eq:uniformz}. For $m\ge48$ extract $(m/n)^2$ and bound the remaining power by $\delta^{m/24-2}$, taking $C\e^K\delta^{1/24}<1/2$. The fixed-$m$ bound handles $5\le m<48$.
+\end{proof}

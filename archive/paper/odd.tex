@@ -1,0 +1,162 @@
+\section{Strong complete mappings of odd-order groups}\label{sec:odd}
+
+At odd order we can dispense with commutativity. Write $e$ for the identity of a finite group $G$ of odd order $n$. The labels on its $n^2$ cells will be
+\[
+ X=x,\qquad Y=y,\qquad P=xy,\qquad Q=xy^{-1}.
+\]
+Pairwise invertibility holds since $P^{-1}Q=y^{-2}$ and squaring permutes $G$. Indeed $x^{(n+1)/2}$ is the unique square root of $x$. The count of common transversals is the number $T(G)$ of strong complete mappings, in the convention of \cite{Evans}. To see this, put $(a,b)=(y^{-1},x^{-1})$ and take the permutation sending $a$ to $b$. Then $ab=P^{-1}$ and $a^{-1}b=Q^{-1}$. Earlier existence results include the work of Akhtar and Gagola on $3$-groups \cite{AG}.
+
+Let $\mathcal J$ be the group of unit phases $U$ on $G$, normalized by $U(e)=1$, satisfying
+\[
+ U(xy)U(xy^{-1})=U(x)^2 .
+\]
+Define $\mathcal Q$ to be the group of unit phases $H$, also normalized, with
+\begin{equation}\label{eq:oddQ}
+ U_s(x):=\frac{H(sx)}{H(s)H(x)}\in\mathcal J\quad\text{as a function of }x\text{ for every }s .
+\end{equation}
+Write $k$ for the number of conjugacy classes of $G$, and $k_*$ for the number of those classes carried into themselves by $x\mapsto x^{-2}$. Put $G_{\rm ab}=G/G'$ with $G'=[G,G]$.
+
+\begin{theorem}\label{th:odd}
+If the Sylow three-subgroups are nontrivial cyclic then $T(G)=0$. Otherwise, uniformly over odd-order groups as $n\to\infty$,
+\begin{equation}\label{eq:odd}
+ T(G)=\e^{-3/2}|G_{\rm ab}|\,|\mathcal Q|\frac{(n!)^3}{n^{2n}}
+ \left(1+\frac{1+(k+2k_*-2)/n}{n}+O(n^{-2})\right).
+\end{equation}
+The phase group $\mathcal Q$ factors through the quotient of nilpotency class at most three. Its size can be computed by linear congruences.
+\end{theorem}
+
+In the abelian case $\mathcal J$ is the character group, $|\mathcal Q|=n|\calB(G)|$, $k=n$ and $k_*=|G[3]|$, consistent with \cref{th:slopes}. The $O(n^{-2})$ convention in \eqref{eq:odd} retains bounded additive terms in $k+2k_*-2$ for this comparison. In contrast, if $[G,G']=G'$ the phase factor is exactly $|G_{\rm ab}|^2|\calB(G_{\rm ab})|$, as will follow from the quotient description.
+
+\subsection{A spectral gap for a Jensen equation}
+
+On $\ell^2(G)$ with uniform measure let $(a,b)\in G\times G$ act by $V(p)\mapsto V(a^{-1}pb)$. Set
+\[
+ N=\{(a,b):ab\in G'\}.
+\]
+This is the kernel of the product map to $G_{\rm ab}$. It acts transitively since $(a,a^{-1})$ sends $e$ to $a^2$. Consider the probability measure on $G\times G$ given by
+\[
+ (a,x^{-1}a^{-1}x),\qquad a,x\text{ independent uniform}.
+\]
+In any unitary representation its averaging operator is one on the $N$-fixed subspace and has norm at most $1/4$ on its orthogonal complement. Indeed the irreducible representations are $\rho\otimes\sigma$ for irreducibles of $G$. Averaging over $x$ first replaces the second matrix by the scalar $\overline{\operatorname{tr}\sigma(a)}/\dim\sigma$. Schur orthogonality then gives the scalar $\one_{\rho\simeq\sigma}/(\dim\rho)^2$. The one-dimensional representations with $\rho=\sigma$ are exactly the characters of the quotient by $N$.
+
+We record an elementary consequence concerning projectors. Given a unit vector $V$, let $P_V$ be the orthogonal projector onto its span. If averaging $P_V$ under conjugation by a finite unitary group action gives $D$ with $\norm{P_V-D}_{\rm HS}\le\lambda<1/4$, the line of $V$ is within $O(\lambda)$ of an invariant line. The same statement applies to a projective action, since conjugation removes scalar factors. In fact $D$ is positive of trace one with largest eigenvalue at least $1-\lambda$, necessarily simple. For a corresponding unit eigenvector $U$, projecting the eigenvalue equation onto $V^\perp$ gives $\|(I-P_V)U\|\le\lambda/(1-\lambda)$. Its line is invariant. We use $\|\cdot\|_{\rm HS}$ for Hilbert--Schmidt norm and $\|P_f-P_g\|_{\rm HS}\le2\|f-g\|$ for unit vectors.
+
+Suppose now that $V,W$ are unit phases on $G$ and that
+\begin{equation}\label{eq:midpoint}
+ \norm{V(p)V(xp^{-1}x)-W(x)}_{L^2(p,x)}\le\lambda.
+\end{equation}
+Denote $p\mapsto xp^{-1}x$ by $R_x$. Applying the relation twice gives
+\[
+ \|V(R_z R_x p)-W(z)\overline{W(x)}V(p)\|_{L^2(p,x,z)}\le2\lambda.
+\]
+Taking $z=ax$ gives $R_z R_x p=a p x^{-1}a x$. The inverses of the sampled group elements have the same distribution. Thus for the conjugation action on operators, the walk average of $P_V$ differs from $P_V$ in Hilbert--Schmidt norm by at most $4\lambda$. The spectral gap bounds the distance to the uniform $N$-average by $16\lambda/3$. For sufficiently small $\lambda$ we obtain a nearby $N$-invariant line. A unit eigenvector has constant modulus one by transitivity. Normalize its value at $e$ to one and call it $U$.
+
+Such normalized eigenvectors satisfy $U(apa)=U(a^2)U(p)$, and setting $p=a^{-1}$ gives $U(a^{-1})=U(a)/U(a^2)$. To separate these values, use a square root $b$ of $a$. The substitution $p=b^{-2}$ in the relation for $b$ gives $U(a^{-1})=U(a)^{-1}$. Hence $U(a^2)=U(a)^2$, and the sandwich relation implies $U(p)U(R_x p)=U(x)^2$. Taking $p=xy$ proves $U\in\mathcal J$. Conversely a member of $\mathcal J$ satisfies \eqref{eq:midpoint} with zero error and $W=V^2$, so its line is $N$-invariant. We have proved that $V$ in \eqref{eq:midpoint} is within $O(\lambda)$ of a scalar multiple of an element of $\mathcal J$. Distinct normalized members are orthogonal, because two eigenvectors for the same character would be proportional by transitivity. In particular $|\mathcal J|\le n$. Normality of $N$ implies invariance of $\mathcal J$ under translations followed by normalization.
+
+\subsection{Integrating approximate derivatives}
+
+Suppose that $A,B,H,K$ are unit phases with
+$\|A(x)B(y)H(xy)K(xy^{-1})-1\|_2\le\lambda$, using uniform measure on $(x,y)$. Fix $s$ and write $V_s(p)=H(sp)/H(p)$, $Z_s(p)=K(sp)/K(p)$. Left translation of $x$ gives
+\[
+ \|V_s(P)Z_s(Q)-A(x)/A(sx)\|_2\le2\lambda.
+\]
+Replacing $y$ by $y^{-1}$ interchanges $P,Q$. Comparing the two expressions gives $\|(V_s/Z_s)(P)-(V_s/Z_s)(Q)\|_2\le4\lambda$. Since $P,Q$ are independent uniform, $Z_s$ is within $O(\lambda)$ of a scalar multiple of $V_s$. Moreover $Q=xP^{-1}x$ and $x,P$ are independent uniform. By \eqref{eq:midpoint}, both ratios $V_s,Z_s$ are within $O(\lambda)$ of scalar multiples of the same $U_s\in\mathcal J$.
+
+The identity $V_{st}(x)=V_s(tx)V_t(x)$ and orthogonality in $\mathcal J$ give, for all $s,t$ and small enough $\lambda$,
+\begin{equation}\label{eq:oddco}
+ U_{st}(x)=U_s(tx)U_t(x)/U_s(t).
+\end{equation}
+Both sides belong to $\mathcal J$ and their distance up to a scalar is $O(\lambda)$. Hence $D_s f(x)=f(sx)/U_s(x)$ gives a projective action, in reverse order, with $D_tD_s=U_s(t)^{-1}D_{st}$. The projectors onto $H$ and $K$ are within $O(\lambda)$ of their respective averages under conjugation by the $D_s$. The projector observation gives invariant lines nearby. Their unit vectors have constant modulus by transitivity. Normalize at $e$ to obtain $H_0,K_0$ satisfying \eqref{eq:oddQ} with these $U_s$, and close to $H,K$ up to scalar factors. The quotient $K_0/H_0$ is a character of $G_{\rm ab}$.
+
+For any such $H_0,K_0$ we have
+\[
+ H_0(xy)K_0(xy^{-1})
+  =H_0(x)K_0(x)\,H_0(y)K_0(y^{-1})
+\]
+by the equation for $U_x$ at $e$. Let $A_0,B_0$ be the reciprocals of the two factors on the right. Substitution in the original relation and independence of $x,y$ show that $A,B$ are within $O(\lambda)$ of scalar multiples of $A_0,B_0$. Indeed the mean of the product of the two phase ratios has modulus $1-O(\lambda^2)$, and factors into their separate means.
+
+This proves the flat stability required in \cref{th:loc}, by the same reduction to phases as in \cref{prop:rigid}. The exact normalized tuples are parametrized by $H_0\in\mathcal Q$ and one character $K_0/H_0$. There are at most $n^{2+\log_2 n}$ choices, since \eqref{eq:oddco} determines all $U_s$ from those on at most $\log_2 n$ generators, and a prescribed family determines $H_0$ up to a character. For a nontrivial $H_0$ the squared modulus of its mean is at most $1/3$. Indeed average the means of its derivatives. Only $s$ with $U_s=1$ can contribute. They form a subgroup by \eqref{eq:oddco}, and if this subgroup is all of $G$ then $H_0$ is a nontrivial character. Applying this to ratios in the last two slots gives uniform separation. The entropy and the vanishing of one and two perpendicular insertions use only pairwise invertibility.
+
+\subsection{The quotient and the obstruction}
+
+For $U\in\mathcal J$ we have $U(t^j)=U(t)^j$ for all integers $j$ by the Jensen equation on the cyclic subgroup. For $H\in\mathcal Q$, therefore,
+\[
+ H(t^j)=H(t)^j U_t(t)^{\binom j2}.
+\]
+In particular $H(t)^n=1$ since $n$ is odd. With $P_0(H)=\prod_t H(t)$, multiplication for $j=-1,2$ gives
+$\prod_t U_t(t)=P_0(H)^2=P_0(H)^{-1}$. Thus $P_0(H)^3=1$. The global product of the four phases for a tuple is $(P_0(H_0)P_0(K_0))^{-1}=P_0(H_0)$, since characters have product one. A nontrivial product precludes a transversal.
+
+Define $\gamma_1=G,\ \gamma_{j+1}=[G,\gamma_j]$. For $U\in\mathcal J$, the eigenline description for $N$ implies
+\begin{equation}\label{eq:oddcomm}
+ U(gx)=U(xg)=U(g)U(x)\qquad(g\in G').
+\end{equation}
+Indeed $(g,e),(e,g)\in N$. Thus $U$ restricts to a conjugation-invariant character on $G'$ and kills $\gamma_3$. Moreover
+\[
+ U(sx)=U(s)U(x)\,U([s,x])^{1/2},\qquad [s,x]=sxs^{-1}x^{-1},
+\]
+with square root among the $n$th roots of unity. To check this, compare $(sx)^2$ with $sx^2s$ using \eqref{eq:oddcomm}, since $(sx^2s)^{-1}(sx)^2=s^{-1}x^{-1}sx$ is conjugate to $[s,x]$.
+
+For $H\in\mathcal Q$, \cref{eq:oddco,eq:oddcomm} show that $s\mapsto U_s|_{G'}$ is a homomorphism to the character group of $G'$. Thus $U_s$ is an ordinary character if $s\in G'$. For $g\in G'$ the same two equations give $U_{sg}=U_{gs}=U_s U_g$. Consequently $g\mapsto U_g$ on $G'$ is a conjugation-invariant homomorphism and $U_z=1$ for $z\in\gamma_3$. Since also $U_x(z)=1$, we have $H(xz)=H(zx)=H(x)H(z)$. This makes $H$ trivial on $\gamma_4$, with $H$ constant on its cosets. Conversely phases from $G/\gamma_4$ lift. This proves the quotient assertion. The group size in \eqref{eq:odd} can be found by solving the four phase identities with exponents modulo $n$, normalized to zero at $e$, since all entries are $n$th roots of unity. Equivalently impose \eqref{eq:oddQ} as linear congruences after substituting in the Jensen equation.
+
+Suppose first that the Sylow three-subgroups of $G$ are trivial or noncyclic. If $3\mid |\gamma_4|$ then $P_0(H)=1$ by the cube-root property on the quotient. Otherwise the quotient preserves the Sylow three-subgroups up to isomorphism. It is nilpotent, hence a direct product of its Sylow subgroups. If three does not divide its order the claim follows already. Whenever the Sylow three-subgroup is nonabelian, choose a central subgroup $C$ of order three inside its commutator subgroup. Such a subgroup exists by the class equation applied to that nontrivial normal subgroup. The phase $H^3$ descends modulo $C$, since $H(c)^3=U_x(c)^3=1$ for $c\in C$ by the power formulas. Multiplying over a coset $xC$ gives precisely $H(x)^3$, since $U_x$ and $H$ restrict to characters on the commutator subgroup. For $H$ this follows from $U_g|_{G'}=1$ for $g\in G'$. The descended phase still satisfies the defining equations for $\mathcal Q$. The Sylow subgroup modulo $C$ is still noncyclic, since a group cyclic modulo a central subgroup is abelian. Thus we can repeat the reduction until its Sylow three-subgroup is abelian and noncyclic. At this point use the abelian calculation on that subgroup. Indeed for a direct product of coprime-order factors the cross term $U_x(y)$ for $x,y$ in different factors is one. It is multiplicative in $x$ by \eqref{eq:oddco} and \eqref{eq:oddcomm} with the displayed square-root formula for commuting elements, and its order divides the order of $y$. Hence $H$ splits. On the abelian three-subgroup the product is one by the calculation of \cref{sec:slopes} with $A=-I$. This proves compatibility.
+
+If instead the Sylow subgroup $S$ at three is cyclic and nontrivial, there is a quotient map onto $S$. Here is the transfer argument. Write $r_i$ for representatives of the cosets $Sr_i$, and $r_i g=s_i(g)r_{\pi_g(i)}$. The map $g\mapsto\prod_i s_i(g)$ is a homomorphism to $S$ by multiplication and reindexing. For a generator $t$ of $S$, the product around a cycle of $\pi_t$ of length $l$ equals $r_i t^l r_i^{-1}$, in $S^3$ if $l>1$. Fixed cosets correspond to $r_i\in N_G(S)$ and each contributes $t$. Indeed the normalizer acts trivially, since the order of its action divides both $[N_G(S):S]$ and $|\operatorname{Aut}(S)|$, which are coprime. There are $[N_G(S):S]$ fixed cosets, prime to three. Thus the transfer sends $t$ to a generator. Lift a quadratic phase with nontrivial product from $S$ as in \cref{sec:slopes}. The product remains nontrivial, since the index $[G:S]$ is prime to three. This proves the obstruction.
+
+\subsection{A connected bound without additive Fourier transforms}
+
+In the compatible case apply \cref{th:loc}, with the phases above divided by $\sqrt n$ in each slot. The same argument as for \eqref{eq:reduction} reduces the count to the common sum \eqref{eq:localb}. To evaluate it, we give a variant of \cref{lem:connected} valid on any array of $n^2$ cells with four labels in sets of size $n$, all pairs of labels determining a cell bijectively. The definitions of $\nu,\mu,W_m,C_m$ carry over verbatim.
+\begin{lemma}\label[lemma]{lem:oa}
+For $m\ge3$ on any such array,
+\[
+ |C_m|\le 2^m(m!)^4 n^{-\ceil{m/4}}.
+\]
+\end{lemma}
+\begin{proof}
+Take any connected pattern in \eqref{eq:connected}. If a row meets nonsingleton blocks in fewer than three columns the signed integral vanishes, by pair independence. So each vertex has at least three labels shared with neighbors in the graph joining rows of each block by a clique. If this graph has no cut vertex, order as in \cref{lem:connected}. The sum of the numbers of known labels capped at two in the order and in its reverse is at least $3m-2$. Since $m\ge3$, the better order has at least $m+\ceil{m/4}$ known labels counted this way.
+
+Otherwise decompose the connected graph into its maximal subgraphs without cut vertices, with bridges included as two-vertex pieces. These pieces and their shared cut vertices make a tree under incidence. One can see this by recursively splitting at a cut vertex into graphs containing that vertex and each of the remaining components. Each clique lies within a single piece. Let $l$ be the number of leaf pieces. Each can be charged two distinct vertices disjointly. Use two private vertices if possible. A leaf with just one private vertex is a bridge. Its private vertex shares at least three labels with the cut vertex, which therefore cannot support another such leaf, because a shared label forms a clique. In this case charge those two vertices. Hence $l\le m/2$.
+
+Order the pieces away from a root leaf. Within a piece prescribe the first vertex to be its parent cut vertex, or a private vertex for the root. Prescribe the last vertex to be a child cut vertex if one exists, and a private vertex otherwise. In the root use its unique child cut vertex. An order with these endpoints and an earlier and later neighbor for every internal vertex follows by starting with a path between the endpoints and inserting paths as in \cref{lem:connected}. In the concatenated order omit the repeated first vertex of each nonroot piece. Every cut vertex then has an earlier and a later neighbor. Thus at most $l$ vertices lack one of these. Each other vertex contributes at least three to the sum of capped counts in the order and its reverse. Each exceptional one contributes two. The better order therefore has at least $\ceil{(3m-l)/2}\ge m+\ceil{m/4}$.
+
+Expand $\mu^{\otimes m}$ into $2^m$ products of probability measures. In each term, expose rows in the better order. One or two specified labels at a new vertex cost a probability of $1/n$ or $1/n^2$ respectively, also for an independent-label row. This gives the stated bound on summing weights and multiplying by $n^m$.
+\end{proof}
+
+The sparse estimate in \cref{lem:sparse} is valid on these arrays. Hence \cref{prop:series} holds for every $q\ge1$ with $4q$ in place of $2q+2$ in the exponent. In the proof use the majorants $4^a(a!)^3n^{-\ceil{a/4}}$ for $a\ge3$ and compare terms four steps apart. The ratio is at most $4^4 L^{12}/n$. For $q=1$ the formula is unchanged.
+
+\subsection{The first correction from rectangles}
+
+We describe the four-point calculation on the same general array. For two distinct labels $i,j$ as coordinate axes and a third $h$, let $I_{ijh}$ be the number of rectangles with a distinguished starting corner, with sides of constant $i,j$ and both opposite pairs agreeing in $h$, divided by $n^2$. This depends only on the triple, since any two directions can play the roles of the sides and the third then supplies the diagonals. Define $R_{ij}$ similarly, where the opposite pair through the starting corner agrees in $h$ and the other opposite pair in the remaining direction $l$. Swapping $h,l$ gives the same count by moving the starting corner along the $i$ side. All rectangles here have four distinct cells. The quantities are bounded by $n-1$ since given the starting cell and its $i$-neighbor, the opposite cell is forced. Put
+\begin{equation}\label{eq:Joa}
+ J=4+\frac14\sum_{\{i,j,h\}} I_{ijh}+\frac12\sum_{\{i,j\}} R_{ij}.
+\end{equation}
+
+To count the triple intersections used for $H_4$, fix the common point $o$ and distinct directions $i,j,h$ for its neighbors $a,b,c$ respectively. Each neighbor individually has $n-1$ choices. For each $a$, exclude two choices of $b$ by the directions $h,l$, and for each remaining $b$ exclude four choices of $c$ counted with multiplicity. The forbidden labels come from $a$ in $j,l$ and from $b$ in $i,l$. The two exclusions arising from the same neighbor are distinct. An overlap by $l,l$ is impossible since $a,b$ do not attack. Each of the other three combinations gives, for each $a$, one prescribed $c$ and then one $b$, which may be forbidden. Thus take
+\[
+ (n-1)(n-3)(n-5)+3(n-1)
+\]
+and subtract these forbidden coincidences. If the labels on $ab,ac,bc$ for a forbidden coincidence are written in that order, the possibilities are precisely
+\[
+ (h,j,i),\quad (l,j,i),\quad (h,l,i),\quad (h,j,l).
+\]
+Indeed two incidences in direction $l$ would force all three in that direction. The first case gives the three-direction rectangle, and the others give the three rectangles with two repeated directions among $i,j,h$. Averaging over $o$ and the 24 direction orders therefore subtracts $J-4$. This recovers the calculation for \eqref{eq:countA} with $J$ replacing $J_A$, as $3(n-1)-(J-4)=3n+1-J$. Thus for every such array
+\begin{equation}\label{eq:localoa}
+ \sum_{m\le\delta n} b_m
+ =\e^{-3/2}\left(1+\frac{1+(J-3)/n}{n}+O(n^{-2})\right).
+\end{equation}
+
+For an odd-order group as in this section, we claim that
+\begin{align}
+ I_{ijh}&=0\quad\text{for every triple},\notag\\
+ R_{XY}=R_{PQ}&=k-1,\qquad
+ R_{XP}=R_{XQ}=R_{YP}=R_{YQ}=k_*-1 .\label{eq:rect}
+\end{align}
+To see the first assertion, each fixed $Y$ determines a permutation from $P$ to $Q$ by $Q=PY^{-2}$. Any two such permutations have relative permutation a right translation of odd order, so they have no two-cycle. This rules out a rectangle on $Y,P,Q$. The same argument gives the two triples with $X,Y$ since $P,Q$ are right translates of $X$ at fixed $Y$. At fixed $X$ the map from $P$ to $Q$ is $p\mapsto Xp^{-1}X$. Two such maps compose to a left and a right translation together, again of odd order. This gives the last triple.
+
+For $R_{XY}$ use corners $(a,b),(a,c),(d,b),(d,c)$, with $ab=dc$ and $ac^{-1}=db^{-1}$. These conditions say $bc^{-1}=c^{-1}b$ and determine $d$. The number of ordered commuting pairs $b,c$ is $nk$, by summing centralizer sizes over each class. Excluding $b=c$ and choosing $a$ gives $n^2(k-1)$. For $R_{PQ}$ take corners $(a,b),(d,z),(f,z),(a,c)$, with
+\[
+ ab=dz,\quad ac=fz,\quad ab^{-1}=fz^{-1},\quad ac^{-1}=dz^{-1}.
+\]
+These conditions are equivalent to $z^2=bc=cb$, with $d,f$ then forced. This gives the same count.
+
+For $R_{XP}$ use $(a,b),(a,c),(d,z),(d,b)$ with $ab=dz$, $ac=db$ and $ac^{-1}=dz^{-1}$. Write $c=bt$. Then $d=abt b^{-1}$, $z=bt^{-1}$, and the remaining condition is $b t b^{-1}=t^{-2}$. For $R_{YP}$ use $(a,b),(c,b),(d,z),(a,z)$ with $ab=dz$, $cb=az$ and $cb^{-1}=dz^{-1}$. Write $z=tb$. Then $d=at^{-1}$, $c=at$, and $b^{-1}t b=t^{-2}$, with the conjugator inverted. In all four counts the choices are reversible, with four distinct corners precisely when $b\ne c$ for the first two counts and $t\ne e$ for the last two. Summing the number of conjugators over each eligible nonidentity class gives $n(k_*-1)$ pairs $b,t$. Finally $y\mapsto y^{-1}$ swaps $P,Q$. This proves \eqref{eq:rect}. Thus $J=1+k+2k_*$. Inserting this into \eqref{eq:localoa} and multiplying by the number of normalized compatible tuples proves \cref{th:odd}.\hfill$\square$
+

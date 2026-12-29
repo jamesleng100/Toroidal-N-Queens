@@ -1,0 +1,64 @@
+R1	published	The toroidal version is identified as open in the comments on problem 97.		https://people.maths.ox.ac.uk/greenbj/papers/open-problems.pdf
+R2	proved	The normalized count I = n! T/n^(2n) equals e^(-3/2)n³ (n!/n^n)^4 (1+O(1/n)).	R3,F3	proofs/contour.md
+R3	proved	A gradient-adapted integration contour reduces I to n³ copies of the small-union contribution with exponential error.	R4,R5,S3	proofs/contour.md
+R4	proved	The normalized volume after the contour deformation is at most exp(o(n)) inside any fixed ball after extracting the energy in y.	S1	proofs/contour.md (1)–(4)
+R5	proved	The remainder after subtracting the low-degree polynomial around each flat extremizer has a strict exponential loss in the weighted pointwise bound.	S2	proofs/contour.md (5)–(9)
+R6	proved	The normalized count has a full expansion with periodic coefficients, first relative correction +2/n.	R3,F5,F6	proofs/fourier_expansion.md
+R7	published	Bowtell and Keevash give the logarithmic enumeration for admissible n.		https://arxiv.org/pdf/2109.08083 Thm 1.2
+R8	published	Eberhard, Manners and Mrazović give the relative enumeration for one diagonal, normalized leading constant e^(-1/2).		https://arxiv.org/pdf/1510.05987 Thm 1.2
+R9	proved	Nonzero Fourier relations in a connected system give a saving of ceil(m/2-1) powers for its normalized contribution on m rows.		proofs/connected.md (2)–(3)
+R10	proved	Order q requires partial nonattack probabilities only through 2q+2 rows via the connected expansion.	R9,F2	proofs/connected.md (4)
+R11	proved	The second relative correction is -19/(6n²) on all admissible cyclic boards.	R10	paper/corrections.tex and experiments/interpolate.py
+R12	proved	Uniformity on abelian groups forces r−w(A)≥ceil(m/2−1) for every term of C_m with scalar factor n^(-r)|Hom(A,G)|.	R9	paper/expansion.tex
+R13	proved	At order j, a_j(n) is a rational combination of divisibility indicators for d up to binom(j+1,floor((j+1)/2)).	R12,R10	paper/expansion.tex
+R14	proved	A factorial bound on the coefficients and remainders gives an exponentially accurate truncation at order floor(cn).	R3,R9,R10,R13	paper/factorial.tex
+R15	proved	A five-vertex wheel is the only source of arithmetic variation in a_3, which has form c+2 gcd(n,5).	R12,R10	paper/wheel.tex
+R16	proved	For a sufficiently small positive linear cutoff, the product of the two moment constraints with low-support projections approximates F with exponentially small U³ error.	S5,F2,R3	paper/cube.tex
+R17	proved	Large quadratic correlations require a small matrix image on a large principal submatrix after subtracting a scalar diagonal.	R16	paper/cube.tex
+R18	proved	For balanced shifted diagonals, R = n² g exp(W)(1+O(n^(-1/2))) with explicit correction from near-compatible quadratic parameters.	S2,R4,F3	proofs/shifted.md
+R19	proved	At fixed cutoff s the eighth power of the U³ residual equals n^(5-2r)(K_r+O_s(1/n)) with r=floor(s/2)+1 and explicit K_r.	R16,S5	paper/cube.tex
+R20	proved	Polynomial correlation at least n^(-a) forces quadratic image size O_a(n^(2a)) on the sum-zero group, after subtraction of one scalar diagonal. The linear coset contains a frequency of support at most 2 floor(a).	R19	paper/inverse.tex
+R21	proved	On prime boards the rank exponent in R20 is sharp, with leading cancellation characterized by partitions on at most r coordinates.	R20	paper/inverse.tex
+R22	proved	At m=2h the leading connected coefficient can be computed from trees of two-vertex pieces and three-edge-connected trivalent stress graphs with explicit bridge conditions.	R9,R12	proofs/even.md
+R23	experimental	The rational leading coefficients at m=8,10 are -439387200 and -1343579892480, with differences 161280 and 987033600 in characteristic five.	R22	experiments/even.py and experiments/even_cubic.py
+R24	experimental	Setting every gcd factor to one gives a_3=-1411/15 via the independent characteristic polynomial recurrence.	R10,R15	experiments/generic.cpp and experiments/asymptotic_coefficients.py
+R25	proved	A contour perturbation and matching of binary kernels give an asymptotic for the weighted near-complete four-line problem, with explicit exponential constant and determinant.	R4,R5,F2,M5	paper/completion.tex
+R26	proved	Small linear size partial boards all extend, even with an additional small linear maximum number of forbidden cells per line.	R25,S3	paper/completion.tex
+R27	proved	For every odd order the partial-board profile near full occupancy has an explicit arithmetic multiplier, with additional terms in the presence of three-torsion.	R3,F2,R9	proofs/holes.md
+R28	experimental	Two methods give a_3=−1411/15+8[5|n] and a_4=−286201/360+576[5|n]+164[7|n].	R10,R12,R15,R22	experiments/check_coefficients.py
+R29	proved	The admissible part of the index for a comparison system of rank r with v vertices and h components is at most (27/8)^(i/2) if r−v+h≤i+1 and i≥0, at most 13 for i=5 and 19 for i=6.	R13	paper/index.tex
+R30	proved	The expansion at partial density l/n below 1−η also has a factorial remainder and periodic polynomial coefficients Q_j with Q_j(1)=a_j.	R14,R4,R5	paper/periods.tex
+R31	proved	For any prime power d coprime to 6 the first term in the density polynomials whose divisors use d is of degree k(d)−1 between log_{sqrt(27/8)} d and twice floor(log_2 d), with k from the full rank criterion.	R29,R30	paper/periods.tex
+R32	conjecture	The coefficient detected in R31 might be nonzero at t=1 for every prime power.	R31	paper/periods.tex
+R33	proved	The total of the even connected diagrams of minimum rank equals a Lagrange inversion expression involving only the simple cubic piece counts, without color statistics.	R22	proofs/even.md
+R34	experimental	The twelve-row leading connected coefficient is −6651794788531200 over the rationals.	R33	experiments/lagrange.out
+R35	experimental	Complete partial-count polynomials through eight rows agree with all 61 overlapping coefficients from the line recurrence and with direct counts for nine orders including 25 and 35.	R10	notes/arithmetic.md
+
+R36	experimental	The full-board expansion through fifth order includes a_5=370481/210−(76/3)[5|n]+12324[7|n]+880[11|n]+48[13|n].	R28,R34,R35	paper/numerical.tex
+R37	experimental	The exact number of toroidal boards at order 25 is 1957725000 by complete branch enumeration.		experiments/branches25.csv
+R38	proved	At the first occurrence of a prime power, successive coefficients by power of the density alternate in sign when nonzero powers are counted with gaps.	R29,R31	notes/periods_review.md
+R39	experimental	The appearance of 23 and 25 each involves two powers of density. The joint period through order seven remains 6183948445675 at density one.	R38	notes/periods_review.md
+R40	experimental	The coefficients of u^7 h_(C5⊕C5) in C9 and C10 are respectively 307480320 and −958003200 by two enumerations.	R29,R35	experiments/torsion2.cpp
+R41	proved	An identification of coincident vertices or a decomposition into joined components suffices to generate closures with a coincident pair.	R9	notes/six.md
+R42	proved	A weighted sum over independent sets controls the abelian-group factorial remainder including groups with arbitrarily many generators.	R9,R12,R14,R29	paper/groups.tex
+R43	proved	For a variable fourth direction A the phase factor counts symmetric bicharacters self-adjoint for A. The first correction uses four endomorphism kernels.	R3,R9	paper/slopes.tex
+R44	proved	When h=|2G| tends to infinity, the sum for the abelian strong complete mapping problem has leading constant exp(−3/2) after coalescing diagonal phases within cosets.	R3,F2	paper/strong.tex
+R45	proved	For bounded h the abelian count has factor exp(−1/2)(1−1/h)^(h−1) with theta_1=1, by Fourier analysis on a large elementary two-factor and a local limit theorem.	R4	paper/strong.tex
+R46	proved	In odd-order groups the conjugation walk on G×G has spectral gap at least 3/4 off N-invariants and stabilizes the Jensen equation modulo scalar phase.		paper/odd.tex
+R47	proved	Compatible phases in odd-order groups have multiplicity |G_ab| |Q| and descend to the quotient by the fourth lower central subgroup. The obstruction is a nontrivial cyclic Sylow three-subgroup.	R46	paper/odd.tex
+R48	proved	On four-column arrays of index one, connected terms of size m>=3 save ceil(m/4) powers by the leaf-piece bound. Rectangles give the first correction.	F2	paper/odd.tex
+R49	proved	The strong complete mapping count for every admissible odd-order group has a relative asymptotic with first correction from conjugacy classes and the map x↦x^(−2).	R4,R5,R47,R48	paper/odd.tex
+R50	proved	The higher-power contour uses a smoothed convex potential and a coercive gradient term. Its Jacobian comparison and derivative entropy yield an exponential coefficient localization for k fixed pairwise independent slots.	R4,R5	paper/directions.tex
+R51	proved	The pair contribution for a joint law of pairwise independent uniform labels is exp(w_nu), with exponent given by signed probabilities of equality of triples and larger sets.	F2	paper/directions.tex
+R52	proved	Uniform (d+1)st differences close to one force O_d(error) proximity to polynomial phases of degree at most d, on any finite abelian group.		paper/directions.tex
+R53	proved	For k cyclic directions forming invertible pairs the count is zero if k−1 is a prime divisor of n, and otherwise the relative asymptotic has phase factor n^binom(k−1,2).	R50,R51,R52	paper/directions.tex
+R54	proved	Normalized mixed averages of permutation indicators and low-support polynomial models have exponentially accurate sparse sums for any pairwise surjective abelian system.	R50,R51,R52	paper/directions.tex
+R55	proved	At every fixed D>=2 the U^D norm and residual have explicit asymptotics on all finite abelian groups. At linear cutoffs the absolute residual norm is exponentially small.	R54	paper/directions.tex
+R56	proved	Degree-d polynomial bias at least n^(-a) on cyclic permutations lifts to ambient bias n^(-O_d(1+a)) after a common modulation and a sparse character. The top modulation is unique.	R55	paper/directions.tex
+R57	experimental	The generic connected coefficients at degree six on 9 and 10 rows are 118355849740800 and 185365109664000.	R41,R9	notes/six.md
+R58	experimental	The generic connected coefficients at degree six on 11 and 12 rows are −42143354154316800 and 205168585690252800.	R41,R9	notes/sub12.md
+R59	experimental	The generic leading coefficients on 13 and 14 rows are 5508198974909030400 and −48634230651342336000. The elementary-field leading differences on 11,12 rows give the next arithmetic terms.	R22,R33	notes/lead14.md
+R60	experimental	The sixth ordinary correction is 10759085147/32400 −12583228/15 [5|n]+1207502/3 [7|n]+272080[11|n]+109968[13|n]+9312[17|n]+576[19|n].	R29,R35,R36,R40,R57,R58,R59	experiments/six.py
+R61	proved	Linear observations on a spectral subgroup of size n^m have sharp residual O((log n/loglog n)^(2l+2) n^(−l−1)), without the log loss for prime divisors at least n^epsilon.	R55	paper/primebias.tex
+R62	proved	For orders with all prime divisors at least n^epsilon, bounded functions of finitely many bounded-degree polynomial phases have residual O(n^(−l−1)) after support 2l and moment constraints.	R56,R61	paper/primebias.tex
+R63	proved	For these same groups the ambient lift of degree d phase bias n^(−a) costs support 2 floor(a) and only the number of degree at most d−1 diagonal phases in bias.	R56,R61,R62	paper/primebias.tex

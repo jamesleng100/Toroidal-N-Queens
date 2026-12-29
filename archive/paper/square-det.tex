@@ -1,0 +1,110 @@
+\section{The ordinary-board count and its determinant}\label{sec:detlimit}
+
+\subsection{Introducing labels for vacancies}
+Use four classes $I_n,I_n,J_n,J_n$. In the first type take $n$ independent cells with probabilities $w_n(x,y)/n^2$ and all four labels. For each of the two diagonal classes take a separate type with $r=n-1$ independent samples in that class alone with probabilities $s_n(d)/r$. These are probability laws since $\sum_{J_n}s_n=n-1$. They satisfy \cref{eq:dens,eq:marg} by the equations and the uniform bounds. Two labels of a cell determine the cell if it exists.
+
+There is just the trivial phase representative, with stability. In fact in each slack type a phase giving mean of modulus $1-o(1)$ is close to a constant in the uniform $L^2$ norm since $s_n$ is bounded below. In the cell expectation both such phases can be replaced by constants at cost $o(1)$, by the marginal bounds. The product of the row and column phases is then close to a constant in $L^2$ on the cell law, hence also on the uniform square by the lower bound on $w_n$. The uniform mean factors, so both axis phases are close to constants. The argument with zero errors proves exact compatibility only for the constant tuples.
+
+For the matrix $K_n$ of \eqref{eq:Ktypes} in this model let $C_n$ have the entry $w_n(x,y)/n$ on each pair of different lines intersecting at a cell $(x,y)$, and zero otherwise. With $b_n$ equal to one on the axes and $1-s_n$ on the diagonals, and $s_{n,i}$ equal to $s_n$ on diagonal class $i$ and zero elsewhere,
+\begin{equation}\label{eq:sqK}
+ K_n=C_n-\frac{b_n b_n^{\mathsf T}}n
+             -\frac1r\sum_{i=3,4}s_{n,i}s_{n,i}^{\mathsf T}+\Pi_0 .
+\end{equation}
+Every $J$ of size at least three has $\sum B_J^2=D_n$, giving $E=-3D_n/2$. Each ordinary configuration gives $n!(r!)^2$ ordered samples, since all vacancies must be used by the slack types. Its probability per ordering is
+\[
+ n^{-2n}r^{-2r}\left(\prod_{I_n}a_n\prod_{J_n}s_n\right)^2.
+\]
+Using \cref{th:types} and cancelling the factorials yields
+\begin{equation}\label{eq:sqfinite}
+ Q(n)=n!\left(\frac{\pi_{2n-1}}{\pi_{n-1}}\right)^2
+    \e^{(3-\alpha_n)n}
+    \frac{\e^{-3D_n/2}}{\sqrt{\det(I+K_n)}}\big(1+O(1/n)\big).
+\end{equation}
+In particular this is a relative formula defined entirely in finite dimensions. We next extract the limiting constant.
+
+\subsection{Two kernels}
+
+Let $V_\infty$ be the disjoint union of two copies of $I$ and two of $J$, with length measure. For $i\ne j$ define $C_{ij}(u,v)$ as the density of the two labels under the cell law $w(x,y)\diff x\diff y$. Explicitly, on the image of the square by these two forms it is $w(x,y)$ divided by the absolute determinant of the forms, evaluated at the unique preimage. Set it to zero off the image and put $C_{ii}=0$. Define functions $b,s_i$ by the same rule as $b_n,s_{n,i}$ above, now using $s$. Put $l_i=1$ in an axis class and $l_i=2$ in a diagonal class. Define two symmetric kernels
+\begin{align*}
+ A&=C-b\otimes b-\sum_{i=3,4}s_i\otimes s_i
+        +\sum_i l_i^{-1}\ones_i\otimes\ones_i,\\
+ B_{34}(d,t)&=\frac12 w\big((t+d)/2,(t-d)/2\big)
+             \ones_{\{|d|+|t|\le1\}},\qquad B_{43}=B_{34}^{\mathsf T}.
+\end{align*}
+Here $\ones_i$ indicates a whole class. All other blocks of $B$ are zero, and we take $w$ zero outside the square for this formula. The blocks of $B$ coincide with the corresponding two blocks of $C$. The need for a separate copy of them comes from the parity condition on an intersection.
+
+For a bounded symmetric step kernel $H$ acting by integration, define
+\[
+ \log\detreg(I+H)=\log\det(I+H)-\tr H
+\]
+whenever $I+H$ is positive definite. These are finite-dimensional operations on functions constant on the steps. For $H=A,B$ use the limit along the grid step approximations below. Define
+\begin{align}
+ L&=4-\int_{V_\infty} b^2-\sum_{i=3,4}\int_{V_\infty}s_i^2,\notag\\
+ \mathcal D_\square&=\e^L\detreg(I+A)\detreg(I+B),&
+ C_\square&=\frac{2\e^{-3D/2}}{\sqrt{\mathcal D_\square}}.\label{eq:sqconstant}
+\end{align}
+We will prove that both limits exist and are strictly positive and that
+\begin{equation}\label{eq:detsq}
+ \det(I+K_n)=\mathcal D_\square(1+O(n^{-1})).
+\end{equation}
+
+\subsection{Proof of the determinant limit}
+
+Represent $K_n$ by the step kernel $H_n$ with value $n(K_n)_{uv}$ on the rectangle formed by the two intervals of length $1/n$ centered at labels $u,v$. Use zero on uncovered strips at the ends of the diagonal classes. In the orthonormal basis of normalized indicator functions of the grid intervals the operator is $K_n$, and it is zero on the orthogonal complement. Likewise let $A_n,B_n$ be step kernels formed by sampling $A,B$ at the centers, again padding by zeros. All kernels are uniformly bounded. We have
+\[
+ \|A_n-A\|_{L^1}+\|B_n-B\|_{L^1}=O(1/n).
+\]
+Indeed the pieces are Lipschitz on polygons, and the rectangles meeting their boundaries have total area $O(1/n)$. Each norm here integrates over both variables.
+
+Write $U_n$ for multiplication by signs, $(-1)^j$ at difference label $j/n$, $(-1)^{n+1+j}$ at sum label $j/n$, constant on their respective intervals, and one elsewhere. Put $Z_n=U_n B_n U_n$. Then
+\begin{equation}\label{eq:paritykernel}
+ \|H_n-A_n-Z_n\|_{L^1}=O(1/n).
+\end{equation}
+For a difference $j/n$ and sum $l/n$, a cell can exist only if $j+l\equiv n+1\bmod2$. In the interior of the diamond away from its boundary this suffices. The factor $1+(-1)^{n+1+j+l}$ on $C_{34}$ doubles the density or sets it to zero exactly as required. For all other pairs in different classes the linear maps have determinant of modulus one, and if the preimage is interior the center grid maps back to the cell grid by the formulas for the labels. Thus outside strips of area $O(1/n)$ the assertion follows by \cref{eq:uniformsquare,eq:sqK} and $n/r=1+O(1/n)$. On the strips use boundedness.
+
+In addition,
+\begin{equation}\label{eq:mixpar}
+ \|A_n Z_n\|_{\HS}=O(1/n),\qquad |\tr(A_n Z_n)|=O(1/n).
+\end{equation}
+In the kernel product the intermediate label is a diagonal. The summands apart from its alternating sign are bounded with total variation bounded uniformly as the label varies on its grid. This follows by taking sections of the fixed polygons, with uniformly Lipschitz functions on them, allowing single endpoints as separate pieces. Thus each sum with the factor $1/n$ is $O(1/n)$ by pairing consecutive terms. This proves a uniform kernel bound also on the diagonal, giving both assertions since the step kernel has trace the integral of its diagonal.
+
+By \cref{th:types} we have $I+H_n\ge\beta I$, with $0<\beta\le1$. The $L^1$ estimate in \eqref{eq:paritykernel} gives a Hilbert--Schmidt error $O(n^{-1/2})$ by boundedness. Thus $I+A_n+Z_n$ has a uniform gap above zero. So do $I+A_n$ and $I+Z_n$. In fact if $A_n f=\lambda f$, $\lambda\le-1/2$ and $\|f\|_2=1$, then $\|Z_n f\|_2\le2\|Z_n A_n\|_{\op}=O(1/n)$ by \eqref{eq:mixpar} and transposition. Test the gap on $f$ and argue likewise with the operators interchanged. The same gap holds for $I+B_n$ by conjugation.
+
+For two bounded symmetric step kernels $R_0,R_1$ with these uniform bounds on the entries and gaps, one has
+\[
+ \left|\log\detreg(I+R_1)-\log\detreg(I+R_0)\right|
+ \le C\|R_1-R_0\|_{L^1}.
+\]
+Use a common refinement of their steps and differentiate along $R=(1-t)R_0+tR_1$. The trace pairing of $R_1-R_0$ is with
+\[
+ (I+R)^{-1}-I=-R+R(I+R)^{-1}R,
+\]
+which has uniformly bounded kernel. Indeed the two outside kernels in the second term have bounded row and column $L^2$ norms and the middle factor has bounded operator norm. Integration proves the estimate. Consequently both logarithms for $A_n,B_n$ converge at rate $O(1/n)$ by the Cauchy criterion, giving the asserted positive limits. The estimate also permits replacing $H_n$ by $A_n+Z_n$ at the same cost in the regularized logarithm.
+
+It remains to separate the two terms. Suppressing $n$ in $A_n,Z_n$, differentiate
+\[
+ \log\det(I+A+tZ)-\log\det(I+A)-\log\det(I+tZ)
+\]
+for $0\le t\le1$. The result is
+\[
+ -\tr\big((I+A+tZ)^{-1} A Z (I+tZ)^{-1}\big).
+\]
+The gaps on both paths follow from those at their endpoints. Each inverse differs from $I$ by an operator of bounded Hilbert--Schmidt norm. The trace is therefore $O(1/n)$ by \eqref{eq:mixpar}, using the trace Cauchy--Schwarz inequality for all terms except $\tr(AZ)$ itself. Integrating, and then subtracting traces, proves additivity of the regularized logarithms up to $O(1/n)$. Finally $\tr K_n=L+O(1/n)$ by \eqref{eq:sqK} and ordinary Riemann sums. This proves \eqref{eq:detsq}.
+
+Since $(\pi_{2n-1}/\pi_{n-1})^2=2\e^{-2n}(1+O(1/n))$ by Stirling's formula, \cref{eq:sqfinite,eq:detsq} and the rate estimates after \eqref{eq:alphalim} prove \cref{th:Qn}.\hfill$\square$
+
+\subsection{Numerical check}
+
+The script \code{experiments/square.py} iterates the positive grid equations, checks all four residuals and uses a Cholesky factorization of $I+K_n$. Write $C_n^*=2\e^{-3D_n/2}/\sqrt{\det(I+K_n)}$. The following are floating point estimates.
+\[
+\begin{array}{rrrr}
+\toprule
+ n &\alpha_n&C_n^*&\log\det(I+K_n)\\
+\midrule
+ 48&1.94428678&2.534727&-3.553054\\
+ 96&1.94407244&2.547279&-3.562918\\
+192&1.94401888&2.553749&-3.567988\\
+\bottomrule
+\end{array}
+\]
+Using two-grid extrapolation with the indicated powers of $n$ suggests $\alpha\approx1.94400102$, $C_\square\approx2.56$. For example at $n=27$ the reported count \cite{OEIS} divided by the main term of \eqref{eq:sqfinite} is approximately $1.0151$. Using the two extrapolated constants in \cref{th:Qn} instead gives approximately $0.9884$. The extrapolation assumes regular leading discretization errors. Its digits are illustrative, without a certified error interval.

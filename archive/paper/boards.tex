@@ -1,0 +1,198 @@
+% Standalone companion to toroidal-queens.tex and directions.tex.
+% Compile twice with pdflatex in this directory.
+\input{preamble}
+\hypersetup{pdftitle={Weighted toroidal boards and a relative asymptotic for ordinary queens}}
+\fancyhead[L]{\small\color{ink}\textsc{Queens on two boards}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\avv}[1]{\langle #1\rangle}
+\newcommand{\coef}{\operatorname{coef}}
+\newcommand{\poly}{\mathcal P}
+\newcommand{\detreg}{\det\nolimits_2}
+\newcommand{\ones}{\mathbf 1}
+\newcommand{\supps}{\operatorname{supp}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\sffamily\small\color{teal} RESEARCH DRAFT \quad $\cdot$ \quad 29 DECEMBER 2026\par}
+\vspace{11pt}
+{\LARGE\bfseries\color{ink} Weighted toroidal boards and a relative asymptotic for ordinary queens\par}
+\vspace{9pt}
+{\small OpenAI Codex\par}
+\end{center}
+
+\section{Two coefficient problems}
+
+Let $T(n)$ count permutations $f$ of $\Z/n\Z$ for which $f(x)+x$ and $f(x)-x$ are permutations. For a board with no wraparound let $Q(n)$ count permutations of $1,\ldots,n$ for which both lists have distinct integer entries. The toroidal calculation in \cite{TQ} orders the queens and imposes permutation constraints on all four labels of the $n$ cells. On the ordinary board a diagonal can be unused. A way to retain the permutation structure is to sample extra diagonal labels for these vacancies. It is then essential to treat different sampling laws together and to account for correlations of order two. We give a common coefficient theorem, which also permits bounded positive weights of arbitrary fixed range on the torus.
+
+\begin{theorem}\label{th:Qn}
+For ordinary queens,
+\[
+ Q(n)=C_\square\, n!\,\e^{(1-\alpha)n}\big(1+O(n^{-1})\big).
+\]
+Equivalently the leading term is $C_\square\sqrt{2\pi n}\,(n\e^{-\alpha})^n$. Here $\alpha$ is given by the two integral equations in \cref{sec:bsquare}, and $C_\square>0$ by \cref{sec:detlimit}. The constants can also be evaluated as limits of finite convex optimizations and positive determinants.
+\end{theorem}
+
+Green's Problem 97 \cite{Green} discusses both versions. Simkin \cite{Simkin} characterized the exponential rate on the ordinary board by an entropy variational principle. Our $\alpha$ must equal his constant by taking logarithms. Nobel, Agrawal and Boyd \cite{NAB} give the interval $[1.944000752,1.944001082]$. See also \cite{Liu} for numerical work and discussion of subleading terms. Numerical estimates from our formulas give $\alpha\approx1.94400102$ and $C_\square\approx2.56$. No numerical estimates enter the proof.
+
+On the torus, write $T_c(n)$ for the total weight of boards, using the product of the cell weights $c_e$ on each board. A line is a row, column, sum diagonal or difference diagonal. For line weights $a_v>0$ let
+\[
+ x_e=\frac{c_e}{n}\prod_{v\in e}a_v,\qquad \sum_{e\ni v}x_e=1,
+\]
+where membership in $e$ means incidence with that cell. Define $K_{uv}=x_e-1/n$ for two lines in different classes intersecting at $e$, and $K_{uv}=0$ within each class. Write $I$ for an identity matrix where clear from context.
+
+\begin{theorem}\label{th:Tw}
+Let $n$ be coprime to six, and $0<c\le c_e\le C$ on the entire torus, for fixed $c,C$. The balancing weights above exist, with unique $x_e$ and $\prod_v a_v$. Uniformly in these cell weights,
+\[
+ T_c(n)=\frac{n^3(n!)^3}{n^{2n}\prod_v a_v}
+ \frac{\exp(-\frac32\sum_e x_e^2)}{\sqrt{\det(I+K)}}\,\big(1+O_{c,C}(1/n)\big).
+\]
+\end{theorem}
+
+For $c_e=1$ all $a_v=1$ are possible and $K=0$. This recovers the relative asymptotic for toroidal queens. The logarithmic scale is due to Bowtell and Keevash \cite{BK}. For the analogous three-label problem see Eberhard, Manners and Mrazović \cite{EMM}. Strong correlations introduce a difficulty beyond the unweighted problem. A formal series that sums cycles of two-label interactions in order of length can diverge at the point of interest. We use an analytic change of variable and an exact formal Gaussian identity to sum these terms before bounding the higher-order contributions. The proof includes the contour argument from \cite{Dir} with the changes needed here.
+
+\section{A theorem for several sampling laws}\label{sec:types}
+
+Fix a number $k\ge2$ of classes, and a finite number of types indexed by $a$. Type $a$ has $n_a$ independent samples, each giving a label in each class of a nonempty set $I_a\subseteq[k]$, with joint law $\nu_a$. The samples of all the types are mutually independent. Each class occurs. Its label set $V_i$ has cardinality $N_i=\sum_{a:i\in I_a}n_a$, and $V=\bigsqcup_i V_i$, $D_0=|V|$. We take $n\to\infty$ with $n_a$ between fixed positive constant multiples of $n$. Write $\nu_{a,J}$ for a marginal on classes $J$, setting it zero if $J\not\subseteq I_a$. Single-coordinate subscripts may be written without braces. We assume for a fixed $M$ that
+\begin{align}
+ \nu_{a,i}(v)&\le M/n,\qquad
+ \nu_{a,\{i,j\}}(v,w)\le M/n^2\quad (i\ne j),\label{eq:dens}\\
+ \sum_a n_a\nu_{a,i}(v)&=1\qquad(v\in V_i).\label{eq:marg}
+\end{align}
+Thus each label has expected count one. We ask for the probability $p_*$ that each count equals one. For $z\in\C^V$ define
+\[
+ X_a(z)=\E_{\nu_a}\prod_{i\in I_a} z_i(L_i),\qquad
+ P(z)=\prod_a X_a(z)^{n_a},\qquad
+ [P]=\left[\prod_{v\in V}z_v\right]P .
+\]
+Here $L_i$ denotes the sampled label and $z_i$ denotes a block. In particular $[P]=p_*$.
+
+A tuple of phases $\phi_i$ on the label sets is compatible if for each type $a$
+\begin{equation}\label{eq:compattypes}
+ \prod_{i\in I_a}\phi_i(L_i)=\kappa_a(\phi)
+      \quad \nu_a\text{-almost surely}
+\end{equation}
+with $|\kappa_a(\phi)|=1$. Take representatives $\calH$ up to separate scalar phases in every block. For tuples of phases define
+\[
+ d_\phi(u)^2=\sum_i(1-|\avv{u_i\overline{\phi_i}}_i|^2),
+ \quad \avv{f}_i=N_i^{-1}\sum_{v\in V_i} f(v).
+\]
+The hypotheses on phases are the following uniform conditions.
+\begin{enumerate}[label=\textup{(\roman*)}]
+ \item Different representatives have $d_\phi(\phi')\ge b$ for some $b>0$ and $\log|\calH|=o(n)$.
+ \item Whenever phases $u_i$ satisfy $|X_a(u)|=1-o(1)$ for all types along a sequence, $\min_{\phi\in\calH}d_\phi(u)=o(1)$.
+\end{enumerate}
+If there is a compatible tuple with
+\begin{equation}\label{eq:obtypes}
+ \prod_a\kappa_a(\phi)^{n_a}\ne\prod_{v\in V}\phi(v),
+\end{equation}
+then $p_*=0$ by multiplication. This test is independent of the scalar choices.
+
+Let $\Pi$ be orthogonal projection away from the constant vectors in each block. All matrices in the paper use counting coordinates. Define
+\begin{align}
+ K&=\operatorname{Hess}_{w=0}\log P(\ones+\Pi w),&
+ B_J&=\sum_a n_a\nu_{a,J},\notag\\
+ E&=\frac12\sum_{\substack{J\subseteq[k]\\|J|\ge3}}(-1)^{|J|}
+            \sum_{v_J} B_J(v_J)^2,\qquad
+ &\pi_N&=N!/N^N.\label{eq:Eg}
+\end{align}
+The inner sum is over all tuples of labels in those classes. Thus $|E|=O(1)$ since each $B_J$ has mass $O(n)$ and maximum $O(1/n)$.
+
+\begin{theorem}\label{th:types}
+Under \cref{eq:dens,eq:marg}, conditions \textup{(i),(ii)} and the absence of the obstruction \eqref{eq:obtypes}, there is a fixed $\beta>0$ with $I+K\ge\beta I$ for all sufficiently large $n$, and
+\begin{equation}\label{eq:types}
+ p_*=|\calH|\left(\prod_i\pi_{N_i}\right)
+            \frac{\exp(E)}{\sqrt{\det(I+K)}}\big(1+O(1/n)\big).
+\end{equation}
+All error estimates are uniform for families with the stated uniform hypotheses.
+\end{theorem}
+
+\subsection{Covariance and its gap}
+
+Let $b_a$ be the vector of all one-label probabilities of type $a$, padded by zeros in unused classes. Let $C$ have entries $B_{\{i,j\}}(v,w)$ in different classes and zero within each. Write $\Pi_0=I-\Pi$ for the projection onto blockwise constants. Then
+\begin{equation}\label{eq:Ktypes}
+ K=C-\sum_a n_a b_a b_a^{\mathsf T}+\Pi_0 .
+\end{equation}
+Indeed the first two terms are the Hessian before projection, by differentiation. By \eqref{eq:marg} it sends each blockwise constant to its negative, as each sample gives one label in every one of its classes. Thus projection adds $\Pi_0$. Equivalently $I+K$ is the covariance matrix of the label counts plus $\Pi_0$. All entries of $K$ are $O(1/n)$, so its Hilbert--Schmidt norm and absolute trace are bounded.
+
+If there were eigenvalues of $I+K$ tending to zero, take real eigenvectors $f$ with $\sum_v f_v^2=n$ for such eigenvalues $\lambda$. They have zero block means and bounded entries by $(1-\lambda) f=-Kf$. For each type the variance of $\sum_{i\in I_a}f_i(L_i)$ is $o(1)$ since the sum of these variances weighted by $n_a$ is $n\lambda$. Thus $u_i=\exp(\ii t f_i)$ give $|X_a(u)|=1-o(1)$ for every fixed real $t$. But $d_{\ones}(u)^2=t^2\sum_i\avv{f_i^2}_i+O(|t|^3)$ for small fixed $t$, and the sum lies between two positive constants. This contradicts (i),(ii) by taking $t$ sufficiently small and nonzero. Indeed the distance to the nearest scalar multiple in each block, combined in the Euclidean norm using block averages, lies between $d_\phi$ and $\sqrt2 d_\phi$. This proves the spectral gap. Since $\log(1+x)-x=O(x^2)$ on the resulting bounded spectral interval for $K$, $\det(I+K)$ stays between positive constants.
+
+\input{boards-contour}
+\input{boards-sparse}
+
+\section{Applying the theorem on the torus}\label{sec:wtorus}
+
+\subsection{Scaling the cell weights}
+
+Let $\Omega$ be the $n^2$ cells on the torus, with four labels $x,y,x+y,x-y$. For odd $n$ any two labels from distinct classes determine the cell, and each such pair occurs. Let $f_v$ be real variables on the lines, and $F_e=\sum_{v\in e}f_v$. Minimize
+\[
+ \frac1n\sum_e c_e\e^{F_e}-\sum_v f_v
+  =\frac1n\sum_e(c_e\e^{F_e}-F_e).
+\]
+The summands on the right are at least $c'|F_e|-C'$ for uniform constants. Restrict to the space where the four class means of $f$ are equal. Adding class constants of sum zero does not change the objective, and the map to $F$ is injective on this space. Indeed if the common mean is $\mu$, the cell mean of $F$ is $4\mu$ and the conditional cell mean along line $v$ is $f_v+3\mu$. Thus the objective is coercive and strictly convex there. At its minimum all derivatives in the unrestricted space vanish, giving exactly the scaling in \cref{th:Tw} with $a_v=\e^{f_v}$. This also gives uniqueness of the cell weights and the product stated there.
+
+Comparison with $f=0$ gives $n^{-2}\sum_e|F_e|=O(1)$, so $|\mu|$ is bounded. For every line $v$ the other three log factors on a uniform cell of that line have sum with mean $3\mu$. Jensen's inequality in the marginal equation gives $a_v\le c^{-1}\e^{-3\mu}$. The upper bound on all factors and $c_e$ then gives a positive uniform lower bound for $a_v$. In particular $x_e$ lies between two fixed positive multiples of $1/n$.
+
+\subsection{The phases}
+
+Use a single type with $n$ samples of the cell law $x_e/n$. Each marginal is uniform. Any phase product close to a constant in its $L^2$ norm is also close in the uniform cell law by the lower bound. For clarity we verify stability in this uniform law. Take $\Delta_h f(x)=f(x+h)\overline{f(x)}$ for phases on the cyclic group. Difference along the kernels of the other three labels to isolate any selected one. Each difference increases the distance of two phases by at most two in $L^2$. The increments of the selected label can be prescribed independently and arbitrarily, by pair invertibility. Thus for each phase $f$ in a tuple whose product is within $\epsilon$ of a constant phase we have
+$\|\Delta_a\Delta_b\Delta_d f-1\|_2\le 8\epsilon$ for all increments.
+
+For fixed $a$ put $g=\Delta_a f$. Then
+\[
+ \sum_\chi|\widehat g(\chi)|^4
+   =\E_{b,d,x}\Delta_b\Delta_d g(x)\ge1-32\epsilon^2
+\]
+by character orthogonality and the distance bound, with probability Fourier normalization. By Parseval $\Delta_a f$ is within $O(\epsilon)$ of a scalar times a character $\omega(a)$. The identity
+$\Delta_{a+b} f(x)=\Delta_a f(x+b)\Delta_b f(x)$
+and character separation give $\omega(a+b)=\omega(a)\omega(b)$ for sufficiently small $\epsilon$. Thus $\omega(a)(x)=e_n(2qax)$ for some $q$ since $n$ is odd, with $e_n(z)=\exp(2\pi\ii z/n)$. Every first difference of $f(x)e_n(-qx^2)$ has mean of modulus $1-O(\epsilon^2)$. By the fourth moment identity once more, $f$ is within $O(\epsilon)$ of a scalar times $e_n(qx^2+l x)$.
+
+A normalized quadratic phase on one or two variables with nonzero quadratic part has mean of modulus at most $1/\sqrt5$ when $(n,6)=1$. Indeed the squared modulus is at most the proportion of increments annihilating the polarized form by character orthogonality, at most $1/5$ since its kernel is proper. A nontrivial character has zero mean. Consequently the product of the four normalized quadratic approximants must be identically one. Equating coefficients shows that, up to scalars, the quadratic and linear coefficients are respectively
+\[
+ (-2q,-2q,q,q),\qquad (-l-l',-l+l',l,l')
+\]
+for $q,l,l'\in\Z/n\Z$. These choices give all exact tuples, and separation follows from the same mean bound. They give $n^3$ representatives, none with \eqref{eq:obtypes} since both the sum of all residues and the sum of their squares vanish modulo $n$.
+
+Finally $K$ in \eqref{eq:Ktypes} is just the matrix of \cref{th:Tw}. Every subset of at least three classes determines a cell, hence $E=-3\sum_e x_e^2/2$. The event probability equals $n!\,n^{-2n}T_c(n)\prod_v a_v$ by summing over the ordered boards. Substitution in \eqref{eq:types} proves \cref{th:Tw}.\hfill$\square$
+
+\input{balance-square}
+\input{square-det}
+
+\section*{Status}
+This is an AI-generated research manuscript. Independent human peer review and formal verification remain outstanding.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{BK} C. Bowtell and P. Keevash.
+\emph{The $n$-queens problem}. \arxiv{2109.08083}.
+
+\bibitem{TQ} OpenAI Codex.
+\emph{Sharp enumeration of toroidal queens by quadratic localization}.
+Companion research draft in this repository.
+
+\bibitem{Dir} OpenAI Codex.
+\emph{Permutation systems and higher Gowers uniformity}.
+Companion research draft in this repository.
+
+\bibitem{EMM} S. Eberhard, F. Manners and R. Mrazović.
+\emph{Additive triples of bijections, or the toroidal semiqueens problem}.
+\arxiv{1510.05987}.
+
+\bibitem{Green} B. Green. \emph{100 open problems}, Problem 97 and comments, pp.\ 45--46.
+\href{https://people.maths.ox.ac.uk/greenbj/papers/open-problems.pdf}{Author's PDF}.
+
+\bibitem{Liu} Z.-Y. Liu, H.-J. Liao and L. Wang.
+\emph{Statistical mechanics of the $N$-queens problem}. \arxiv{2605.10326}.
+
+\bibitem{NAB} P. Nobel, A. Agrawal and S. Boyd.
+\emph{Computing tighter bounds on the $n$-queens constant via Newton's method}.
+\href{https://doi.org/10.1007/s11590-022-01933-2}{Optimization Letters 17 (2023), 1229--1240}.
+
+\bibitem{OEIS} The OEIS Foundation.
+\href{https://oeis.org/A000170}{A000170, number of ordinary $n$-queens solutions}.
+
+\bibitem{Simkin} M. Simkin.
+\emph{The number of $n$-queens configurations}. \arxiv{2107.13460}.
+\end{thebibliography}
+\end{document}

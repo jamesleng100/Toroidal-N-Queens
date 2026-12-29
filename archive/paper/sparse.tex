@@ -1,0 +1,67 @@
+\section{A linear range of sparse supports}\label{sec:sparse}
+\input{interpolation}
+For $A\subseteq[n]$ let $\Pi_A$ be the projection that averages coordinates outside $A$ and applies identity minus averaging in each coordinate in $A$. These commuting operations give $\sum_A\Pi_A F=F$. Call a label active when its coordinate belongs to the chosen support in that column. Since integration against $\mu$ kills a position with no active labels and integration against $\nu_0$ kills one with any active labels,
+\begin{equation}\label{eq:bm}
+ b_m=\sum_{|\bigcup_i A_i|=m}\E_{\nu^{\otimes n}}\prod_{i=1}^4
+            (\Pi_{A_i}F)(X^{(i)}).
+\end{equation}
+Only terms with at least three active labels at every position in the union can survive, by pair independence. In the cyclic Fourier representation, $\Pi_A$ retains exactly the frequencies supported on all of $A$ and nowhere else. Orthogonality forces the four frequencies to be $(-\xi-\zeta,-\xi+\zeta,\xi,\zeta)$. Thus $b_m$ is exactly the contribution in \eqref{eq:fourier} with $|\supp(\xi)\cup\supp(\zeta)|=m$.
+
+\begin{lemma}\label[lemma]{lem:sparse}
+For each fixed $K>0$ there is $\delta_K>0$ such that
+$|b_m|\ll_K \e^{-Km}$ for $0\le m\le\delta_K n$.
+This also holds for the sum in \eqref{eq:bm} with absolute values inside the expectation, provided we retain only patterns with at least three active labels per position in the union.
+\end{lemma}
+\begin{proof}
+For $0\le j\le n$ write $(n)_j=n(n-1)\cdots(n-j+1)$, $U_j=n^j/(n)_j$ and extend $\U(z^j)=U_j$ by linearity. For a string $v$ let $\pi$ be the partition of $A$ into fibers of $v|_A$. The projection formula of \cite[Lemma 4.4]{Latin} gives
+\begin{equation}\label{eq:fiber}
+ (\Pi_A F)(v)=(-1)^{|A|-|\pi|}\U\left(\prod_{B\in\pi}(|B|z-1)\right).
+\end{equation}
+Indeed the conditional expectation of $F$ on positions $A'\subseteq A$ is $U_{|A'|}$ times injectivity there. In the alternating sum over $A'$, one can choose at most one position per fiber. This yields \eqref{eq:fiber}.
+
+Set $h_j=\U((z-1)^j)$. For polynomials of degree below $n$, $n\U((z-1)f)=\U(z^2 f')$, as is seen on monomials. Thus $h_0=1$, $h_1=0$ and
+\[
+ (n-j)h_{j+1}=j(h_{j-1}+2h_j),\qquad 1\le j<n.
+\]
+For $j\le m\le n/2$, induction gives $0\le h_j\le6^j(m/n)^{\ceil{j/2}}$, using $j/(n-j)\le2m/n$. Expand each factor in \eqref{eq:fiber} as $(|B|-1)+|B|(z-1)$. Singleton fibers require a factor $z-1$. Since $\prod_{B\in\pi}(2|B|-1)\le3^{|A|}$, if $s$ is the total number of singleton fibers across the four active strings, then
+\begin{equation}\label{eq:singles}
+ \prod_i|(\Pi_{A_i} F)(X^{(i)})|\le C^m(m/n)^{\ceil{s/2}} .
+\end{equation}
+In this proof $C$ denotes an absolute constant which may increase.
+
+Fix the union, its active sets and the cells on it. Join two positions if they share a label in some column active at both. Remove every two-vertex component in which all active labels at both vertices are repeated. Write $a$ for the number of removed pairs and $r=m-2a$. The remaining vertices still have $s$ singleton fibers.
+
+For each remaining vertex $v$ let $k_v$ count its active labels and $t_v$ the number of those repeated elsewhere. Fix the identities of these $r$ residual positions. In a uniformly random order of those positions let $R_v$ count the active labels at $v$ already seen in their respective active columns. Put
+\[
+ z_v=(2-R_v)_+,\quad Z=\sum_v z_v,\quad
+ d_v=1-\E z_v+(k_v-t_v)/2 .
+\]
+We claim
+\begin{equation}\label{eq:order}
+ \E Z\le r+s/2-r/12.
+\end{equation}
+If $t_v\le2$ then $z_v=2-R_v$ and $\E R_v\ge t_v/2$, so $d_v\ge k_v/2-1\ge1/2$. For $t_v\ge3$ and at least two neighbors, choose three repeated labels and a witness neighbor for each, using at least two distinct neighbors. This is possible since one may first choose two different labels with different witnesses. Count the witnesses earlier than $v$ with multiplicity to bound $R_v$ from below. For three distinct witnesses we obtain $\E z_v\le(2+1)/4=3/4$. For multiplicities two and one we obtain $\E z_v\le2/3+1/6=5/6$. Thus $d_v\ge1/6$.
+
+If $t_v\ge3$ with just one neighbor, $\E z_v=1$ and $d_v\ge1/2$ unless $t_v=k_v$. In that exceptional case $d_v=0$. Two exceptional vertices cannot be neighbors by the removal of pairs. Two cannot have the same neighbor either. Their active column sets overlap, so they would share a label and be adjacent. Thus the exceptional vertices inject into the others, giving $\sum d_v\ge r/12$ and \eqref{eq:order}.
+
+For $r>0$ let $B=\min(2r,\floor{r+s/2-r/12})$. At least $1/(48r+24)$ of all orders have $Z\le B$. Indeed this is immediate if $B=2r$, and otherwise Markov's inequality at $B+1$ works since the bound in \eqref{eq:order} is a multiple of $1/12$. For a given order, specify at each step which active columns have already seen the new label, in at most $16^r$ ways overall. Each vertex has at most $n^{z_v}r^{2-z_v}$ choices of its cell. With one old label there are at most $r$ choices of label and $n$ completions for each. With two or more, two old labels suffice to determine the cell. Averaging these counts over orders shows that for fixed supports, $r$ and $s$ the residual cells can be assigned in at most
+\[
+ C^r n^{2r}(r/n)^{2r-B}
+\]
+ways. For $r=0$ take this to be one.
+
+Choose the positions and pair decomposition in at most $n^m/(2^a a! r!)$ ways and the active column sets in at most $5^m$ ways. Each removed pair has at most $n^2$ choices of cells. Divide by $n^{2m}$ for the probability and insert \eqref{eq:singles}. For $r>0$ the resulting bound at fixed $a,r,s$ is
+\[
+ \frac{C^m}{a!}\frac{n^r}{r!}(r/n)^{2r-B}(m/n)^{\ceil{s/2}}
+ \le \frac{C^m}{a!}(m/n)^{r-B+\ceil{s/2}}
+ \le \frac{C^m}{a!}(m/n)^{\ceil{r/12}} .
+\]
+Here $r!\ge(r/\e)^r$ and when $B>r$ we used $(m/r)^r\le\e^{m/\e}$. The rightmost estimate also holds for $r=0$. The number of possible $s$ is at most $4r+1$, absorbed in $C^m$. Hence the starred sum of absolute values is bounded by
+\begin{equation}\label{eq:comb}
+ C^m\sum_{2a+r=m}\frac{(m/n)^{\ceil{r/12}}}{a!}.
+\end{equation}
+The $m=0$ case is one by definition. Multiply by $\e^{Km}$ and take $\delta_K\le1/2$ small enough that $C\e^K\delta_K^{1/12}<1/2$. The sum over $a,r$ is dominated by the product of a convergent exponential series and a geometric series, proving the lemma.
+\end{proof}
+
+Only the fact that every pair of labels determines the cell was needed for the collision bound. This is why the constants in the sparse estimate require no arithmetic hypotheses beyond invertibility of the label pairs.
+

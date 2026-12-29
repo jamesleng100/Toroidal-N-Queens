@@ -1,0 +1,301 @@
+\section{Strong complete mappings of all finite abelian groups}\label{sec:strong}
+
+Return to the four labels $x,y,P=x+y,Q=x-y$, with no assumption on the order of the finite abelian group $G$. A permutation counted by $T(G)$ is called a \emph{strong complete mapping}. Evans \cite{Evans} proved that $T(G)>0$ precisely when each of the Sylow subgroups at two and three is trivial or noncyclic. Say that $G$ is eligible in this case. We give a relative count covering all these groups. The distinction from \cref{sec:slopes} is that $P,Q$ need not be independent.
+
+Write
+\[
+ K=G[2],\quad d=|K|,\quad H=2G,\quad h=|H|,\quad n=dh,
+ \qquad p_j=j!/j^j.
+\]
+Set $\theta_h=(1-1/h)^{h-1}$ for $h>1$ and $\theta_1=1$.
+
+\begin{theorem}\label{th:strong}
+Uniformly as $n\to\infty$ through eligible finite abelian groups,
+\begin{equation}\label{eq:strong}
+ T(G)=(1+o(1))\, n h|\calB(H)|\, (h!)^d d^n p_n^2
+                   \,\e^{-1/2}\theta_h .
+\end{equation}
+\end{theorem}
+
+For odd order, $h=n$ and $\theta_h\to\e^{-1}$. For an elementary abelian two-group, $h=1$ and the two diagonals coincide, giving the one-diagonal count of \cite{EMM}. The factor $(h!)^d d^n$ is the number of choices satisfying both diagonal conditions, with the points indexed by $P$. Indeed $Q$ must permute the $h$ elements of each coset of $H$. For each such pair of labels there are $d$ choices of $(x,y)$, since $2x=P+Q$ and $y=P-x$.
+
+We prove the result first for $h$ tending to infinity and then for each fixed $h$. These cases give uniformity by subsequence extraction. The proofs use different localizations. In the first case the models allow arbitrary phases of the diagonal cosets. In the second we first impose the diagonal conditions and use Fourier analysis on a large direct summand of exponent two.
+
+\subsection{The common phase calculation}\label{sub:strongphase}
+
+We record the discrete part of the symmetry group, also on possibly ineligible groups. Let $F_1,F_2$ be unit phases on $G$ normalized to be one at zero. Ask when
+\begin{equation}\label{eq:phasePQ}
+ F_1(x)F_2(y) R(P)S(Q)=1
+\end{equation}
+for some unit phases $R,S$. Then the complete list of the first two phases is
+\[
+ F_1(x)=q(2x)\chi(x),\qquad F_2(y)=q(2y)\psi(y),
+ \qquad \chi|_K=\psi|_K .
+\]
+Here choose one quadratic refinement $q$ for each symmetric bicharacter on $H$, in the sense of \cref{sec:slopes}, and take $\chi,\psi$ characters of $G$. Each character of $K$ has $h$ extensions, by the elementary character theory of finite abelian groups. Thus the number of pairs is
+\begin{equation}\label{eq:Nphase}
+ N_G=n h |\calB(H)|=\exp(o(n)).
+\end{equation}
+
+Indeed successive differences along the kernels of the three other forms still isolate each of the first two phases with arbitrary increments. Hence both are quadratic by \cref{lem:derivatives} and the even-order modification in \cref{sec:slopes}. Differences along $(s,-s)$ and $(t,t)$ give equality of the two polarizations. Translation by $(k,k)$ for $k\in K$ shows, by varying one argument at a time, that the common polarization vanishes on $K$ in either slot. It descends via doubling to $H$. After removing its refinement, the remaining characters must agree on $K$, where all characters are real. Conversely these conditions give a function of $P,Q$ alone, since choices of preimages differ by $(k,k)$. Its mixed differences along $(s,-s),(t,t)$ are trivial. Thus on each coset square $(c+H)^2$ it factors as a function of $P$ times a function of $Q$, giving \eqref{eq:phasePQ}. This last implication follows just by taking a rectangle with one fixed corner. The ambiguity is multiplication of $R$ by a separate scalar on each coset and of $S$ by its reciprocal.
+
+For eligible groups the product over all labels in \eqref{eq:phasePQ} is one by Evans' existence theorem. Here is a direct check. Taking $y=0$ reduces the product to $\prod_y F_2(y)$. The product of a character is one since $\sum_y y=0$, by pairing inverses and using the absence of a unique involution. With $B$ the polarization of $q$, one has
+\[
+ \left(\prod_{t\in H}q(t)\right)^2=\prod_{t\in H}B(t,t)
+\]
+by pairing $t$ with $-t$ in the two copies. The diagonal product on the right has order dividing two by the cyclic-generator calculation in \cref{sec:slopes}, since the Sylow three-subgroup of $H$ is that of $G$. For even eligible groups $4\mid d$, enough since $q(2y)$ uses each value $d$ times. For odd order the product is one, since the right side has odd order and every refinement also has odd order by the halving formula and a character. This verifies the product identity without any existence input. Conversely a unique involution contradicts the sum test, and a nontrivial cyclic Sylow three-subgroup gives a bicharacter supported there with diagonal product a primitive cube root. Then the $d$th power of the refinement product cannot be one, so \eqref{eq:phasePQ} obstructs any solution.
+
+\subsection{Localization on cosets as the doubling image grows}\label{sub:growing}
+Let $\nu$ be the four labels of a uniform point. Under $\nu$ the pair $P,Q$ is uniform on the $nh$ pairs in a common coset. Let $\nu_0$ use the same diagonal pair law, with $x,y$ independent uniform and independent of that pair. Put $\mu=\nu-\nu_0$. The tensor $X$ of \eqref{eq:extraction} has norm at most one by pairing $(x,P)$ against $(y,Q)$. For each of the $N_G$ pairs above, fix phases $\phi=(F_1,F_2,R,S)$ satisfying \eqref{eq:phasePQ}. Use the model
+\[
+ A_\phi(z)=\int \prod_{i=1}^4 f_i(t_i)\,\diff\nu_0(t),
+ \qquad f_i=\sqrt n\, z_i\,\overline{\phi_i}.
+\]
+Then $X(z)$ is the analogous integral with $\nu$. The model is the product of two means times the normalized pairing of the two diagonal coset means. Its norm is also at most one. We show that \eqref{eq:local} holds with these models and $B_\phi=X-A_\phi$, as $h\to\infty$.
+
+
+\paragraph{Derivative nets.}
+Use the sampling in \cref{lem:entropy} at a fixed radius $\alpha$. The mean square error is now bounded by
+\[
+ 4d/m+3n/m^2+n^2/m^3 .
+\]
+In the diagonal terms of the variance, the sum of squares involving a pair of inputs is at most $d$ since no pair has more than $d$ preimages. In the distinct-summand covariances the only shared sample can be one diagonal when the output index is the other diagonal. In that case the sum of absolute off-diagonal contributions is bounded by
+\[
+ \frac1m\sum_{p,q}
+  \left(\sum_{x+y=p,\, x-y=q}|z_1(x)z_2(y)|\right)^2
+ \le d/m
+\]
+by Cauchy--Schwarz. Take $m=\ceil{C_\alpha(n^{2/3}+d)}=o(n)$ with $C_\alpha$ sufficiently large. Using $\binom nj\le(\e n/j)^j$ in the support count and the same norm cut and mesh as before gives log covering number $O_\alpha(m\log(\e n/m))=o(n)$. Add the normals for the model derivatives too. In each block these lie in the unit ball of a space of dimension at most $d$, spanned by the chosen phase times coset indicators or a subspace thereof. Taking the union over \eqref{eq:Nphase} still costs log size $o(n)$. This gives \eqref{eq:weak} for all the models in the contour proof.
+
+\paragraph{Stability.}
+For unit $u_i$, if $1-|X(u)|$ and $M(u)$ tend to zero, then some model satisfies $|A_\phi(u)|=1-o(1)$, uniformly. Indeed the phase product on uniform cells is within $o(1)$ of a scalar in $L^2$, by the same pairing as for the norm. The three differences for each of the first two slots therefore yield normalized quadratics up to scalar factors and $o(1)$ in $L^2$. Substitute them into the phase product. All mixed differences used for \eqref{eq:phasePQ} now hold to $o(1)$, uniformly in the increments. The quotient of the two polarizations is a bicharacter uniformly close to one, so it is trivial by character orthogonality. Likewise translation by $(k,k)$ shows the product of the corresponding derivatives is close to one in $L^2$ for every $k\in K$. These products are scalar multiples of characters in $(x,y)$ and must be constant. Thus the common polarization descends, and the remaining character ratio on $K$ is identically one, being uniformly close to one. This gives an exact pair on the list. Removing the corresponding phases, the first two inputs in probability normalization are within $o(1)$ of unit constants. Replacing them by these constants costs $o(1)$ in either tensor, and the two tensors then agree. This proves stability. Distinct normalized pairs differ in at least one slot by a nonconstant normalized quadratic phase. The squared gap bound $1/2$ gives disjointness of $|A_\phi(u)|>1-\eta^2$ for small $\eta$.
+
+\paragraph{Size of the remainder.}
+In such a neighborhood write the first two $f_i$ at $u$ as their means plus deviations. Write $f_3,f_4$ as coset means $a,b$ plus deviations. All four deviations have $L^2$ norm $O(\eta)$ since $|A_\phi(u)|>1-\eta^2$ and each projection has norm at most one. Moreover $|\E_c a(c)b(c)|\ge1-\eta^2$, so $b$ is within $O(\eta)$ of a unit multiple of $\bar a$ in $L^2$. Since $\||a|-1\|_{L^2}\le O(\eta)+\sqrt{M(u)}$, the product $ab$ is within $O(\eta+\sqrt{M(u)})$ of a unit constant in $L^1$ by Cauchy--Schwarz.
+
+In $B_\phi(u)$, terms with no deviation in the first two slots vanish since the diagonal laws agree. With just one of the first two deviations, and at most one diagonal deviation, the terms vanish because a coset mean is a function of either diagonal and each single axis is independent of either diagonal. Terms of total order at least three cost $O(\eta^3)$ by the tensor bounds. For the term with both axis deviations and no diagonal deviation, replace $ab$ by the unit constant just found. This gives zero since the two axes are independent. Conditional on their sum coset the axes still have uniform marginals, so the conditional mean absolute product of the deviations is $O(\eta^2)$. We have proved
+\[
+ |B_\phi(u)|\ll\eta^2(\eta+\sqrt{M(u)}).
+\]
+
+With $\eta=\delta^{2/5}$ the far estimate \eqref{eq:far} holds outside the stated neighborhood using $|A_\phi|\le1-\eta^2$. Inside it, if $M(u)\le \eta^{3/2}$ the remainder is $O(\eta^{11/4})=o(\delta)$. The proof of \eqref{eq:near} gives the same exponential gain with $C\eta^{11/4}$ in place of $2^{k+1}\eta^3$ in the intermediate bound. If $M(u)>\eta^{3/2}$ the absolute sum of the full binomial series divided by $V^n$ in \eqref{eq:compare} is bounded by $\exp(O(\eta^2+\gamma)n)$. For any radius below $1/2$ the gain in \eqref{eq:radial} suffices. Otherwise the geometric-mean bound for $Q(\overline W)$ in the contour proof saves $\exp(-\eta^{3/2}n/4)$ for small enough $\gamma$. This dominates the loss for small $\delta$. The argument outside all the neighborhoods uses stability as before. All constants are fixed before $n$ tends to infinity. The contour proof of \eqref{eq:local} now applies throughout.
+
+All $N_G$ terms again agree by the global phase product. For $n$ independent rows of the reference law the probability of four permutations is $p_n^3p_h^d\ge\e^{-4n}$, by first making the $P$ column a permutation and then completing the $Q$ permutations in the separate cosets. Thus for sufficiently small fixed $\delta>0$ and some $c>0$ we have
+\begin{equation}\label{eq:cosetloc}
+ \frac{T(G)}{N_G (h!)^d d^n p_n^2}
+   =\sum_{m\le\delta n}b_m+O(\e^{-cn}),\qquad
+ b_m=\frac{\binom nm}{U_m(n)}
+   \int\prod_{i=1}^4\big(U_m(n) I_m^{(i)}\big)
+         \prod_{C} U_{m_C}(h)\,\diff\mu^{\otimes m}.
+\end{equation}
+Here $I_m^{(i)}$ tests injectivity in column $i$, $C$ runs over the $H$-cosets, and $m_C$ counts marked rows whose diagonal labels lie in $C$. We use $U_j(l)=l^j/(l)_j$ for $0\le j\le l$ and zero for $j>l$. To verify the formula, condition on the $m$ marked rows. Relative completion probabilities for $x,y,P$ supply $U_m(n)$ each under injectivity. Given completion of $P$ there are $h$ positions of each coset, so completing $Q$ gives the last product. If $m_C>h$, injectivity already fails. The factor in front follows by multiplying the reference probability by $n^{2n}/n!$.
+
+
+\subsection{A sparse estimate uniform in the number of cosets}\label{sub:strongsparse}
+
+For $1\le m\le\delta n$ put $D=\min(h,n/m)$. We claim, with absolute $C_0$ and $\beta>0$, that the absolute contributions described below satisfy the bound
+\begin{equation}\label{eq:strongs}
+ C_0^m\sum_{2a+r=m}\frac{D^{-\beta r}}{a!}.
+\end{equation}
+There are two issues compared with \cref{lem:sparse}. The coset completion factors can leave only two active columns at a position. Also the two diagonal labels together may have $d$ different preimages. The following proof retains a small saving in both cases.
+
+Expand each $U_m(n) I_m^{(i)}$ by the projections of \cref{sec:sparse} on subsets of $[m]$. Write $E$ for a further subset of positions, and $e_C$ for its number of members of coset $C$. Finite differences give
+\[
+ \prod_C U_{m_C}(h)=\sum_{E\subseteq[m]}\prod_C c_{e_C},
+ \quad c_j=\sum_{i=0}^j(-1)^{j-i}\binom ji U_i(h),\quad
+ |c_j|\le C_0^j\min(1,j/h)^{j/2}
+\]
+with $c_0=1$. For $j\le h/2$ use the recurrence for $h_j$ following \eqref{eq:fiber}. For the rest use $U_i(h)\le\e^i$ for every $i$, by monotonicity of the geometric mean of the first $i$ factors in $(h)_i$ and $h!\ge(h/\e)^h$, with the zero extension understood.
+
+For rows outside $E$ the law $\mu$ kills every test of two labels. For rows in $E$ this is still true after conditioning on their coset except for the pair $x,y$. Indeed each single axis is independent of either diagonal, which determines the coset, and the two diagonal laws agree. Thus only patterns with at least three active labels per row or with just $x,y$ active on a row of $E$ need be retained. For these patterns $\mu$ may be replaced by $\nu$, since under $\nu_0$ an active axis integrates to zero independently of everything else. We bound the sum with absolute values after these steps.
+
+Form the graph and remove $a$ fully repeated two-row components as in \cref{lem:sparse}. Each such pair consists of the same cell twice since the shared labels include an invertible pair. Write $r=m-2a$ and let $s$ be the total number of singleton active fibers. For a uniform random order of the residual rows, let $R_v$ be the largest number, capped at two, of independent active labels at $v$ repeated earlier. Here any two labels except $P,Q$ are counted as independent. If there are $k_v$ active labels at $v$ of which $t_v$ are repeated, set
+\[
+ \delta_v=\E R_v+(k_v-t_v)/2-1.
+\]
+
+We give the complete list of possible losses from the bound $\delta_v\ge1/6$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item A row with at least three active labels has them all repeated with a single neighbor, and has no other neighbor.
+\item Just three labels are active, comprising $P,Q$ and an axis. The two diagonal labels repeat with a single common neighbor, each with no other witness. The axis is a singleton or has exactly one witness different from this neighbor.
+\item Only $x,y$ are active, and each occurs at most twice.
+\end{enumerate}
+All three types have $\delta_v=0$. To verify the list, with just $x,y$ active the expectations for the two independent labels add, with at least $2/3$ for a label having two or more witnesses. For $k_v\ge3$ and $t_v\le2$ use $\E R_v\ge t_v/2$ except for the pair $P,Q$. For that pair, if different witnesses can be chosen we have $\E R_v\ge2/3$, and otherwise we have $1/2$. If $k_v=4$ and $t_v=3$, two independent repeats already suffice for $\delta_v\ge1/2$.
+
+For three or four fully repeated labels, a triple containing both axes with at least two distinct witnesses gives $\E R_v\ge7/6$ as in \cref{lem:sparse}. Such a triple is available in the four-label case unless there is just one neighbor. For the triple consisting of one axis and the two diagonals, if the diagonals have distinct witnesses available, take them. If the axis witness is a third vertex the usual expectation $5/4$ falls by at most $1/12$, the probability of seeing the two diagonal witnesses before $v$ and the axis witness after it. If it coincides with one of them the repeated witness supplies an independent pair and the expectation is at least $7/6$. When the two diagonal labels have only one common witness, any axis with at least two witnesses contributes at least $2/3$ in addition to the $1/2$ from the diagonals. This proves the list. Rows of type (a) inject by their neighbors into the other rows with at least three active labels, by exactly the overlap argument of \cref{lem:sparse}.
+
+For type (b) call a row successful in the order if the common witness is earlier and the axis has not been seen. This has probability at least $1/6$. Instead of the usual $mn$ choices for $R_v=1$, we then have at most $md$ choices, since a single earlier row supplies both diagonals. This saves at least a factor of $D$.
+
+For type (c) call a row free when neither label has been seen, of probability at least $1/3$. All type (c) rows belong to $E$. Call a coset light if $e_C<h/\sqrt D$. Charge a saving $D^{1/4}$ per light type (c) row from $c_{e_C}$. Among the other cosets record the set of those containing at least 24 residual rows of type (c). If this set has size $L$, then $L\le m\sqrt D/h$, so
+\[
+ L/d\le(m/n)\sqrt D\le(m/n)^{1/2}.
+\]
+A free type (c) row in these recorded cosets therefore has at most $n^2(m/n)^{1/2}$ choices. The set can be specified in at most
+$\binom dL\le C_0^m(n/m)^L$ ways, since $(\e m/L)^L\le\e^m$. At most $24m\sqrt D/h$ type (c) rows in nonlight cosets remain uncharged.
+
+
+To combine the savings write $Z$ for the number of successful rows of type (b), $B$ for the number of light rows of type (c), and $J$ for the number of free type (c) rows in recorded cosets. For a given assignment and order put
+\[
+ W=\left(\sum_v R_v+s/2-r+J/2-L\right)\log(n/m)
+         +(Z+B/4)\log D ,
+\]
+summing over the $r$ residual rows. By the preceding estimates,
+\begin{equation}\label{eq:score}
+ \E_{\rm order} W\ge \beta r \log D-O(m)
+\end{equation}
+for an absolute $\beta>0$. Indeed $\sum\delta_v$ supplies $1/6$ per ordinary row, the successful rows supply at least $1/6$ per row of type (b) in expectation in units of $\log D$, and together these account also for the injected rows of type (a), at most doubling their number. For $b$ type (c) rows in recorded cosets, $\E J/2-L\ge b/6-b/24=b/8$. Light rows give $1/4$ each and the remaining loss is at most $O(m\log D/\sqrt D)=O(m)$.
+
+For each fixed order, multiply the absolute contribution of every assignment by $\exp(W)$. The sum for given $a,r$ is at most $C_0^m/a!$, increasing $C_0$ if necessary. Here are the details. Choose the marked positions, removed pair decomposition and residual positions in at most $n^m/(2^aa!r!)$ ways, and use at most an absolute constant to power $m$ choices of the support and $E$ data and the types, witness columns and successes at each step. We need only record which columns have a repeat, not the identity of the earlier row. There are at most $n^{2a}$ assignments to the pairs. Once the recorded coset set is chosen, the residual cells have at most
+\[
+ n^{2r}(m/n)^{\sum_v R_v+J/2}D^{-Z}
+\]
+choices. Indeed the ordinary bound uses $n^{2-R_v}m^{R_v}$ choices per row, with the improvements for successful and free rows just proved. Multiply by $n^{-2m}$ for their probability, bound $1/U_m(n)$ by one, and insert the projection and coset weights at most $C_0^m(m/n)^{s/2}D^{-B/4}$ from \eqref{eq:singles} and the finite differences. The factor $\exp(W)$ cancels all the displayed costs except for the factorials and $m^r/r!\le\e^m$. This proves the stated weighted sum estimate. Averaging it over orders and using $\E\exp(W)\ge\exp(\E W)$ with \eqref{eq:score} proves \eqref{eq:strongs}.
+
+Since $D$ can be made uniformly large by choosing $\delta$ small and taking $h$ sufficiently large, \eqref{eq:strongs} gives a summable majorant over $m$. For fixed $m$ only the terms $r=0$ can survive. Nonempty $E$ also gives a vanishing contribution by the finite difference bound, using the same pair count. For $m=2a$ and $E$ empty there must be a common cell on each pair, independently chosen up to restrictions between different pairs. Unintended active collisions between pairs have probability $O_m(1/n)$. Each column contributes $(-1)$ per active pair to leading order by \eqref{eq:fiber}, since all relevant $U_i(n)$ tend to one. There are four choices of three active labels and one of four on a pair, giving $-4+1=-3$. The choice of positions, the pairing and the probability of common cells give the limit
+\[
+ \binom{n}{2a}\frac{(2a)!}{2^aa!}n^{-2a}(-3)^a
+ \ \longrightarrow\ \frac{(-3)^a}{2^aa!}.
+\]
+Thus the sum in \eqref{eq:cosetloc} tends to $\e^{-3/2}$, as required when $h$ tends to infinity.
+
+
+\subsection{Fourier projection for a fixed doubling image}\label{sub:smallh}
+
+For fixed $h$ write $G=G_0\oplus V$ where $V$ is an elementary abelian two-group of order $b$ and $|G_0|=g\le h^2$. Indeed take all cyclic summands of order two in $V$ in a primary decomposition. Every remaining even cyclic summand has order at most the square of the order of its doubling image. We may fix $G_0$ and take $b\to\infty$. Now $n=gb$ and $2G_0=H$.
+
+Index the rows by $P=(p,v)\in G_0\oplus V$. Use the uniform sampling with both diagonals permutations described just after \cref{th:strong}. Independently for each $v$, choose a uniform permutation $p\mapsto q$ preserving the cosets of $H$ in $G_0$ and assign independently to each row a uniform compatible pair $i,j$ in $G_0$ with $i+j=p,\ i-j=q$. Call these choices a pattern on the block indexed by $v$. Then choose independently in each row a uniform $u\in V$, and set
+\[
+ x=(i,u),\qquad y=(j,v-u).
+\]
+We have to multiply the probability of permutations in $x,y$ by $(h!)^d d^n$.
+
+For $z,w\in\C^G$ put $f=\sqrt n\,z$, $g'=\sqrt n\,w$, and define
+\[
+ Y(z,w)=\E\prod_{P\in G} f(x_P)g'(y_P).
+\]
+The required probability is $\calC(Y)$ with two slots. Conditional on the diagonal labels, the row factors are independent. Their expectations give a matrix indexed by the allowed pairs
+\[
+ M_{P,Q}=\E_{i,j\mid p,q}\ \sum_{\lambda\in\widehat V}
+          \widehat f_i(\lambda)\widehat {g'}_j(\lambda)\lambda(v),
+ \qquad f_i(u)=f(i,u),\quad g'_j(u)=g'(j,u).
+\]
+The hats use probability normalization on $V$. In particular $Y$ is the product over the $H$-cosets of the permanents of the $h$ by $h$ blocks of $M$, each divided by $h!$. Insert arbitrary scalar multipliers $t_\lambda$ on the corresponding summands in $M$ to form $Y^{\bf t}$. For
+\[
+ a_\lambda=\E_i|\widehat f_i(\lambda)|^2,\qquad
+ b_\lambda=\E_j|\widehat {g'}_j(\lambda)|^2
+\]
+the sums over $\lambda$ are $\norm z^2,\norm w^2$ respectively. We have
+\begin{equation}\label{eq:msperm}
+ |Y^{\bf t}(z,w)|^{1/n}\le
+ \left(\E_{P,Q}|M^{\bf t}_{P,Q}|^2\right)^{1/2}
+ \le \left(\sum_\lambda |t_\lambda|^2 a_\lambda b_\lambda\right)^{1/2}.
+\end{equation}
+Here $(P,Q)$ is taken uniformly among allowed pairs. The second inequality is Parseval in $v$ followed by Jensen, since averaging the conditional choices of $i,j$ over uniform allowed $p,q$ makes $i,j$ independent uniform in $G_0$.
+
+For the first inequality use the permanent bound of Carlen, Lieb and Loss \cite{CLL} followed by the arithmetic-geometric mean inequality, first over the columns and then the cosets. Here is a short proof of the bound. The maximum of the absolute value of a complex symmetric multilinear form on a tuple of unit vectors in finite dimension is attained on a constant tuple. Indeed among maximizers maximize the sum of squared absolute inner products over pairs. For two nonparallel vectors $a,b$ in the tuple, consider replacing both by the normalized sum or both by the normalized difference, with respective weights $\norm{a\pm b}^2/4$. Both choices still maximize the absolute value, by the two-slot polarization identity and the triangle inequality. The weighted average of their contributions to squared inner products with the remaining vectors is unchanged by the parallelogram identity, but the pair's own term increases strictly. This proves the assertion. The permanent on $h$ equal unit columns is at most $h!h^{-h/2}$ by the geometric mean bound, giving the claim after rescaling columns.
+
+
+For a selected $\lambda$ set $t_\lambda=1$ and $t_\mu=t$ for all $\mu\ne\lambda$, writing $Y_\lambda(t)$ for the result. For a sufficiently small fixed $\delta>0$ we claim
+\begin{equation}\label{eq:smallhloc}
+ \calC(Y)=\sum_{\lambda\in\widehat V}\sum_{m\le\delta n}
+          \calC([t^m]Y_\lambda(t))+O(\e^{-(2+c)n})
+\end{equation}
+for some $c>0$. We spell out how \eqref{eq:msperm} allows the two-slot deformation of \cref{sec:loc} to give this estimate.
+
+Use as normals nets of the complex unit balls of the individual frequency spaces of each slot, with all phase rotations allowed before taking the nets. There are $2b$ spaces of dimension $g$ so the log size is $o(n)$ for fixed accuracy. The projection residual on the ball of radius $R$ therefore has component of norm at most $\tau$ in each frequency space. As in \eqref{eq:compare}, write the two blocks of the retained vector as $\rho_i u_i$ and put $V_*=(\rho_1+\gamma)(\rho_2+\gamma)$. For $|t_\mu|\le2$ the matrix mean-square norm in \eqref{eq:msperm} changes by at most $4R\tau$ on passing from the retained blocks to the original input. Indeed a term with one residual slot costs at most $2R\tau$ by the second inequality of \eqref{eq:msperm} and the maximum frequency component bound. Take $4R\tau\le\gamma^3$. Thus the upper bound on $|Y^{\bf t}|^{1/n}/V_*$ is the last expression of \eqref{eq:msperm} computed on unit directions $u_1,u_2$, plus $\gamma$.
+
+Now $\sum_\lambda a_\lambda=\sum_\lambda b_\lambda=1$ on these directions. If $a_\lambda,b_\lambda$ are both greater than $4/5$, then on $|t|=2$ the squared bound for $Y_\lambda(t)$ on the directions is at most
+\[
+ a_\lambda b_\lambda+4(1-a_\lambda)(1-b_\lambda)\le1 .
+\]
+Cauchy's estimate bounds the tail $m>\delta n$, divided by $V_*^n$, by $2^{1-\delta n}(1+\gamma)^n$. There is at most one such $\lambda$. For any other $\lambda$ use $|t|=1/2$. The squared bound on the directions is at most $4/5$, by maximizing $ab+(1-a)(1-b)/4$ when $\min(a,b)\le4/5$. Thus the low-degree sum divided by $V_*^n$ is at most $2^{1+\delta n}(\sqrt{4/5}+\gamma)^n$. If there is no distinguished frequency, $\sum_\lambda a_\lambda b_\lambda\le4/5$. Indeed if the maximum $a_\lambda$ exceeds $4/5$, use $b_\lambda\le4/5$ there and $a_\lambda b_\lambda+(1-a_\lambda)(1-b_\lambda)\le4/5$. This gives the fixed loss for $Y$ itself.
+
+First choose $\delta$ small, then $\gamma$ small. Applying \eqref{eq:radial} with $k=2$ and \eqref{eq:vol} now gives the required gain on the ball. On the complement use \eqref{eq:msperm} with all multipliers of modulus one and Cauchy's estimate on the unit circle, bounding $Y$ and every coefficient by $(\norm z\norm w)^n$. Thus the same choice of $R,\eps$ and then $\tau$ as in the contour proof controls the outer region too. This proves \eqref{eq:smallhloc}. All $b$ summands indexed by $\lambda$ agree by multiplying the two inputs by $\lambda$ in the $V$ coordinate. This shifts the Fourier indices, multiplies every row by $\lambda(v)$ and preserves the coefficient, since the product of any character over $V$ is one for $b\ge4$.
+
+
+\subsection{The finite-dimensional balance condition}\label{sub:balance}
+
+Call the patterns balanced if there are $b$ occurrences of each $i$ on the first axis and $b$ occurrences of each $j$ on the second axis. This is necessary for the squarefree coefficient on either side of \eqref{eq:smallhloc}. The probability of balance satisfies
+\begin{equation}\label{eq:balprob}
+ \Prob(\text{balance})=(1+o(1))\,g h|\calB(H)|\,
+           \theta_h\,(p_n/p_b^g)^2 .
+\end{equation}
+Moreover on any fixed number of distinct blocks the conditional patterns tend in law to independent copies of the unconditional pattern.
+
+To prove these facts, let $Z$ be the vector of counts of the two axis labels on a single block of $g$ rows, minus one in each coordinate. Delete the coordinates corresponding to zero on each side, which are determined by the other coordinates. Each coordinate of $Z$ has mean zero. To compute its covariance, let $a,b'$ be real functions of mean zero on $G_0$, and take the statistic
+\[
+ \sum_{p\in G_0} (a(i_p)+b'(j_p)).
+\]
+Here $i_p,j_p$ are the axis labels at $p$. Mean-zero functions represent all tests of the reduced vector by subtracting a constant from each side. The sum of the individual variances is $g(\|a\|_{L^2}^2+\|b'\|_{L^2}^2)$, because $i_p,j_p$ are separately uniform for each $p$, and independent uniform when $p$ is also sampled uniformly. This is the covariance form for two independent histograms of $g$ uniform labels each.
+
+For the cross terms suppose first $h>1$. Rows in different cosets are independent. Write $\bar a(t),\bar b'(t)$ for the means on the fibers of doubling over $t\in H$. Given $p,q$ the conditional mean is
+\[
+ F_p(q)=\bar a(p+q)+\bar b'(p-q).
+\]
+Within a coset both its row sums and its column sums vanish. Sampling without replacement, distinct rows $p,p'$ in the coset have covariance
+$-\E_q F_p(q)F_{p'}(q)/(h-1)$ for $q$ uniform there. Summing over all ordered distinct pairs leaves
+\[
+ \frac{1}{h-1}\sum_p\E_q F_p(q)^2
+   =\frac{g}{h-1}\left(\|\bar a\|_{L^2}^2+\|\bar b'\|_{L^2}^2\right).
+\]
+The last equality uses independence of $2i_p,2j_p$ for a uniform allowed pair. Thus relative to the independent histogram covariance the eigenvalues are $h/(h-1)$ on the two spaces of mean-zero functions of the doubled label, of dimension $h-1$ each, and one on the orthogonal complement. In particular the covariance is nonsingular and the inverse square root of the determinant ratio is $\theta_h$. If $h=1$ the cross terms vanish and the same conclusion holds.
+
+The points of modulus one of the characteristic function of $Z$ on the torus correspond to two unit phases on $G_0$, normalized at zero, whose product over all axis labels occurring in a block is constant on its patterns. Varying the choice of one $i_p,j_p$ shows that the product in that row is a function of $p,q$. Swapping two images in one coset permutation shows that all two-by-two minors of this function on each coset square vanish. Thus it factors on each such square, exactly the condition \eqref{eq:phasePQ}. Conversely that equation suffices. There are $g h|\calB(H)|$ such points by \eqref{eq:Nphase}. At each, the constant phase of the centered counts raised to the $b$th power is one. Indeed the phase on centered counts is the inverse of the product of the four phases on $G_0$, and lifting the four phases to $G$ gives its $b$th power in the product test there. Eligibility of $G$ suffices here, even if $G_0$ is ineligible.
+
+For clarity, Fourier inversion for the probability that $b$ independent copies sum to zero integrates the $b$th power of the characteristic function over the torus with probability measure. Outside any fixed neighborhoods of the listed points this integral is exponentially small. At each point the integrand in translated coordinates equals that at zero by the phase test. Near zero, in radian coordinates $w$, the characteristic function is $1-\tfrac12 w^{\mathsf T}\Sigma w+O_g(|w|^3)$ with $\Sigma$ the covariance just calculated. Scaling by $b^{-1/2}$ and using a Gaussian majorant gives a contribution proportional to $(\det\Sigma)^{-1/2}$ times $b^{-(g-1)}$, with the same proportionality constant as for the two independent histograms. In the independent model the origin is the only peak and the probability is exactly $(p_n/p_b^g)^2$ by the multinomial formula. This proves \eqref{eq:balprob}. If finitely many patterns are held fixed, the same peak phases multiply to one and the finitely many prescribed factors in translated coordinates converge to one after scaling. Hence the conditional law assertion also follows by Fourier inversion. In dimension zero these statements are immediate.
+
+
+\subsection{The local correction for a fixed doubling image}
+
+Consider the trivial frequency in \eqref{eq:smallhloc}, conditional on balance. In each of the $g$ classes of the first axis and $g$ classes of the second we need a permutation of $V$. Write $F^{(b)}$ for the permutation indicator divided by $p_b$ on $V^b$. For a set $U$ of $m$ marked positions let $U_i$ and $U'_j$ be the marked subsets in the respective classes. Conditional on a balanced pattern, the contribution of this marking to the coefficient divided by $p_b^{2g}$ is
+\begin{equation}\label{eq:smallhmarks}
+ \E\left[\prod_i(\Pi_{U_i} F^{(b)})((u_e)_{e:\, i_e=i})
+ \prod_j(\Pi_{U'_j} F^{(b)})((v_e-u_e)_{e:\,j_e=j})\right],
+\end{equation}
+where $e$ runs over positions, $v_e$ is their block label and $u_e$ are uniform independent. Indeed at unmarked positions the constant Fourier term replaces the two $V$ labels by independent uniforms. At a marked position the remaining Fourier terms use their joint law minus the independent law. This kills a projection unless both coordinates are active, and for active coordinates we may integrate using the joint law alone. This also shows why any ordering of the positions in a class gives the same expression.
+
+Average \eqref{eq:smallhmarks} over the balanced patterns and sum over the choices of the marks. Suppose $s$ different $v$-blocks are touched. By exchangeability one may choose the $s$ blocks in $\binom bs$ ways, assign their order uniformly, and choose a nonempty subset of the $g$ positions within each. Equivalently the ordered block labels are a uniform injection into $V$, independent of the corresponding patterns. A projection on marked coordinates depends only on the selected entries, by \eqref{eq:fiber}. Consequently we need no information from untouched blocks except balance. With respect to independent uniform block labels the density for this injection is
+\[
+ U_s(b) I_s(v_1,\ldots,v_s)=\sum_{A\subseteq[s]}\Pi_A F^{(b)},
+\]
+where $I_s$ tests injectivity of the single list. In this last projection the $b-s$ unused variables can be filled arbitrarily. A block with only one marked position must have active $v$ in the term, since otherwise independent uniform $v,u$ make the two marked axis coordinates independent, annihilating their centered factors.
+
+Here is the bound allowing $m$ to grow. Use a graph on the $s$ blocks, joining two if their active labels in the same column are equal. For this purpose different axis classes are different columns, and the active $v$ values form one further column. Within a block of $j$ marked positions the variables are $v,u_1,\ldots,u_j$. The labels are
+\[
+ u_\ell,\quad v-u_\ell\quad(1\le\ell\le j),
+ \qquad\text{and possibly }v .
+\]
+The singleton penalty from all the projections is at most $C_g^m(m/b)^{S/2}$, where $S$ counts singleton fibers across all active columns, provided $m\le\delta n\le b/2$. Here and below $C_g$ may increase. Remove $a$ two-block components consisting of two blocks with one mark each in which all three labels in each block are repeated. There remain $r=s-2a$ blocks.
+
+In a random order of these residual blocks, take as pivots independent constraints on the current variables imposed by within-block equalities or previously seen labels. These are scalar equations over $\mathbb F_2$ applied coordinatewise to the elementary abelian group $V$. Write $L_v$ for the available rank at a block and $S_v$ for its number of singleton labels. We have
+\[
+ \sum_v(\E L_v+S_v/2)\ge r+r/12 .
+\]
+Indeed a one-mark block has three labels with any two independent. As in \cref{lem:sparse}, its contribution is at least $1+1/6$ except when all labels repeat with a single neighboring block, when it is one. Two exceptional blocks cannot be each other's only neighbors by the removal of pairs, and they cannot have the same neighbor because the common witness for their active $v$ label would join them as well.
+
+For a block with at least two marks we claim a contribution of at least $3/2$. Two distinct internal comparison edges give rank two, since an internal comparison has the form $u_\ell=u_{\ell'}$. The same pair cannot provide comparisons on both axes as the two $G_0$ sums $p$ in the block are distinct. With exactly one internal comparison, choose one of the labels on the opposite axis at its endpoints. This label is either a singleton or has probability at least $1/2$ of being seen earlier, and its equation is independent of the internal comparison. With no internal comparisons use the four axis labels of two marked positions. Any three are independent, so the rank from these four is at least $3/4$ times the number seen earlier. Each is a singleton or has a witness earlier with probability at least $1/2$. This proves the claim and hence the displayed sum by the injection of the exceptional blocks.
+
+
+For a fixed order and fixed pattern on the touched blocks, a block of available rank $l$ costs at most $C_g(m/b)^l$ in probability. There are boundedly many choices of equations up to the earlier labels to be used, at most $m$ choices per earlier value, and the independent variables are uniform. Each removed pair costs $b^{-2}$ since the $v$ and $u$ values must agree. Choosing the blocks and pairing uses
+\[
+ \binom bs\,\frac{s!}{2^aa!r!}\le \frac{b^s}{2^aa!r!}
+\]
+choices. All choices of mark sets, active $v$ labels and ranks cost at most $C_g^m$. These bounds are uniform in the patterns, whose probabilities sum to one. As in \eqref{eq:score}, multiply the absolute summands by $(b/m)^{\sum_v L_v+S/2-r}$ and sum, giving at most $C_g^m/a!$ since $m^r/r!\le\e^m$. Averaging over orders and applying Jensen shows that for given $m,a,r$ the absolute sum is at most
+\[
+ \frac{C_g^m}{a!}(m/b)^{r/12},\qquad 2a+r\le m\le g(2a+r).
+\]
+This is summable uniformly in $b$ for sufficiently small fixed $\delta=\delta(g)$, since $m/b\le g\delta$ and the number of possible $m$ at each $a,r$ is at most $g(2a+r)+1$. For fixed $m$ only the removed pairs remain in the limit.
+
+In such a pair there must be one marked row per block with identical $i,j$ on both rows. For two independent patterns the expected number of choices of such a pair of positions is exactly one. Their $p=i+j$ must agree and there are $g$ choices of $p$, each giving equal $i$ with probability $1/g$. For a fixed number of disjoint pairs this expectation tends to the same product under conditioning on balance by \cref{sub:balance}. Each pair gives sign $(-1)^3=-1$ from the three projections by \eqref{eq:fiber}. The probability of an unintended repeated label between different pairs given the matches is $O_m(1/b)$, and projections for fixed $m$ are uniformly bounded. Thus the limiting contribution for $m=2a$ is
+\[
+ \lim_{b\to\infty}\binom b{2a}\frac{(2a)!}{2^aa!}b^{-2a}(-1)^a
+     =\frac{(-1)^a}{2^aa!}.
+\]
+The odd contributions tend to zero. We obtain $\e^{-1/2}$ after summation.
+
+Multiplying this local limit by $p_b^{2g}$, the balance probability \eqref{eq:balprob} and the $b$ terms of \eqref{eq:smallhloc} gives
+\[
+ \calC(Y)=(1+o(1))\,p_n^2\, n h |\calB(H)|\,\theta_h\,\e^{-1/2}.
+\]
+The additive error of \eqref{eq:smallhloc} is negligible since $p_n^2\ge\e^{-2n}$. Multiplication by the number of choices with bijective diagonals proves \cref{th:strong}.\hfill$\square$
+

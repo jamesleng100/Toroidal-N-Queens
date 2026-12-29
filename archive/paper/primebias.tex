@@ -1,0 +1,177 @@
+\section{What bounded polynomial tests see}\label{sec:polybias}
+
+For the Boolean middle slice Kalai, Lifshitz, Minzer and Ziegler \cite{KLMZ} compare the normalized indicator with a modular-weight condition in Gowers norms. In the permutation problem the moment constraints alone already describe the joint law of any bounded number of bounded-degree polynomials to error $O(1/n)$ in the setting below. Each additional order of precision costs just two more coordinates in the support cutoff. We will also sharpen \cref{cor:lift}.
+
+Write $L_s=\sum_{|A|\le s}\Pi_A F$. In this section $D_j$ denotes \eqref{eq:phaseproj} with $\mathcal R=\cP_j(G)$, indexed by degree. A polynomial test of complexity $(d,m)$ is any function
+\[
+ f(x)=\Gamma(\varphi_1(x),\ldots,\varphi_m(x)),\qquad |\Gamma|\le1,
+\]
+where each $\varphi_i$ is a polynomial phase of degree at most $d$ on $H=G^n$. There is no regularity assumption on $\Gamma$.
+
+\begin{theorem}\label{th:factor}
+Fix $m,d\ge1$, an integer $l\ge0$ and $\epsilon>0$. Suppose $G$ is a finite abelian group of order $n$ with all prime divisors of $n$ at least $n^\epsilon$. Uniformly for tests of complexity $(d,m)$,
+\begin{equation}\label{eq:polyt}
+ \left|\E_S f-\E_H f D_d L_{2l}\right|
+ \ll_{m,d,l,\epsilon} n^{-l-1}.
+\end{equation}
+For $l=0$ this gives an $O_{m,d,\epsilon}(1/n)$ bound in total variation between the joint laws under permutations and under uniform sampling conditioned on all degree $\le d$ moment constraints. For $l>0$ the approximating measure may be signed. Both the exponent and the cutoff in \eqref{eq:polyt} are sharp, even for primes and one linear test.
+\end{theorem}
+
+\begin{theorem}\label{th:shplift}
+Under the same group hypothesis, fix $a\ge0$ and $d\ge2$. Suppose $\varphi$ is a polynomial phase of degree at most $d$ and $|\E_S\varphi|\ge n^{-a}$. Then for sufficiently large $n$ there are $\psi\in\cP_d(G)$ and a character $\chi$ with support at most $2\floor a$ and product of its component characters trivial, such that
+\begin{align}
+ \left|\E_H \varphi\,\overline{\Psi\chi}\,D_{d-1}\right|&\gg_{a,d,\epsilon} n^{-a},\label{eq:sharpambient}\\
+ \max_{\theta\in\cP_{d-1}(G)}
+ \left|\E_H \varphi(x)\,\overline{\Psi(x)\chi(x)\prod_i\theta(x_i)}\right|
+ &\gg_{a,d,\epsilon} n^{-a}/|\cP_{d-1}(G)|.\label{eq:sharpambient2}
+\end{align}
+The top derivative of $\psi$ is unique. For cyclic groups the second bound is $\gg_{a,d,\epsilon} n^{-a-d+1}$. The support bound and the loss of $d-1$ in the exponent for cyclic groups cannot in general be improved.
+\end{theorem}
+
+The proof has two independent steps. A calculation with subgroups of characters gives a sharp support cutoff. A polynomial regularization then reduces to those subgroups. We include the case of small prime divisors for the first step as the threshold for linear tests changes there.
+
+\subsection{Linear observations on every finite abelian group}
+
+Use additive notation for the dual, calling its elements frequencies. Put $\sigma=\sum_{g\in G}g$, so $D_1=n\one_{\sum_i x_i=\sigma}$. Write $\widehat g(\eta)=\E_H g\overline{\eta}$, and put
+\[
+ M_n=\frac{\log n}{\log\log n}\qquad(n\ge 16).
+\]
+\begin{lemma}\label{lem:linfactor}
+Suppose $|g|\le1$ has Fourier support in a subgroup $V\le\widehat H$ of size at most $n^m$, with $m$ fixed. For fixed $l\ge0$,
+\[
+ |\E_S g-\E_H gD_1 L_{2l}|\ll_{m,l} n^{-l-1} M_n^{2l+2}.
+\]
+The factor $M_n^{2l+2}$ may be removed if each prime divisor of $n$ is at least $n^\epsilon$, allowing the constant to depend on $\epsilon$. If $|\E_S g|\ge \tfrac12 n^{-a}$ for fixed $a\ge0$, there is a frequency $\eta$ of support at most $2\floor a$ with trivial product of component characters and
+\[
+ |\widehat{gD_1}(\eta)|\gg_{a,m}n^{-a}.
+\]
+This last bound holds for arbitrary $G$.
+\end{lemma}
+
+\begin{proof}
+Let $U=V+\operatorname{diag}(\widehat G)$. Frequencies at distance greater than $K$ in Hamming distance from the diagonal have permutation mean $O_B(n^{-B})$ for arbitrarily large fixed $B$ by taking $K=2r-2$ with $r>4B+1$. Indeed $D_1 L_K$ has zero Fourier coefficient there, and \eqref{eq:dKs} with $D=2$ bounds every Fourier coefficient of $F-D_1 L_K$ by its $U^2$ norm. Take $B>m+l+a+3$. We may take $K$ larger when convenient. Summation over at most $n^m$ frequencies makes this error negligible.
+
+Each remaining frequency has a unique representative of support at most $K$ after a diagonal shift, for $n>2K$. Group the translates using the prescribed sum on $S$ and the Fourier series of $D_1$. For an exact support $T$ of size $t\le K$ their contribution to $\E_S g$ is
+\begin{equation}\label{eq:linsupport}
+ \frac{n^t}{(n)_t}
+ \sum_{\pi} w(\pi)n^{-r(\pi)}
+ \sum_{\eta\in W_{T,\pi},\ \supp\eta=T}
+ \widehat{gD_1}(\eta),
+\end{equation}
+where $\pi$ ranges over partitions of $T$ without singletons,
+\[
+ \begin{split}
+ W_{T,\pi}&=\{\eta\in U:\supp\eta\subseteq T,\ 
+                   \textstyle\sum_{i\in B}\eta_i=0\ (B\in\pi)\},\\
+ w(\pi)&=\prod_{B\in\pi}(-1)^{|B|-1}(|B|-1)!,\qquad r(\pi)=t-|\pi|.
+ \end{split}
+\]
+Indeed, the marginal density on $T$ is $n^t/(n)_t$ times injectivity. Expand the latter using signed permutations as in \cref{cor:lift} and group their cycles into blocks. For the resulting equality indicator the Fourier average is $n^{-r(\pi)}$ on the stated equations, zero otherwise. Singletons would violate exact support. This also proves that $\E_H g D_1 L_{2l}$ gives exactly the terms with $t\le 2l$, since $L_{2l}$ retains just the Fourier coefficients of $F$ on those supports.
+
+All $T$ with nonzero contributions lie in a set $Z$ of $O_{m,K}(\log n)$ positions. In fact generate the subgroup of $U$ spanned by its elements of support at most $K$, adding generators of that kind one at a time. Each addition at least doubles the size, and the union of the selected supports contains every $T$. Under the prime divisor hypothesis the size increases by at least $n^\epsilon$, so $|Z|\ll_{m,K,\epsilon}1$.
+
+The inner sum in \eqref{eq:linsupport} has modulus at most $2^t$. Use inclusion-exclusion on coordinates required to be nonzero. The sum on any resulting subgroup $W$ equals $\E_{W^\perp}gD_1$, of modulus at most one since $W$ meets the diagonal trivially. As $r(\pi)\ge\ceil{t/2}$, this proves the improved approximation when $|Z|$ is bounded. For arbitrary $G$ the same argument makes the total from $t>2\floor a$ negligible compared with $n^{-a}$.
+
+For the inverse assertion use the cardinality bound $|W_{T,\pi}|\le n^{r(\pi)}$. The groups with size below $n^{r(\pi)-1/2}$ contribute $o(1)$ to the sum of these sizes times $n^{-r(\pi)}$, as there are $O_{m,K}((\log n)^K)$ choices. In every remaining group, each coordinate in $T$ has projection size at least $n^{1/2}$ since fixing it leaves at most $n^{r(\pi)-1}$ choices, for $t>0$. Greedily adjoining such groups whenever they cover a new coordinate increases the size of the generated subgroup by at least $n^{1/2}$ at each step. Hence the union of those $T$ has bounded size, and the weighted sum of cardinalities including the empty support is $O_{m,K}(1)$. This proves the inverse assertion, taking $K$ for this purpose in terms of $a,m$ only.
+
+For the optimum general approximation bound consider only $T\subseteq Z$. Greedily adjoin groups $W_{T,\pi}$ if some coordinate outside the union of the previously selected $T$ has projection size at least $(\log n)^{1/2}$ on that group. There are $O_m(M_n)$ additions, by the same growth argument. Let $Z_0$ be the union of the selected $T$. Every coordinate outside $Z_0$ now has projection of size at most $(\log n)^{1/2}$ in every group under consideration.
+
+Fix $t$, $S_0=T\cap Z_0$ of size $s_0$, and the pattern of $\pi$ with the other $u=t-s_0$ positions listed in increasing order. Sum over $R=T\setminus S_0\subseteq Z\setminus Z_0$. Impose exact support outside $Z_0$ and expand the remaining exact-support conditions by inclusion-exclusion on $S_0$. In each resulting term, for a fixed frequency on $R$, the allowed extensions form an empty set or a coset of a subgroup $W$ supported on $S_0$. Here $W$ is independent of $R$ and the prescribed frequencies, since it is obtained by setting all outside frequencies to zero. The sum of $\widehat{gD_1}$ on a coset $\xi+W$ is
+\[
+ \E_{W^\perp} D_1 g\,\overline{\xi}.
+\]
+The weight $D_1$ gives a probability measure on $W^\perp$. Under this measure representatives for different outside frequencies are orthogonal. Indeed a nonzero inner product would require their difference to belong to $W+\operatorname{diag}(\widehat G)$, which is impossible by restriction outside $Z$ and then outside $Z_0$. Using exact support on $R$ avoids repetitions across choices of $R$. The number of possible outside frequencies is $O_{m,K}((\log n)^{3u/2})$ by the projection bound. Bessel's inequality and Cauchy--Schwarz thus bound the sum of absolute coset sums by $O_{m,K}((\log n)^{3u/4})=O_{m,K}(M_n^u)$. Summing over the $O_{m,K}(M_n^{s_0})$ choices of $S_0$ gives a total
+$O_{m,K}(n^{-\ceil{t/2}}M_n^t)$ at support size $t$. Summing for $2l<t\le K$ proves the lemma.
+\end{proof}
+
+The logarithmic factor here is necessary. Let $n$ run through powers of five and $G$ be cyclic. Put $b=\floor{M_n/4}$ and take $c$ a power of five in $[b^2,5b^2]$. Let $g$ test that the first $b$ entries are pairwise different modulo $c$. The Fourier support lies in a group of size $c^b\le n$, and $\E_H g=(c)_b/c^b$ is bounded away from zero. Since $D_1$ has conditional mean one on every proper subset of coordinates, $\E_H gD_1 L_{2l}=\E_H gL_{2l}$. Only supports in the first $b$ sites survive. For $g=1$ the projection on a subset of $t$ such sites takes the constant value
+\[
+ \Delta^t u_0=\sum_{j=0}^t(-1)^{t-j}\binom tj u_j,\qquad
+ u_j=n^j/(n)_j.
+\]
+Summing over all subsets gives $u_b$, and $\E_S g=u_b\E_H g$. Every $\Delta^t u_0$ is nonnegative. Indeed expand $u_j=\prod_{i=1}^{j-1}(1-i/n)^{-1}$. The coefficient at $n^{-v}$ counts lists of $v$ ordered pairs $1\le a_i<b_i\le j$ with $b_i$ weakly increasing. Binomial inversion keeps just those lists using all $t$ labels, by order-preserving relabeling. The series converge for $t\le b$. At $t=2l+2$ the pairings alone give $(2l+1)!!n^{-l-1}$. Thus the omitted sum times $\E_H g$ is $\gg_l M_n^{2l+2}n^{-l-1}$ as asserted.
+
+\subsection{Reduction of the nonlinear tests}
+
+Assume now the prime divisor condition of \cref{th:factor}. Write
+\[
+ G=\bigoplus_{p\mid n}\ \bigoplus_{i=1}^{b_p}\Z/p^{e_{pi}}\Z.
+\]
+The sum of the exponents is at most $1/\epsilon$. For large $n$ every $p$ exceeds $d+1$. Use $x_{pi}\in(\Z/p^{e_{pi}}\Z)^n$ for the variables of one cyclic summand across all sites. For a fixed prime $p$, a nonzero multidegree $\alpha\in\Z_{\ge0}^{b_p}$ and $h\le h_\alpha=\min_{i:\alpha_i>0}e_{pi}$, we may evaluate a multihomogeneous polynomial $P$ of degrees $\alpha_i$ in these sets of variables modulo $p^h$. Its phase is $e_{p^h}(P)$.
+
+Every phase on $H$ of degree at most $d$ is, up to a scalar, a product of such phases with $|\alpha|\le d$ and $h=h_\alpha$. Indeed, for the highest degree $j$ restrict its symmetric $j$-linear derivative to each choice of cyclic summands in the $j$ arguments. It is one for mixed primes, and otherwise takes values among $p^{h_\alpha}$-th roots of unity for the corresponding multiplicities $\alpha$. Substitution of the same variable in all arguments and division by $j!$ in the additive exponents reconstruct a degree-$j$ polynomial with that derivative. This follows by polarization, since exactly the $j!$ permutations survive $j$ differences of the diagonal evaluation. Divide out the resulting phase and induct. The same argument on $G$ identifies a basis of moment conditions for $D_d$,
+\[
+ M_{p,\alpha}(x)=\sum_{a=1}^n\prod_{i=1}^{b_p}x_{pi,a}^{\alpha_i}
+       \pmod{p^{h_\alpha}},\qquad 1\le|\alpha|\le d.
+\]
+These sums vanish on $S$. For any $i$ with $\alpha_i>0$, scale that component of $G$ by a unit whose $\alpha_i$th power differs from one modulo $p$. Uniqueness of the coefficients in the corresponding polynomial on $G$ follows by polarization in each multidegree, or by taking coordinate differences of the highest degree, with $\prod_i\alpha_i!$ invertible. In particular
+\[
+ |\cP_d(G)|=\prod_{p,\alpha}p^{h_\alpha}\le n^{C_{d,\epsilon}} .
+\]
+The same polynomial bound holds for $N_{j+1}$ in \cref{th:dcube} at every $j\le d$.
+
+We will use the following consequence of \cref{th:dcube}. For fixed $j\ge2$, $j\le d$, if a degree $\le j$ phase $v$ has mean of modulus at least $n^{-b}$ on $S$, then for some $\psi\in\cP_j(G)$
+\begin{equation}\label{eq:polartop}
+ \operatorname{bias}(B_v\overline{B_\Psi})\ge n^{-C_{d,\epsilon}(1+b)}
+\end{equation}
+at order $j$. Here $b\ge0$ is fixed. As in \cref{cor:lift}, choose $r=O_{d,\epsilon}(1+b)$ large enough that the residual at $D=j+1$ has norm $o(n^{-b})$. The Fourier sum for $L_{2r-2}$ and the number of available modulations have product at most $n^{O_{d,\epsilon}(1+b)}$. A correlation of inverse polynomial size gives \eqref{eq:polartop} by taking $j$ differences. For an ambient mean of that size we can take $\psi=1$.
+
+Here and below, evaluating a phase at the coordinates of a list means using arbitrary characters of the corresponding cyclic value groups. Call the $M_{p,\alpha}$ the protected generators. Split the input phases as above, with all their nonconstant polynomials as auxiliary generators. An auxiliary has type $(p,\alpha,h)$ and is evaluated modulo $p^h$ with $1\le h\le h_\alpha$. Its height may decrease during the argument.
+
+\begin{lemma}\label{lem:regD}
+Given a fixed initial number of phases and any fixed increasing function $b(L)>0$, we may recover their values from the protected generators and a bounded number of auxiliaries. If $L$ is the total number of resulting generators, every product of characters of their values involving at least one nontrivial character on a nonlinear auxiliary has mean of modulus less than $n^{-b(L)}$ on $H$ and on $S$. This remains true after multiplication by an arbitrary character on $H$. Bounds and the threshold for $n$ may depend on $d,\epsilon$, the initial count and the function $b$.
+\end{lemma}
+
+\begin{proof}
+For fixed $(p,\alpha)$ with $j=|\alpha|\ge2$, consider nontrivial linear combinations over $\mathbb F_p$ of all auxiliaries of that multidegree, reducing their polynomials modulo $p$. Use the following replacement rule if such a combination equals
+\begin{equation}\label{eq:repl}
+ c M_{p,\alpha}+\sum_{\ell=1}^v R_\ell S_\ell\pmod p,\qquad
+ v\le C_{d,\epsilon}(1+b(L)).
+\end{equation}
+Here $L$ is the current count and $R_\ell,S_\ell$ are multihomogeneous of positive total degrees with multidegrees adding to $\alpha$. We specify the sufficient size of the constant below. Zero combinations of leading polynomials with nonzero coefficient vector are included.
+
+Solve for a participating auxiliary of smallest height $h$. Lift the resulting relation coefficientwise to modulus $p^h$ using the available polynomials for other generators, which all have sufficient height. Introduce the lifted factors as new auxiliaries of height $h$ and lower total degrees. The discrepancy is $p$ times a polynomial of the old multidegree modulo $p^{h-1}$. Add that polynomial if $h>1$. These data recover the removed auxiliary exactly. For termination, order the counts of nonlinear auxiliaries by descending total degree and then descending height. Each step decreases that tuple lexicographically. Including linear counts last, there are finitely many possible child tuples from each tuple by the bound in \eqref{eq:repl}. The resulting tree of tuples has bounded depth, since otherwise successive choices of a child of unbounded depth would give an infinite strictly decreasing chain. The initial tuples are bounded uniformly. In particular all uses of the large-field estimates below involve only a bounded list of thresholds.
+
+To verify the stopping criterion, suppose a product as stated has mean at least $n^{-b(L)}$ in modulus on $H$ or $S$. Let $j$ be the largest total degree of a nonlinear auxiliary with nontrivial character. Protected generators of higher degree vanish on $S$ and may be dropped there. On $H$ if a nontrivial protected combination has higher degree, its highest derivative is a nontrivial single-site derivative repeated independently over $n$ sites. Its bias is at most $(1-2^{1-d})^n$, impossible by the $U^j$ inequality at that higher order. So we may apply \eqref{eq:polartop} at degree $j$. It merely changes coefficients of protected generators.
+
+Choose a prime and a multidegree $\alpha$ of total degree $j$ with some nontrivial auxiliary character. Restrict the derivative to $j$ argument groups with the prescribed cyclic summands of multiplicities $\alpha$, in any fixed order. This can only increase its bias. The result depends only on the terms of type $(p,\alpha)$, polarized in their respective argument groups. Write all their additive coefficients modulo $p^{h_\alpha}$, scaling a coefficient at height $h$ by $p^{h_\alpha-h}$. Let $u<h_\alpha$ be the minimum valuation of these coefficients, including the adjusted protected one. Raise the derivative to $p^{h_\alpha-u-1}$. This also cannot decrease bias, as it restricts one argument via multiplication by that integer. We obtain the phase of a $j$-linear form over $\mathbb F_p$ with analytic rank at most $C_{d,\epsilon}(1+b(L))/\epsilon$. The form is the corresponding polarized combination of reductions modulo $p$ with the coefficients divided by $p^u$ and then reduced. At least one auxiliary coefficient survives. If only the protected coefficient survived, its form would be a nonzero multiple of
+$\sum_{a=1}^n y_{1,a}\cdots y_{j,a}$,
+whose bias is $(1-(1-1/p)^{j-1})^n$, a contradiction for large $n$.
+
+By \cite[Theorem 1]{CM} the partition rank is at most $C'_{d,\epsilon}(1+b(L))$ for sufficiently large $p$. Evaluate the tensor at equal vectors within each argument group and divide by $\prod_i\alpha_i!$. Every partition product now gives a product of the kind in \eqref{eq:repl}. Thus that rule was applicable with a sufficiently large fixed constant, a contradiction. The constants in the rank bounds do not require a prior bound on $L$, and the field thresholds can be imposed after bounding the tree of tuples. This proves the lemma.
+\end{proof}
+
+\subsection{Proofs and sharpness}
+
+\begin{proof}[Proof of \cref{th:factor}]
+Take $b(L)=3L+4l+10$ in \cref{lem:regD}. On the set where the protected generators vanish the test is a bounded function of the remaining linear generators $Y$ and nonlinear auxiliaries $W$. Extend it with modulus at most one to the whole product of their value groups. Average over independent uniform values of $W$, giving $g(x)$ as a function of $Y(x)$ with Fourier support in a subgroup of order at most $n^L$. Expanding the bounded function in characters costs at most $n^L$ in absolute sum. By \cref{lem:regD},
+\[
+ \E_S f=\E_S g+O(n^{L-b(L)}),\qquad
+ \E_H f D_d L_{2l}=\E_H g D_1 L_{2l}
+         +O_{l}(n^{2L+2l-b(L)}).
+\]
+For the second formula, the protected products account for at most $n^L$ terms and $L_{2l}$ has absolute Fourier sum at most $(2l+1)n^{2l}$. With no nonlinear auxiliaries left, every nontrivial protected product of degree at least two is negligible against arbitrary characters by the independent-site derivative bound. The same bound and character orthogonality give $\E_H D_d=1+O_d(\exp(-c_d n))$ for sufficiently large $n$ in terms of $d,\epsilon$. Now \cref{lem:linfactor} gives the result including the total variation assertion.
+\end{proof}
+
+\begin{proof}[Proof of \cref{th:shplift}]
+Apply the same procedure to the single phase $\varphi$ with $b(L)=3L+a+10$. Track the expression for $\varphi$ on all of $H$. Its dependence on generators of degree $d$ stays a product of characters times a function of lower-degree generators. This is true initially, and each replacement of a generator of degree $d$ uses only linear combinations at degree $d$ and products at lower degrees. No replacement at a lower degree introduces degree $d$. No degree-$d$ auxiliary can have a nontrivial character left in this expression, since averaging it out on $S$ would give zero up to $O(n^{L-b(L)})$. Thus the entire dependence on degree-$d$ generators is through protected terms, giving a factor $\Psi$ with $\psi\in\cP_d(G)$.
+
+After removing $\Psi$ and setting the remaining protected generators to zero, let $g$ again denote the average over uniform nonlinear auxiliaries. We have $|\E_S g|\ge \tfrac12 n^{-a}$. For every character $\chi$, the ambient Fourier expansion just used gives
+\[
+ \E_H\varphi\,\overline{\Psi\chi}\,D_{d-1}
+ =\widehat{g D_1}(\chi)+O(n^{2L-b(L)}).
+\]
+Apply the inverse conclusion of \cref{lem:linfactor} and expand $D_{d-1}$ to prove \cref{eq:sharpambient,eq:sharpambient2}. Uniqueness of the top derivative follows as in \cref{cor:lift}, since the resulting correlations are bounded from below by fixed inverse powers of $n$.
+\end{proof}
+
+For the examples take $n$ prime. For fixed $t\ge1$ let $\varphi$ be a linear phase with $t$ coefficients one and $t$ coefficients minus one, all on distinct sites. By \eqref{eq:linsupport} its permutation mean is
+\[
+ (-1)^t t!\, n^{-t}\big(1+O_t(1/n)\big)
+\]
+since the opposite-sign pairings alone attain the highest power. For $t=1$ the mean is exactly $-1/(n-1)$. No constant shift of the frequency has support less than $2t$ for $n>4t$. Any nonzero nonlinear diagonal modulation gives exponentially small bias even with an arbitrary character, by taking the highest derivative. Consequently this example with $t=\floor a\ge1$ requires the support threshold in \cref{th:shplift}. With $t=l+1$ its mean against $D_d L_{2l}$ is exponentially small, showing the error order in \cref{th:factor} is sharp. With $t=l\ge1$ and cutoff $2l-1$ it likewise proves sharpness of that cutoff.
+
+Finally consider the phase
+\[
+ e_n\left(\sum_{j=1}^{d-1} x_j\sum_{i=1}^n x_i^j\right),
+\]
+which is identically one on permutations. In the ambient correlation \eqref{eq:sharpambient2} condition on $x_1,\ldots,x_{d-1}$. For a diagonal modulation with coefficients $q_j$ the remaining variables have degree-$d$ coefficient $-q_d$ and coefficients $x_j-q_j$ at degrees $j<d$ apart from the sparse character. If a nonlinear coefficient survives, the mean is exponentially small. If only the linear one survives it gives zero by orthogonality at an untouched coordinate. The remaining possibility requires $q_d=0$ and $x_j=q_j$ for $j<d$, of probability $n^{-(d-1)}$. Thus the loss at $a=0$ is necessary even allowing a character of arbitrary fixed support.

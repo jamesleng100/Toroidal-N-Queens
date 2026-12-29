@@ -1,0 +1,131 @@
+\section{The five-point source of the arithmetic correction}\label{sec:wheel}
+
+We give an elementary derivation of the dependence on $\gcd(n,5)$ in \eqref{eq:a3}. The relevant geometry is a four-cycle with a central vertex joined to every point of the cycle, a wheel.
+
+Write $X=x,Y=y,S=x+y,D=x-y$, and call the four labels colors. The first
+two colors are axes, the other two diagonals. For each system of four
+partitions as in \cref{sec:expand}, impose the equalities of each color
+within each of its blocks. A block of size $b$ can use any spanning tree
+of $b-1$ equality rows. The contribution to $H_m$ is the product of
+the partition weights and the probability of these equations on uniform
+independent points. When the rational rank is $r$, this probability is
+$u^r h_A(G)$ by Smith reduction, with the factors at two and three discarded.
+Thus $A\ne0$ if and only if the rank drops over some $\mathbb F_p$ with
+$p>3$. Write $g_5=|G[5]|$.
+
+\begin{proposition}\label[proposition]{prop:wheel} For each $m$, the part of $H_m$ of ordinary degree at most nine
+with nontrivial $A$ vanishes if $m<5$. For $m\ge5$ it equals
+\[
+ 240\binom m5 g_5
+ \left[u^8-\left(20(m-5)+4\binom{m-5}{2}\right)u^9\right].
+\]
+In fact these are also exactly the arithmetic terms of \emph{effective} order
+at most eight, where the effective order of $u^r h_A(G)$ is $r-w(A)$.
+This stronger assertion matters on groups of unbounded generator rank.
+
+\end{proposition}
+\begin{proof}
+\emph{Reduction to five or six vertices.}
+The minor estimate in \cref{sec:expand} gives $|A|\le F_*(\floor{r/2})$. Thus a rank drop at $p>3$ needs $r\ge8$, and for $r=8,9$ the only nontrivial possibility is $A=\Z/5\Z$.
+
+Suppose the rank drops and $r\le9$. Select a rational basis of the equations. Its rank still drops modulo $p$, and the rows of each color form a forest. Within a tree of one color, changing the spanning tree preserves the integral row lattice by summing signed rows along paths. Discard isolates. Whenever a vertex uses only one or two colors, make it a leaf in each of its active color trees and delete it with its incident rows. Both ranks drop by the number of those rows, as the coefficients on that vertex are independent in both fields. Rational independence and the rank defect persist. Each new color block is contained in an original block.
+
+Continue until all remaining vertices use at least three colors. For the remaining $v$ vertices and $e$ rows we have
+\[
+ 8\le e\le\min(9,2v-2),\qquad 3v\le\sum_B|B|\le2e,
+\]
+counting only nontrivial blocks. Hence $(v,e)=(5,8)$ or $(6,9)$. For five vertices either all blocks are pairs and one vertex uses four colors, or there is one triple block and all vertices use three colors. For six vertices all blocks are pairs and every vertex uses exactly three colors.
+
+\emph{The five-vertex case.}
+
+Now $e=8=2v-2$, so the only rational solutions are translations. A rank
+drop modulo $p$ gives a nonconstant solution. All five points in such a
+solution must be distinct. Indeed, if two coincide, imposing this coincidence
+and collapsing the pair leaves a rationally rigid system on four points
+with a nonconstant solution modulo $p$, impossible by the lower bound of eight on the rational rank needed for a drop.
+
+If there is a triple block, each vertex in it must be connected by a pair
+block to each vertex outside it, as no pair can share two colors. This uses
+all six pair blocks. Normalize the triple line to $X=0$. A point $(a,b)$
+off that line attacks the three points at heights $b,b+a,b-a$. Both
+outside points are off the line because their three attack colors are the
+other three, and their heights $b$ coincide by averaging. Their first
+coordinates are opposite. The whole pattern then lifts to rational points
+with the same assigned equalities by replacing $a$ by $1$ and $b$ by
+$0$, which contradicts rational rigidity.
+
+With only pair blocks, the graph has degrees $4,3,3,3,3$, hence is a wheel.
+Translate its center to zero and write its rim points, indexed by spoke
+colors, as
+\[
+ X:(0,a),\quad Y:(b,0),\quad S:(c,-c),\quad D:(d,d).
+\]
+A rim edge uses neither of the two spoke colors at its ends. The possibilities
+for its equation are
+\[
+ \begin{array}{c|cc}
+ XY & a=b & a=-b\\
+ SD & c=d & c=-d\\
+ XS & a=-c & a=-2c\\
+ YS & b=c & b=2c\\
+ YD & b=d & b=2d\\
+ XD & a=d & a=2d .
+ \end{array}
+\]
+If the rim has the edges $XY,SD$, the two remaining equations require
+a comparison of signed powers $2^i,2^j$ with $i,j\in\{0,1\}$.
+Equality modulo $p>3$ implies rational equality, again impossible.
+The only remaining rim alternates the two classes of colors. Its equations
+are
+\[
+ a=-2^i c,\qquad b=2^j c,\qquad b=2^k d,\qquad a=2^\ell d,
+ \qquad i,j,k,\ell\in\{0,1\}.
+\]
+The closing equation is $(2^{i+k}+2^{j+\ell})c=0$. Thus $p=5$ and
+$\{i+k,j+\ell\}=\{0,2\}$. There are exactly two assignments. For either
+one the solutions over any admissible group consist of a free center and
+$c\in G[5]$, since multiplication by two is invertible. The probability
+is exactly $u^8g_5$. Modulo five, setting $c=1$ gives
+$(a,b,d)=(-2,1,-2)$ or $(-1,2,2)$. In both cases all points are
+distinct and neither $XY$ nor $SD$ is an attack. No additional equality
+on these five vertices holds in a nonconstant solution.
+
+\emph{Excluding six vertices.}
+We have proved in particular that any rank-eight system on five vertices with a rank drop uses four colors at some vertex. No nonisolated vertex can have been deleted in reducing such a system, since the rank must stay at least eight.
+
+In the remaining six-vertex case the graph is connected, since otherwise the rank is at most $12-4=8$ by translating each component. Rank nine allows a nonconstant rational solution. Take an edge with distinct endpoints in this solution and add a second comparison there in another color. The rational rank rises to ten and the rank modulo $p$ is at most nine. The two comparisons identify the endpoints over both fields, so collapsing reduces both ranks by two. This gives a five-vertex system of rank eight with a rank drop. Yet every vertex uses at most three colors. The merged vertex has lost the color of the contracted edge, which was used just once at each endpoint, and the added comparison disappears as well. This is a contradiction.
+
+\emph{Returning to the original partitions.}
+
+Each restricted block was a subset of an original block in that color, so
+the original equations contain the wheel equalities. In the rational
+solution space of the wheel, identify the five vertices to a common point.
+Every further equation involving an outside vertex now compares two
+different free points. Two such equations are independent unless they
+compare the same pair in the same color. Since the available extra rank
+is at most one, there is either no such comparison or exactly one up to
+this equivalence. If the original blocks required any extra equality among
+the five wheel vertices, they would also identify all five points modulo
+five. The possible one further comparison would then have the same rank
+over both fields, contrary to the assumed rank drop. Consequently the
+restriction of the original blocks to the five vertices is exactly the wheel.
+
+There are $\binom m5$ choices of the vertices, then $5!$ ways of choosing
+the center and assigning the four spoke colors, and two rim assignments.
+The eight pair blocks have weight $+1$ in total. An outside vertex may
+join one block of any one color on the wheel, singleton blocks included.
+For a block of size $b$ this multiplies the weight by $-b$, summing to
+$-20$ per outside vertex across the four colors. Alternatively two outside
+vertices may form a pair in any of four colors, giving weight $-4$ per
+pair after summing colors. In each extension the probability acquires
+exactly one factor $u$. These configurations have a unique wheel, since
+each outside vertex has at most one active color. This proves the formula for
+the ordinary degree cut.
+
+\emph{Uniform version of the rank bound.}
+For $r\ge10$,
+\[
+ 5^{w(A)}\le |A|\le F_*(\floor{r/2})<5^{r-8}.
+\]
+Indeed $F_*(5)=10<25$ at $r=10$, and the bound on $|A|$ increases by at most a factor of two per step. Therefore $r-w(A)\ge9$ for $r\ge10$. This completes the uniform assertion.
+\end{proof}

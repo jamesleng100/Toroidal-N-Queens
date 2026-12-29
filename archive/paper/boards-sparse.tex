@@ -1,0 +1,160 @@
+\section{Summing the local expression}\label{sec:typesparse}
+
+Write $s=\floor{\delta n}$ as in \cref{prop:ploc}. Our task is to evaluate $[Y_{\ones}]/\prod_i\pi_{N_i}$. We first give a finite moment representation, then treat the entire quadratic part of the logarithm by a Gaussian identity. All higher-degree expansions will be cut off at a linear number of factors.
+
+\subsection{An auxiliary integral}
+Let $\mathcal E$ be the product of the linear functionals on one variable with
+\[
+ \mathcal E z_v^j=(-1)^j(1-j),\qquad j\ge0.
+\]
+Its exponential generating function is $(1+u)\e^{-u}$ in one variable. This is the centered version of the functional with moments $1,1,0,0,\ldots$, and has no positivity requirement. For each class take an independent random variable $R_i=N_i/Y_i$ where $Y_i$ has density $y^{N_i}\e^{-y}/N_i!$ on $y>0$. Let $R$ be the matrix acting as the scalar $R_i$ in block $i$. Then
+\begin{equation}\label{eq:tstar}
+ \frac{[Y_{\ones}]}{\prod_i\pi_{N_i}}
+   =\E_R\mathcal T_s\mathcal E\, P(\ones+\zeta(t) R\Pi z).
+\end{equation}
+Indeed $P$ is homogeneous of degree $N_i$ in each block. A monomial of degree $j$ in the deviations from a block mean is accompanied in $P_\tau$ by the mean to power $N_i-j$. Expand the deviations in the original indeterminates. For a monomial of degree $j$ in those indeterminates, multiplication by that power of the mean gives squarefree coefficient zero if any label repeats, and $(N_i-j)!/N_i^{N_i-j}$ otherwise. After division by $\pi_{N_i}$ the nonzero value is $N_i^j/(N_i)_j=\E R_i^j$ where $(N)_j=N!/(N-j)!$. This implements the uncentered functional and the variables $R_i$. Centering it is harmless since $\Pi\ones=0$.
+
+For any fixed small $\xi'>0$ restrict \eqref{eq:tstar} to $|R_i-1|\le\xi'$ for every $i$. The omitted integral is exponentially small for sufficiently small $\delta$. The omitted probability is at most $\e^{-c n}$ by using $\E\e^{b Y_i}=(1-b)^{-N_i-1}$ with small fixed $b$ of either sign. The sum of absolute coefficients at total degree $j$ in $\zeta$ and separately in the $R_i$ is bounded after $\mathcal E$ by $\binom{D_0}{j}4^j$. In the original sampling product select the $j$ deviations, each with coefficient sum at most two from $\Pi$ and moment cost at most two per factor. Also $0\le\mathcal T_s\zeta^j\le1$ by the choice of parameter. For $j\le2s\le\min_i N_i/2$ the moment of each $R_i$ is at most $2^j$. Thus Cauchy--Schwarz bounds the discarded integral by
+\[
+ \e^{-c n/2}\sum_{j=0}^s\binom{D_0}j 8^j,
+\]
+as required.
+
+\subsection{A formal Gaussian identity}
+
+Put $\tau=\zeta(t)$ and
+\[
+ B=\tau^2 R K R,\qquad J=B(I+B)^{-1},\qquad
+ \log P(\ones+\tau R\Pi z)=\tfrac12 z^{\mathsf T}Bz+\sum_{j\ge3}G_j(z),
+\]
+where $G_j$ has degree $j$ and contains the factor $\tau^j$. There is no linear term by \eqref{eq:marg}. For a complex symmetric matrix $A$, let $\mathcal W_A$ be the formal Gaussian functional in variables $g$. Each monomial of odd degree gives zero, and an even monomial gives the sum over pairings of its factors of the product of the corresponding entries of $A$. Thus $\mathcal W_A \exp(u^{\mathsf T}g)=\exp(u^{\mathsf T}Au/2)$.
+
+With an auxiliary vector of indeterminates $u$ we have the identity of formal series in $u,t$
+\begin{multline}\label{eq:twick}
+ \mathcal E\exp\big(\tfrac12 z^{\mathsf T} Bz+u^{\mathsf T}z\big)\\
+ =\det(I+B)^{-1/2}\mathcal W_J
+    \prod_v(1+u_v+g_v)\exp(-u_v-g_v+g_v^2/2).
+\end{multline}
+Indeed representing the quadratic exponential by $\mathcal W_B\exp(g^{\mathsf T}z)$ and applying $\mathcal E$ gives
+$\mathcal W_B\prod_v(1+u_v+g_v)\exp(-u_v-g_v)$.
+Now use
+\[
+ \mathcal W_B\big(\e^{-g^{\mathsf T}g/2}f(g)\big)
+     =\det(I+B)^{-1/2}\mathcal W_{B(I+B)^{-1}} f(g).
+\]
+This follows first for polynomials $f$ and small real positive definite $B$ by multiplying the Gaussian density by the extra factor, changing its precision from $B^{-1}$ to $B^{-1}+I$. Termwise expansion is justified by absolute integration when $\|B\|_{\op}<1$. Scaling $B$ and comparing homogeneous powers gives polynomial identities in its entries, valid for complex symmetric $B$ as well. This extends to formal $f$ since a nonzero contribution of degree $b$ in $g$ has degree at least $b/2$ in the matrix entries. As $B$ starts at order two in $t$, these operations are finite at each Taylor order in \eqref{eq:twick}.
+
+Apply the monomials of $\exp(\sum_{j\ge3}G_j)$ as derivatives in $u$, then set $u=0$. For a monomial with multiplicities $h_v$ the factor at $v$ in \eqref{eq:twick} becomes
+\begin{equation}\label{eq:tvf}
+ F_{h_v}(g_v)=(-1)^{h_v}(1+g_v-h_v)\exp(-g_v+g_v^2/2).
+\end{equation}
+In particular $F_0(g)=1+O(g^3)$, $F_1(0)=0$ and $F_2(0)=-1$.
+
+Choose $L$ sufficiently large in \eqref{eq:zeta} and $\xi'>0$ sufficiently small in the auxiliary integral. On $|t|\le R_*$, $|R_i-1|\le2\xi'$ including complex $R_i$, we then have for every $0\le u'\le1$ that $I+u' B$ has Hermitian part at least $\beta I/2$. Indeed $B$ is within $\beta/2$ in operator norm of some $v^2 K$, $0\le v\le1$. Consequently
+\begin{equation}\label{eq:tres}
+ |\det(I+B)^{\pm1/2}|\ll1,\qquad |J_{vw}|\ll1/n.
+\end{equation}
+For the determinant use the analytic logarithm
+$\tr B-\int_0^1 u'\tr(B^2(I+u' B)^{-1})\,\diff u'$,
+bounded since $B$ has bounded absolute trace and Hilbert--Schmidt norm. For the entry bound use $J=B-B(I+B)^{-1}B$ and the Euclidean row and column norms $O(n^{-1/2})$.
+
+Define $U_s(t,R)$ by using \eqref{eq:twick} with the nonlinear monomials as above, retaining only terms with
+\[
+ \ell+b\le s,\qquad
+ \ell=\sum_v h_v,\qquad b=\text{total degree in $g$ from \eqref{eq:tvf}}.
+\]
+Keep the determinant and the matrix $J$ unexpanded. This gives a holomorphic function on the stated disks, taking the parameters strictly inside the bounds. It agrees with $\mathcal E P(\ones+\zeta(t)R\Pi z)$ through degree $s$ in $t$. Indeed the monomial already contains $\tau^\ell$, and each pair in $\mathcal W_J$ costs two further powers of $t$. We will use this finite function on the full disk.
+
+\subsection{Singleton labels}
+
+Fix the multiplicities, and let $q$ be the number of singleton labels, those with $h_v=1$. At nonzero degree $b$ of the product in \eqref{eq:tvf}, we need $b\ge q$ and $b$ even for a contribution to the Gaussian average. There can be at most $\floor{(b-q)/3}$ new labels, meaning labels with $h_v=0$ yet positive degree in $g_v$. The absolute sum at this degree, after applying $\mathcal W_J$, is at most
+\begin{equation}\label{eq:tgcost}
+ C^{\ell+b}(b/n)^{b/2-\floor{(b-q)/3}} .
+\end{equation}
+For $j$ new labels there are at most $(C n)^j/j!$ choices. Degree allocations and coefficients on the at most $\ell+j$ labels in use cost $C^{\ell+b}$ by weak compositions and $\sup_{|g|=1}|F_h(g)|\le C(1+h)$. The pairings cost at most $(C b/n)^{b/2}$ by \eqref{eq:tres}. Extract $(n/b)^j$ per choice of $j$ and use $\sum_j b^j/j!\le\e^b$.
+
+The exponent in \eqref{eq:tgcost} is an integer at least $q/2+(b-q)/6$. For $q>0$ it is therefore at least $\ceil{q/2}+\floor{(b-q)/6}$. Since $\ell\ge q$, $(b/\ell)^{\ceil{q/2}}\le\e^b$. Summing the estimate for $b\le s-\ell$, for small enough $\delta$, gives the bound
+\begin{equation}\label{eq:tqbound}
+ \left|\mathcal W_J\left[\prod_v F_{h_v}(g_v)\right]_{\deg\le s-\ell}\right|
+ \le C^\ell(\ell/n)^{\ceil{q/2}}\qquad(q>0)
+\end{equation}
+where the cutoff precedes the Gaussian average. For $q=0$ and $b>0$ the exponent is at least $1+\floor{(b-1)/6}$, so these degrees together contribute $O(C^\ell/n)$ and $b=0$ contributes exactly $\prod_v F_{h_v}(0)$. All estimates hold throughout the complex disks.
+
+\subsection{The nonlinear exponential}
+
+Consider $v$ ordered factors from expanding the exponential of the nonlinear terms, with multiplier $n^v/v!$, so the factors have the form $G_j/n$, $j\ge3$. Call each factor a vertex of degree $j$. To specify its monomials expand
+\[
+ X_a(\ones+\tau R\Pi z)=1+
+   \sum_{\varnothing\ne A\subseteq I_a}
+      \left(\prod_{i\in A}\tau R_i\right)
+      \E_{\nu_a}\prod_{i\in A}(z_i(L_i)-\avv{z_i}_i)
+\]
+inside $\log(1+x)=\sum_{b'\ge1}(-1)^{b'-1}x^{b'}/b'$. Each of the $b'$ factors uses an independent sample. When expanding the centered terms, give each mean a separate independent uniform label. The remaining sampled labels from one factor form one group if nonempty. Each separate mean forms its own group. Thus all groups across all vertices are independent, with at most one label per class in each group. The one- and two-label bounds \eqref{eq:dens} hold with a possible increase of $M$. The sum of absolute coefficients in this representation of $G_j/n$ by expectations is at most $C^j$, since choices of type, positive degree composition, subsets and mean terms all fit this bound, as do the scalar factors. Call a vertex simple if it has just one group. In that case necessarily $b'=1$ and no means were used. With $A$ its classes its multiplier, including the factor from the logarithm of $P$ and the division by $n$, is
+\[
+ (n_a/n)\prod_{i\in A}\tau R_i,
+\]
+and its law is the marginal $\nu_{a,A}$.
+
+For a given assignment of labels join two groups if they share any label. Remove every isolated two-group component consisting of simple vertices with identical classes and matching labels in every one of these classes. We call these matched pairs. Write $a'$ for the number of pairs, $r=v-2a'$ for the number of remaining vertices, $\ell$ for the original total degree and $\ell'$ for the remaining total degree. Each pair costs $O(1/n^2)$ in probability by the two-label bound and the independence of the groups. It has no singleton and shares no label with the residual groups.
+
+\begin{lemma}\label{lem:tresidual}
+For any fixed specification of the groups and the removed pairs, with $r>0$, summing the absolute Gaussian bounds over the assignments against their probabilities costs at most
+\[
+ C^\ell n^{-2a'}(\ell/n)^{r+\ceil{c\ell'}}
+\]
+for some fixed $c>0$. This omits $n^v/v!$ and allows the coefficient bound $C^\ell$ in the group representation.
+\end{lemma}
+\begin{proof}
+Order the residual groups uniformly at random. For a group of size $h$, let $t_0$ of its labels repeat elsewhere and let $Y$ be the number with an earlier occurrence. Its contribution to the expected exponent of $\ell/n$ will be
+\[
+ c_g=\E\min(2,Y)+(h-t_0)/2 .
+\]
+The first term comes from the two-label bound in the exposure, and the second from \eqref{eq:tqbound}. If $t_0\le2$, then $c_g\ge h/2$ since a repeated label has an earlier witness with probability at least $1/2$. If $t_0\ge3$ and the group has at least two neighbors, pick three repeated labels and one witness group for each, using at least two neighbors. One can first select two different labels with different witnesses. With all three witnesses different the expected value of $(2-Y)_+$ is at most $3/4$ by their relative order with the group. With multiplicities two and one the bound is $2/3+1/6=5/6$. Thus $c_g\ge7/6$. With $t_0\ge3$ and just one neighbor we get $c_g=1+(h-t_0)/2$.
+
+In particular $c_g\ge\min(h/2,1)\ge h/k$ for every group. A nonsimple vertex of degree $j\ge3$ therefore contributes at least $3/2$ and at least $j/k$, giving excess over one at least $j/(3k)$. For a simple vertex the excess is at least $1/6$ unless all its labels repeat through a unique neighbor. That neighbor cannot be another such exceptional simple vertex because the corresponding pair would have been removed. Each group is the neighbor of at most $k$ exceptional simple vertices, since two using the same class there would be adjacent. Thus if $m$ is the number of nonexceptional simple vertices and $j_*$ the total degree of nonsimple vertices, then
+\[
+ \ell'\le (k+k^2)m+(1+k^2)j_*,
+ \qquad \sum_g c_g-r\ge m/6+j_* /(3k).
+\]
+It follows that $\sum_g c_g\ge r+2c\ell'$ for some $c>0$.
+
+The sum of the $\min(2,Y)$ plus $\ceil{q/2}$ has at least this expectation, and is at most $2\ell'$. A fixed positive proportion of orders thus have this sum at least $r+\ceil{c\ell'}$ by integrality. For each fixed order specify the sets of old labels, meaning the classes with earlier occurrences in each group, at cost at most $2^{\ell'}$ choices. At each exposure the required matches have probability at most $C(\ell/n)^{\min(2,Y)}$ by independence and \eqref{eq:dens}. It suffices to require the matches in at most two of the indicated classes, each with at most $\ell$ earlier labels. In applying this bound we may discard inequalities involving distinct labels. Combine it with the singleton estimate, summing over at most $\ell'+1$ possible singleton counts, and the independent probability bound on the removed pairs. Averaging over orders and using the positive proportion just obtained proves the lemma.
+\end{proof}
+
+There are at most $v!/(2^{a'}a'!r!)$ choices of pairs. Thus for $r>0$ the total at given counts, including the number of compositions of $\ell$, is at most
+\[
+ C^\ell\frac{n^{2a'+r}}{2^{a'}a'!r!}
+       n^{-2a'}(\ell/n)^{r+\ceil{c\ell'}}
+ \le\frac{C'^\ell}{a'!}(\ell/n)^{\ceil{c\ell'}}.
+\]
+Here $\ell^r/r!\le\e^\ell$. Since $\ell\le\ell'+2ka'$, these bounds sum to $O(1/n)$ for sufficiently small fixed $\delta$. Extract one factor $\ell/n$, bound the rest of the power by $\delta^{c\ell'-1}$ and sum a geometric and a factorial series, absorbing the polynomial number of remaining integer parameters into $C'^\ell$.
+
+\subsection{Matching the remaining pairs}
+
+We are left with matched pairs alone, including the empty selection. Their total at bounded scalar weights has a factorial bound $C^{a'}/a'!$ as above. Since $q=0$ here, all positive Gaussian degrees cost $O(1/n)$ in total by \eqref{eq:tgcost}. At degree zero each pair in classes $A$ carries the sign $(-1)^{|A|}$ by $F_2(0)=-1$. Keeping these signs, allow additional coincidences between different pairs. To bound the error, the mass of a specified match with one of its labels fixed at $y$ is
+\[
+ \sum_{x_A:x_i=y}\nu_{a,A}(x_A)\nu_{a'',A}(x_A)
+ \le (M/n^2)\nu_{a,i}(y)\le M^2/n^3 .
+\]
+Thus a coincidence with another pair costs $O(1/n)$ extra in our absolute bounds. There are $O(a'^2)$ tests, absorbed by the factorial bound. Extending the resulting unrestricted sum of pairs to all sizes costs exponentially little since $\ell>s$ requires $a'>s/(2k)$.
+
+There are $(2a')!/(2^{a'}a'!)$ pairings on $2a'$ ordered vertices. Summing both type choices at one pair, including the factors $n^2$ from the exponential, gives the sum of squares of $B_A$ times the sign and $\prod_{i\in A}(\tau R_i)^2$. Thus throughout the disks of \eqref{eq:tres},
+\begin{align}
+ U_s(t,R)&=U_*(t,R)+O(1/n),\label{eq:Ustar}\\
+ U_*(t,R)&=\det(I+B)^{-1/2}
+  \exp\left(\frac12\sum_{|A|\ge3}(-1)^{|A|}
+           \sum_{v_A} B_A(v_A)^2\prod_{i\in A}(\tau R_i)^2\right).\notag
+\end{align}
+Both functions are bounded there uniformly. Taylor agreement at zero and then Cauchy's estimate on $|t|=R_*$ show
+\[
+ \mathcal T_s\mathcal E P(\ones+\zeta(t) R\Pi z)=\mathcal T_s U_s
+              =U_s(1,R)+O(R_*^{-s})=U_*(1,R)+O(1/n).
+\]
+This uses analytic bounds only on the finite resummed function and makes no convergence assumption on an infinite expansion at $t=1$.
+
+Cauchy's estimate in the $R_i$ variables bounds the first two derivatives of $U_*(1,R)$ on $|R_i-1|\le\xi'$. Each $R_i$ has mean one and variance $1/(N_i-1)$. Restriction to these smaller disks changes the mass and the first moments by an exponentially small amount. Taylor expansion in \eqref{eq:tstar} therefore gives
+\[
+ \frac{[Y_{\ones}]}{\prod_i\pi_{N_i}}
+       =U_*(1,I)+O(1/n)=\frac{\e^E}{\sqrt{\det(I+K)}}+O(1/n).
+\]
+As $\prod_i\pi_{N_i}\ge\e^{-D_0}$ and the leading expression is bounded below by a positive constant, \cref{prop:ploc} and the phase substitution prove \cref{th:types}.\hfill$\square$

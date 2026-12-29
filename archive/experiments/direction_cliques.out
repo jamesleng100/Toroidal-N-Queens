@@ -1,0 +1,33 @@
+C[2] through degree one = k*u*(k - 2)*(k - 1)/6 - (k - 2)*(k - 1)/2
+C[3] through degree one = u*(k - 2)*(k - 1)*(3*k**2 - 5*k + 4)/4
+C[4] through degree one = -k*u*(k - 2)*(k - 1)*(-R + 3*k**2 - 9*k + 6)
+First relative coefficient = (k - 2)*(k - 1)*(R*k + 4)/24
+array            n  k        H2           H3              H4        R4
+(H_j columns are unnormalized ordered counts.)
+cyclic [1]       2  3         0            0               0         1
+cyclic [1, -1]   3  4         0            0               0        54
+cyclic           5  6         0            0               0      6500
+cyclic [1, 2, 3]  7  5       882         6174           17640      1764
+cyclic [1, 3]   11  4      9680       493680        15304080         0
+cyclic [1, -1]  11  4      9680       493680        15333120      1210
+cyclic          11  7      6050       127050         1161600     90750
+cyclic [1, 4, 7] 17  5     60112      8836464       898877856      9248
+cyclic [1, 4]   25  4    330000    146190000     53930880000      2500
+cyclic          25  6    300000    109500000     30068700000    337500
+cyclic [1, 13]  35  4   1332800   1283486400   1090001119200     12250
+cyclic [1, 2, 3] 35  5   1291150   1165908450    897899049600    181300
+XOR              4  3        96          192             192        12
+XOR              8  3      2688        69888         1037568       112
+edited Latin     6  3       720         7200           29376         9
+edited Latin    10  3      7200       360000        11932800        25
+F_3^2            9  4      3888       104976         1516320      1944
+Fixed slopes after axes and the limiting first relative coefficient
+[1] 1/3
+[1, -1] 2
+[1, 3] 1
+[1, 2, 3] 5
+[1, 4, 7] 3
+[1, 2, 4, 9] 19/3
+[1, -1, 2, -2] 52/3
+[1, 2, 3, 4, 5] 34
+All tests passed.

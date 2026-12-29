@@ -1,0 +1,224 @@
+\section{Approximating the coefficient by local series}\label{sec:typeloc}
+
+The coefficient in \cref{eq:types} is on the scale $\exp(-D_0+o(n))$. We localize it with an exponentially smaller error. The interpolation will make it possible to sum a quadratic term of either sign.
+
+Put $p=2k$, $p'=p/(p-1)$. In individual blocks use probability norms $\|z_i\|_q^q=\avv{|z_i|^q}_i$. On the whole space write
+\[
+ \|z\|_q^q=\frac1n\sum_{v\in V}|z_v|^q,\qquad
+ \ang zw=\frac1n\sum_{v\in V}z_v\overline{w_v}.
+\]
+Thus the whole-space norms use total mass $D_0/n$. Define
+\[
+ P_\tau(z)=P(\Pi_0 z+\tau\Pi z),
+\]
+where $\Pi_0$ denotes the constant projection from \eqref{eq:Ktypes}. The parameter $\tau$ is complex. Its values zero and one correspond to keeping only means and keeping all inputs, respectively.
+
+\subsection{Pointwise stability}
+
+We need two facts for inputs $u$ with $\|u_i\|_p=1$ in each block. Extend $d_\phi$ by the same formula to such inputs. First,
+\begin{equation}\label{eq:pbound}
+ |P(u)|\le1,\qquad
+ |P(u)|^{1/n}\to1\quad\Longrightarrow\quad \min_\phi d_\phi(u)\to0 .
+\end{equation}
+Indeed Hölder and then the arithmetic-geometric mean inequality give
+\[
+ |P(u)|\le
+ \prod_i\prod_{a:i\in I_a}
+     \big(\E_{\nu_a}|u_i(L_i)|^k\big)^{n_a/k}
+ \le\prod_i\|u_i\|_k^{N_i}\le1
+\]
+by \eqref{eq:marg}. Missing factors in Hölder are filled with ones. In near equality each $\|u_i\|_k\to1$, and hence
+$\avv{(|u_i|^k-1)^2}_i\to0$. Thus $u_i$ is close in $L^k$ to its phase, extended arbitrarily at zeros. Every $X_a$ changes by $o(1)$ under this replacement, by telescoping, \eqref{eq:dens} and Hölder. As $n_a\gg n$ for every type, all the resulting phase products have means tending to modulus one. Condition (ii) proves \eqref{eq:pbound}.
+
+The second fact is a neighborhood estimate at the trivial phase,
+\begin{equation}\label{eq:ptypecomplex}
+ |P_\tau(u)|\le1\quad\text{if}\quad d_{\ones}(u)<\eta,\quad
+ \operatorname{dist}(\tau,[0,1])\le\xi ,
+\end{equation}
+for some fixed $\eta,\xi>0$. Rotate each block by a scalar so its mean $m_i$ is real and nonnegative. Put
+\[
+ h^2=\sum_i (N_i/n)(1-m_i^2),\qquad w=\Pi u .
+\]
+Thus $h$ is comparable to $d_{\ones}(u)$ and $\|w\|_2\le h$. For $|\tau|\le2$ and small $h$ we claim
+\begin{equation}\label{eq:P2types}
+ \frac1n\log |P_\tau(u)|=-\frac12 h^2+
+     \frac1{2n}\Rea(\tau^2 w^{\mathsf T} K w)+O(h^3).
+\end{equation}
+To prove the error bound, for $l\ge2$ functions in distinct slots of a type, Hölder applied to the $\binom l2$ pair products to power $1/(l-1)$, and \eqref{eq:dens}, give
+\[
+ \E_{\nu_a}\prod_{i\in J}|f_i(L_i)|\le C\prod_{i\in J}\|f_i\|_{l/2},
+ \qquad |J|=l.
+\]
+A term of degree $l\ge3$ in deviations $w_i$ is $O(h^3)$, directly if $l\le4$ and by interpolation with the bounded $L^p$ norms otherwise. The exponent on $h$ for $l>4$ is $(4p-2l)/(p-2)\ge3$. An individual linear term is $O(h)$ by the marginal bound. Factor out $m_i^{N_i}$ for each block and expand the logarithms at one. The total linear term vanishes by \eqref{eq:marg}, since $w_i/m_i$ has mean zero. The total quadratic term uses $K$, and replacing $w_i/m_i$ there by $w_i$ costs $O(h^4)$ after division by $n$. This proves \eqref{eq:P2types}.
+
+At $\tau=1$ the right side of \eqref{eq:P2types} is at most $-c h^2$ for $h$ sufficiently small. Otherwise along a sequence with $h\to0$, $h>0$ the logarithm divided by $n$ would be $o(h^2)$ by \eqref{eq:pbound}. The same Hölder argument then gives $\avv{(|u_i|^k-1)^2}_i=o(h^2)$. Consequently $\|\Rea w_i\|_1=o(h)$ by
+\[
+ 2\Rea(u_i-1)=|u_i|^2-1-|u_i-1|^2,\qquad
+ \|u_i-1\|_2^2\le2(1-m_i)=O(h^2)
+\]
+and $|x^2-1|\le |x^k-1|$ for $x\ge0$. Using the entry bound on $K$, the real-real quadratic term divided by $n$ is $o(h^2)$. For $y=\operatorname{Im} w$, the spectral gap gives $-y^{\mathsf T}Ky/n\le(1-\beta)h^2$ with $0<\beta\le1$, a contradiction. Formula \eqref{eq:P2types} at real $\tau\in[0,1]$ is, to the same error, a convex combination of the formulas at the endpoints. Since $|w^{\mathsf T} K w|\ll n h^2$, a small fixed complex neighborhood retains a quadratic loss. This proves \eqref{eq:ptypecomplex}.
+
+\subsection{Taylor polynomials at each phase}
+
+A large constant $L$ specifies an analytic parameter and a radius of analyticity,
+\begin{equation}\label{eq:zeta}
+ b_L=1-\e^{-L},\qquad
+ \zeta(t)=-\frac1L\log(1-b_Lt),\qquad
+ R_*=(1-\e^{-L}/2)/b_L>1.
+\end{equation}
+We have $\zeta(0)=0$, $\zeta(1)=1$, and all Taylor coefficients are nonnegative. For $|t|\le R_*$ the real part lies between $-(\log2)/L$ and $1+(\log2)/L$, and the imaginary part has modulus at most $\pi/(2L)$. Thus we may ensure the image is in any prescribed fixed neighborhood of $[0,1]$. We take $L$ large enough for \eqref{eq:ptypecomplex} and the resolvent bounds in \cref{sec:typesparse}.
+
+For an integer $s$ write $\mathcal T_s f=\sum_{j=0}^s[t^j]f(t)$. This uses the Taylor expansion in $t$ and evaluates its truncation at one. For $s=\floor{\delta n}$ put
+\[
+ Y_\phi(z)=\left(\prod_a\kappa_a(\phi)^{n_a}\right)
+             \mathcal T_s P_{\zeta(t)}(\overline\phi\,z).
+\]
+Multiplication of vectors is pointwise. Without truncation the value at $t=1$ is $P(z)$ by compatibility. With truncation the models need not coincide. When \eqref{eq:obtypes} is absent their squarefree coefficients coincide by the same substitution.
+
+\begin{proposition}\label[proposition]{prop:ploc}
+For all sufficiently small fixed $\delta>0$ and some $c>0$,
+\[
+ \left[P-\sum_{\phi\in\calH}Y_\phi\right]=O\big(\exp(-D_0-cn)\big).
+\]
+\end{proposition}
+
+Choose $\eta$ in \eqref{eq:ptypecomplex} small enough that the neighborhoods $d_\phi(u)<\eta$ are pairwise disjoint for blockwise $L^p$ unit inputs. Indeed the squared distance in $L^2$ from $u_i$ to the closest phase rotation of $\phi_i$ is at most $2(1-|\avv{u_i\overline{\phi_i}}_i|^2)$. On a neighborhood, the tail at $j>s$ has a gain of $R_*^{-s}$ by \eqref{eq:ptypecomplex}. Far from that phase the constant term has modulus
+$\prod_i|\avv{u_i\overline{\phi_i}}_i|^{N_i}\le\exp(-c_1 n\eta^2)$.
+On a sufficiently small fixed circle $|t|=r_*<1$ one therefore has
+\begin{equation}\label{eq:tfar}
+ |P_{\zeta(t)}(\overline\phi\,u)|^{1/n}\le 1-c_2 .
+\end{equation}
+In fact each individual factor $X_a$ changes from its value at zero parameter by $O(|\zeta(t)|)$ by Hölder with the marginal bounds. Products of their moduli to powers $n_a/n$ are uniformly continuous on bounded sets, with these powers in a fixed compact subset of $(0,\infty)$. Choose $\delta$ small so that $r_*^{-\delta}(1-c_2)<1$. Cauchy's estimate on this circle gives an exponential gain for the truncated model. Away from every phase the original term has a gain by \eqref{eq:pbound}.
+
+These bounds on unit inputs require care when extracting coefficients, as the dimension grows. The next two steps implement the estimates inside a contour integral.
+
+\subsection{A contour controlled by the first derivatives}
+
+We include the details for the different block sizes. Use the real part of $\ang{\cdot}{\cdot}$ as real scalar product, in particular when defining gradients. For $\phi\in\calH$, $|\tau|\le2$ consider all the individual forms
+\[
+ X_a(z),\qquad
+ X_a\big((\Pi_0+\tau\Pi)(\overline\phi\,z)\big).
+\]
+Each is multilinear in its indicated slots and bounded by $C\prod_{i\in I_a}\|z_i\|_p$ by Hölder. Let $\mathcal G$ be the collection of their first derivative representers, evaluated with all other blocks in their $L^p$ unit balls, including arbitrary scalar phase rotations. Representers are supported in a single block and give the linear function of that block as $\ang{z}{g}$.
+
+The representers have bounded whole-space $L^2$ norm, and for every fixed $\alpha>0$ their $L^2$ covering number at radius $\alpha$ is $\exp(o(n))$. We verify this for the untransformed forms. The representer at $v$ in block $i$ is $n$ times the conjugate of the sum of the other factors times the cell probabilities on $L_i=v$. Jensen and the marginal bound give
+\[
+ \|g\|_2^2\le C\E_{\nu_a}\prod_{j\in I_a\setminus\{i\}}
+                                      |z_j(L_j)|^2.
+\]
+Hölder bounds this by a constant times the product of squared $L^{2(k-1)}$ norms. First truncate the inputs to a large fixed magnitude $M_0$. The $L^{2(k-1)}$ tails are uniformly small since $p=2k$, so the telescoping error can be made smaller than $\alpha/3$. Next sample every input entry independently with probability $q=n^{-1/(2(k-1))}$, retaining the entry divided by $q$ on success and zero otherwise. The estimate is unbiased. For two terms in a given output coordinate the sample products are independent unless their labels agree in another slot. For that slot $j$ the sum of the probability products over such pairs is
+\[
+ \sum_y\nu_{a,\{i,j\}}(v,y)^2\le C/n^3.
+\]
+Thus the variance per output coordinate is $O_{M_0}(q^{-(k-1)}/n)$, since the representer costs $n^2$ in the second moment and at most $k-1$ samples coincide. This bound tends to zero. By Markov's inequality some realization achieves error at most $\alpha/3$ and has $O(nq)$ sampled entries. Specifying the supports and entries to mesh $n^{-2k}$ takes $O_{M_0}(nq\log n)$ bits, with $o(1)$ more error by the bound $M_0/q$ on each entry. A form in one slot already has a single representer before phase rotations. This proves the assertion. For the transformed forms the input maps are uniformly bounded in $L^p$ and their adjoints in $L^2$. Cover the larger fixed balls before applying those adjoints, and discretize each output adjoint in $\tau$ and scalar rotation to fixed precision, using $\log|\calH|=o(n)$.
+
+Let $R$ be large, $\theta>0$ small and choose a symmetric $\theta/(C R)$-net $\mathcal N$ of the representers with centers of bounded $L^2$ norm and $\log|\mathcal N|=o(n)$. Take $C$ sufficiently large below. Put
+\begin{align*}
+ F(z)&=\tfrac1p\|z\|_p^p,\qquad G(z)_v=|z_v|^{p-2}z_v,\\
+ \mathcal K&=\{r:\Rea\ang rg\le\theta/2\text{ for all }g\in\mathcal N\},\\
+ \Phi(z)&=\min_{r\in\mathcal K}F(z-r),\quad y=z-r,\qquad g(z)=G(y)
+\end{align*}
+using the unique minimizing $r$. Existence, uniqueness and continuity of this minimizer follow from coercivity, strict convexity and compactness on bounded sets. The function $\Phi$ is even and convex by symmetry and convexity of the constraint set. Its gradient is $g(z)$, as seen by using the same minimizer to upper-bound $\Phi(z+w)$ and then reversing the roles, using continuity. We have
+\begin{equation}\label{eq:tPhi}
+ \Phi(z+w)\le F(y+w),\qquad \|y\|_p\le\|z\|_p,\qquad
+ \Rea\ang z{g(z)}\ge\|y\|_p^p.
+\end{equation}
+The last inequality uses $\Rea\ang r{G(y)}\ge0$ by varying $r$ toward zero.
+
+On $\|z\|_p\le R$ we have $\|r\|_2\le C' R$. The net therefore guarantees $|\ang r{g'}|\le\theta$ on all representers, using the phase rotations. For any one of the individual forms $X'$ just considered, telescoping gives
+\begin{equation}\label{eq:tweak}
+ |X'(z)-X'(y)|\le C_R\theta .
+\end{equation}
+The range of $g(z)$ on this ball has $L^2$ nets of size $\exp(o(n))$ at any fixed radius. Indeed $G(y)$ belongs to the positive cone of the active normals by the first-order condition. Otherwise separation gives a feasible direction for $r$ strictly decreasing $F(z-r)$. The sum of the coefficients in a conical representation is $2\Rea\ang r{G(y)}/\theta\le4 R^p/\theta$. Thus $g(z)$ divided by this fixed upper bound is the mean of a random vector in $\mathcal N\cup\{0\}$. The average of $b$ independent samples approximates the mean with expected squared error at most $C/b$. Taking $b$ sufficiently large but fixed proves the net bound.
+
+\subsection{Gaussian integral and volume}
+
+Smooth $\Phi$ by convolution with an even smooth probability density supported on a $\|\cdot\|_p$ ball of radius $\sigma\le1$, giving $\Phi_\sigma$ with gradient $g_\sigma$ and positive semidefinite real derivative of that gradient $H_\sigma$. Let $H_F$ be the real derivative of $G$. We have
+\begin{equation}\label{eq:ttr}
+ \tr H_\sigma(z)+\tr H_F(z)\le Cn(1+\|z\|_p)^{p-2}.
+\end{equation}
+Indeed the two eigenvalues in each coordinate for $H_F$ are $|z_v|^{p-2}$ and $(p-1)|z_v|^{p-2}$. For $H_\sigma$ use the symmetric second differences of $\Phi$ bounded by those of $F$ at $y$ by \eqref{eq:tPhi}, convolve and let the steps tend to zero. For each $n$ the second derivatives of $F$ are bounded on compact sets, so the trace is bounded by the corresponding average of $\tr H_F(y(z+w))$, where $\|y(z+w)\|_p\le\|z\|_p+1$.
+
+For $0<\eps<1$ set $\lambda=\eps^p$ and
+\[
+ W=g_\sigma(z)+\eps z+\lambda G(z),\qquad
+ J_*=\det_{\C}\frac{\partial\overline W}{\partial\bar z},\qquad
+ Q_*(w)=\prod_{v\in V}w_v .
+\]
+For any polynomial $Y$ the coefficient identity is
+\begin{equation}\label{eq:tcont}
+ [Y]=\pi^{-D_0}\int_{\C^{D_0}}
+   Y(z)Q_*(\overline W)\e^{-n\ang zW}J_*\diff^{2D_0}z.
+\end{equation}
+At $W=z$ this is ordinary complex Gaussian integration, since the moment of $z_v^a\bar z_v$ is one for $a=1$ and zero otherwise. To deform the integral use the closed holomorphic top form
+\[
+ \pi^{-D_0}Y(z)Q_*(w)\e^{-\sum_v z_vw_v}
+ \left(\frac{\ii}2\right)^{D_0}\bigwedge_v(\diff z_v\wedge\diff w_v).
+\]
+Move the graph $w=\bar z$ linearly to $w=\overline W$. In the pullback the $\diff z_v$ factors leave only the $\diff\bar z_v$ parts of the other differentials, giving $J_*$. By convexity and evenness of $\Phi_\sigma$ the exponential has modulus at most $\exp(-n\eps\|z\|_2^2)$ throughout this homotopy. All other factors have polynomial growth at fixed dimension by \cref{eq:tPhi,eq:ttr}, so Stokes' theorem on the product of a ball with the parameter interval gives \eqref{eq:tcont} as the radius tends to infinity.
+
+In real and imaginary blocks put $Tu=(u,-\ii u)/\sqrt2$. Up to conjugation the Wirtinger matrix in $J_*$ is the compression
+$T^*(\eps I+H_\sigma+\lambda H_F)T$
+to this complex isometric image. Thus $J_*\ge0$, and by arithmetic-geometric mean and \eqref{eq:ttr},
+\[
+ J_*\le\big(C(1+\|z\|_p)^{p-2}\big)^{D_0}.
+\]
+For a more precise estimate set $v=z+g_\sigma(z)/\eps$. We have
+\begin{equation}\label{eq:tjac}
+ J_*\le\eps^{D_0}\det_{\R}(I+H_\sigma/\eps)
+        \exp\big(n\lambda\|z\|_p^p/2+C n\eps^{p/2}\big).
+\end{equation}
+In fact without the term $\lambda H_F$, the compression of $I+H_\sigma/\eps$ can only decrease its ordered eigenvalues and they are all at least one before compression. Restoring the term costs at most $\exp((\lambda/\eps)\tr H_F)$ by the lower bound $\eps I$ and $\log(1+a)\le a$. Now for every coordinate use
+\[
+ p\lambda |z_v|^{p-2}/\eps\le\lambda |z_v|^p/2+C_p\lambda\eps^{-p/2}.
+\]
+The determinant on the right of \eqref{eq:tjac} is the real Jacobian of $z\mapsto v$, a diffeomorphism since solving for $z$ amounts to minimizing the coercive strongly convex function $\|z-v\|_2^2/2+\Phi_\sigma(z)/\eps$.
+
+Take $\sigma$ small enough for each $n$ that $\|g_\sigma(z)-g(z)\|_2\le1/n$ throughout $\|z\|_p\le R$, by compactness and continuity. Then
+\begin{equation}\label{eq:tvol}
+ \pi^{-D_0}\int_{\|z\|_p\le R}
+ \e^{-n\eps\|z\|_2^2}\eps^{D_0}\det_{\R}(I+H_\sigma/\eps)
+                   \diff^{2D_0}z\le\exp(o(n)).
+\end{equation}
+Indeed take a net of $g_\sigma$ of any fixed $L^2$ radius $\beta'>0$, with $\exp(o(n))$ points. At one of these points $a$,
+\[
+ \eps\|v-a/\eps\|_2^2\le\eps\|z\|_2^2+C R\beta'+(\beta')^2/\eps .
+\]
+Change variables to $v$ and sum over all net points, using that the full Gaussian at each center integrates to one with normalization $(\eps/\pi)^{D_0}$. Divide the logarithm by $n$, take the upper limit and then let $\beta'$ decrease to zero, proving \eqref{eq:tvol}.
+
+\subsection{From angular estimates to coefficients}
+
+Apply \eqref{eq:tcont} to $Y=P-\sum Y_\phi$. Set
+\[
+ R=\eps^{-1-1/(2p)},\qquad R_2=\eps^{-3/4}.
+\]
+Outside the region $\|z\|_p\le R$, $\|z\|_2\le R_2$ we have
+$\eps\|z\|_2^2+\lambda\|z\|_p^p\ge\eps^{-1/2}$. With $t'=\|z\|_p$, each individual form is bounded by $C(1+t')^{k}$, so Cauchy's estimate on $|t|=R_*$ gives $|Y(z)|\le(1+|\calH|)(C(1+t'))^{Cn}$. By blockwise arithmetic-geometric mean, \eqref{eq:tPhi} and smoothing, $|Q_*(\overline W)|\le(C(1+t'))^{C n}$ as well, using $\|G(y)\|_{p'}=\|y\|_p^{p-1}$. Together with the coarse determinant bound these estimates suffice. One half of the two negative terms $-n\eps\|z\|_2^2-n\lambda\|z\|_p^p$ gives a gain $\exp(-n\eps^{-1/2}/2)$. The other half absorbs the powers and integrates the Gaussian at cost $(C\eps^{-C})^n$, by
+$\sup_{t'\ge0}(1+t')^C\exp(-\lambda(t')^p/2)\ll\eps^{-C}$
+and the Gaussian integral $(2/\eps)^{D_0}$ with the factor $\pi^{-D_0}$. For small fixed $\eps$ this gives the desired exterior estimate.
+
+Inside, put $y_i=\rho_i u_i$ with $\rho_i=\|y_i\|_p$, $\|u_i\|_p=1$, choosing any such vector at zero. Put $V_*=\prod_i(\rho_i+\gamma)^{N_i}$ with $\gamma>0$ to be taken small. For any of the individual forms $X'$ of type $a$ above, \eqref{eq:tweak} gives
+\[
+ \frac{|X'(z)|}{\prod_{i\in I_a}(\rho_i+\gamma)}
+ \le |X'(u)|+C_R\theta\gamma^{-k}.
+\]
+Taking $\theta$ sufficiently small, the resulting bounds for $|P(z)|^{1/n}/V_*^{1/n}$ and the corresponding transformed products are their bounds on unit inputs plus at most $\gamma$, by the uniform continuity used for \eqref{eq:tfar}. Thus for some fixed $c_3>0$,
+\[
+ |Y(z)|/V_*\le\exp(-c_3 n).
+\]
+To see the order of choices, fix $L$, a sufficiently small $\eta$, the small circle $r_*$ and then $\delta$ as in the estimates after \cref{prop:ploc}. Use \eqref{eq:tfar} with the additive error for the far models. If there is a near model, its tail is $O((1+\gamma)^n R_*^{-s})$ by \eqref{eq:ptypecomplex}. If there is none, use \eqref{eq:pbound} with the additive error for $P$ itself. The gains persist for all sufficiently small $\gamma$ even after summing $\exp(o(n))$ terms.
+
+Next choose $\eps$ sufficiently small that $\eps R_2+\lambda R^{p-1}$ is sufficiently small in terms of $\gamma$, and finally $\theta$ as above. This is possible since both terms tend to zero with $\eps$. On the inner region we then have for sufficiently large $n$
+\[
+ \|W_i\|_{p'}\le\rho_i^{p-1}+\gamma^{p-1},\qquad
+ |Q_*(\overline W)|\le V_*^{p-1}.
+\]
+Here the first inequality uses the fixed comparability of the block masses, and the second uses arithmetic-geometric mean. Also
+\[
+ n\Rea\ang zW\ge \sum_i N_i\rho_i^p-R_2+n\eps\|z\|_2^2+n\lambda\|z\|_p^p
+\]
+by \eqref{eq:tPhi} and the smoothing error. Since $\log t\le t-1$ and $\rho_i^p\ge1+p(\rho_i-1)$,
+\[
+ V_*^p\exp\left(-\sum_i N_i\rho_i^p\right)\le\exp(-D_0+p\gamma D_0).
+\]
+Choose $\gamma$ and then $\eps$ small enough that $p\gamma D_0+C n\eps^{p/2}\le c_3 n/2$ with the constant from \eqref{eq:tjac}. Using \cref{eq:tjac,eq:tvol} gives the required gain and completes \cref{prop:ploc}.\hfill$\square$

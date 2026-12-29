@@ -1,0 +1,89 @@
+\section{Changing one diagonal direction}\label{sec:slopes}
+
+We now allow a finite abelian group $G$ of arbitrary order $n$, with an automorphism $A$ for which $I-A$ is also invertible. Consider the four labels
+\begin{equation}\label{eq:fourA}
+ x,\qquad y,\qquad x+y,\qquad x+Ay.
+\end{equation}
+Write $T_A(G)$ for the number of permutations $f$ of $G$ such that $x+f(x)$ and $x+Af(x)$ are permutations as functions of $x$. These are common transversals of the last two Latin squares. For related existence results see Evans \cite{Evans} on strong complete mappings and Loukaki \cite{Loukaki} on simultaneous mappings. Our assumption on $I-A$ is exactly what gives pairwise invertibility, in addition to invertibility of $A$. The case $A=-I$ is included for odd $n$ only.
+
+Let $\calB_A$ consist of the symmetric bicharacters $B$ for which $B(Ax,y)=B(x,Ay)$ for every $x,y$. Write $k(M)=|\ker M|$ for an endomorphism of $G$. Define
+\begin{equation}\label{eq:arithA}
+ J_A=k(2I)+k(I+A)+k(2I-A)+k(I-2A).
+\end{equation}
+
+\begin{theorem}\label{th:slopes}
+If the Sylow three-subgroup of $G$ is nontrivial cyclic then $T_A(G)=0$. In all other cases, uniformly in $G,A$ as $n\to\infty$,
+\begin{equation}\label{eq:countA}
+ T_A(G)=\e^{-3/2} n^2|\calB_A|\frac{(n!)^3}{n^{2n}}
+   \left(1+\frac{1+(J_A-3)/n}{n}+O(n^{-2})\right).
+\end{equation}
+\end{theorem}
+
+On a cyclic board $A$ is multiplication by some $a$ with $a(1-a)$ a unit. Here $|\calB_A|=n$ and $n$ must be odd. For prime $n>3$ the first correction is $2/n$ for $a=-1,2,1/2$ and $1/n+O(n^{-2})$ otherwise. For composite orders the three nontrivial kernel sizes in \eqref{eq:arithA} are gcds with $n$. For example on orders $n=5p$ with $p>5$ prime, take $a=-1\bmod p$ and $a=3\bmod 5$. Then $J_A=p+1+5+1=p+7$, giving $6/(5n)+O(n^{-2})$. In contrast, over a vector space of characteristic three with $A=-I$ the first correction is $4/n+O(n^{-2})$. The shift in \eqref{eq:countA} is retained to first order only.
+
+\subsection{Compatible phases and the obstruction}
+A normalized quadratic refinement of a symmetric bicharacter $B$ is a unit phase $q$ with $q(x+y)=q(x)q(y)B(x,y)$. These exist also at even order. In a decomposition with cyclic generators $e_i$ of orders $d_i$, choose $z_i$ of modulus one with
+$z_i^{d_i}B(e_i,e_i)^{\binom{d_i}2}=1$. A refinement at $x=\sum t_i e_i$ is
+\[
+ \prod_i z_i^{t_i}B(e_i,e_i)^{\binom{t_i}2}
+ \prod_{i<j}B(e_i,e_j)^{t_i t_j}.
+\]
+Changing one $t_i$ by $d_i$ leaves the expression unchanged, and expansion at $x+y$ gives the required identity. There are exactly $n$ choices since two refinements differ by a character.
+
+The derivative and stability arguments in \cref{sec:rigid} continue to apply. Use the refinements just constructed in place of halving. The proof of \cref{lem:derivatives} uses only the polarization identity, and the squared gap in \eqref{eq:gap} can be replaced by $1/2$ since every proper kernel has index at least two. The two axes and the mixed polarization give the entire list of compatible normalized phases as follows. Choose $B\in\calB_A$, choose a refinement $r$ of $B$, and a refinement $q$ of $(x,y)\mapsto B(x,Ay)^{-1}$. Then take
+\[
+ \phi_3=q,\quad \phi_4=r,\quad
+ \phi_1=(qr)^{-1},\qquad \phi_2=(q\cdot(r\circ A))^{-1}.
+\]
+Indeed the mixed polarization forces the stated relation between the third and fourth bicharacters, and its symmetry forces $B\in\calB_A$. Restriction to each axis determines the remaining phases exactly. Conversely their product on \eqref{eq:fourA} is one. There are $n^2|\calB_A|=\exp(o(n))$ tuples, using the generator-pair bound of \eqref{eq:mult} with $\log_2 n$ in place of $\log_5 n$.
+
+Write $P(\psi)=\prod_{x\in G}\psi(x)$. The product of all entries of the four phases above is $P(qr)^{-1}$. If this differs from one there is no transversal, by multiplying the edge identities over its cells. Now $\psi=qr$ has polarization $C(x,y)=B(x,(I-A)y)$. Since $A$ and $I-A$ permute $G$, multiplying the identity for $\psi(Ax+(I-A)x)$ gives
+\[
+ P(\psi)^{-1}=\prod_x D(x,x),\qquad D(x,y)=C(Ax,(I-A)y).
+\]
+This is a symmetric bicharacter. As $B$ varies, $D(x,y)=B(x,A(I-A)^2 y)$ runs through $\calB_A$ bijectively, since the automorphism $A(I-A)^2$ and its inverse are self-adjoint for every such $B$.
+
+Choose the generators $e_i$ with prime-power orders. Mixed factors in $\prod_x D(x,x)$ are one, since the exponent of $D(e_i,e_j)$ for $i<j$ is
+\[
+ 2\binom{d_i}2\binom{d_j}2\,\frac{n}{d_i d_j},
+\]
+divisible by $\gcd(d_i,d_j)$. The exponent at $D(e_i,e_i)$ is
+\[
+ \frac{n}{d_i}\sum_{t=0}^{d_i-1}t^2
+   =\frac{n(d_i-1)(2d_i-1)}6 .
+\]
+It is divisible by $d_i$ except when $d_i$ is the sole cyclic summand of the corresponding Sylow subgroup for two or three. There cannot be a nontrivial cyclic Sylow two-subgroup, since its unique involution would be fixed by $A$. If a nontrivial Sylow three-subgroup is cyclic, choose $D$ supported there with $D(e_i,e_i)$ primitive. It lies in $\calB_A$ since $A$ acts by a scalar on that factor, and the product is a nontrivial cube root of unity. This proves the obstruction and proves compatibility in every remaining case.
+
+
+\subsection{Counting triple intersections}
+
+In the compatible case every term in the localized sum is equal, by multiplying the variables by the corresponding phases. Thus \eqref{eq:reduction} holds for the new count with $|\calB_A|$ replacing $|\calB(G)|$. The sparse bound uses only pairwise invertibility. In \cref{lem:connected} the dual relation on frequencies in the last two columns now uses the dual automorphism of $A$ in the second equation. Any two columns are still independent. Thus a nonzero row, and any nonempty relation from a part at a cut vertex, still use at least three colors. The remainder of that proof uses just pairwise invertibility and translation of all points. Hence \cref{prop:series} applies with the new partial counts.
+
+The formulas for $H_2,H_3$ are unchanged. For $H_4$ order three distinct directions through the common point of the three crosses and put it at zero. By a change of coordinates the ordered directions and the unused one have the forms
+\[
+ (a,0),\qquad (0,b),\qquad (c,c),\qquad (d,Bd).
+\]
+Here $B$ is obtained from $A$ by a succession of the operations $B\mapsto B^{-1}$ and $B\mapsto I-B$. For one order this follows by negating the second coordinate, giving $B=A^{-1}$. Interchanging the first two directions in normal form replaces $B$ by $B^{-1}$ by swapping axes. Interchanging the first and third replaces $B$ by $I-B$ by the map $(x,y)\mapsto(x,x-y)$. Interchanging the third and fourth replaces $B$ by $B^{-1}$ by the map $(x,y)\mapsto(x,B^{-1}y)$. These generate all permutations, and $J_B=J_A$ by the kernel formulas.
+
+Take $a\ne0$ and $b\notin\{0,-a,-Ba\}$. With $T=(I-B)^{-1}$ and $S=-BT$, the forbidden values of $c$ are
+\[
+ 0,\quad a,\quad Sa,\quad b,\quad Tb .
+\]
+In each of the last two pairs the entries are distinct and nonzero. Count overlaps between pairs. The equality $Sa=Tb$ would require $b=-Ba$, which is excluded. The three remaining possibilities, with their numbers of allowed pairs $(a,b)$, are
+\[
+\begin{array}{c|l}
+ b=a & n-k(2I)-k(I+B)+1\\
+ b=(I-B)a & n-k(2I-B)\\
+ b=Sa & n-k(I-2B).
+\end{array}
+\]
+For the first, $\ker(2I)\cap\ker(I+B)=\{0\}$ because $I-B$ is invertible. The other rows follow by substituting the displayed $b$ in the exclusions. If two overlaps occur, they correctly reduce the size of the forbidden set by two.
+
+Consequently each choice of directions gives
+$(n-1)(n-3)(n-5)+3n+1-J_A$ nonattacking triples. In the count underlying \eqref{eq:H4}, the final summand $3n+1-J_A$ was $2(n-1)$. Thus the change from the polynomial \eqref{eq:H4} is
+\[
+ \Delta H_4=-24n^{-6}(n+3-J_A),\qquad
+ \Delta C_4=n^4\Delta H_4.
+\]
+This changes the first-order parenthesis by $\Delta C_4/24$ with an $O(n^{-2})$ remainder, by \eqref{eq:series} at $q=1$ and $J_A\le4n$. Substituting into the computation in \cref{sec:corrections} gives \eqref{eq:countA}.\hfill$\square$
+

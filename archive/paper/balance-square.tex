@@ -1,0 +1,89 @@
+\section{The weights on the ordinary square}\label{sec:bsquare}
+
+Take $I=[-1/2,1/2]$ and $J=[-1,1]$. Use the centered coordinates
+\[
+ I_n=\left\{\frac{i-(n+1)/2}{n}:1\le i\le n\right\},\quad
+ J_n=\{j/n:-n<j<n,\ j\in\Z\}.
+\]
+The four line labels of a cell $(x,y)\in I_n^2$ are $x,y,d=x-y,t=x+y$. We will also use the continuum square $I^2$. All integrals in this section use length measure on $I,J$, or mass $1/n$ per grid point on $I_n,J_n$. In particular the diagonal-label measure has mass $2$ or $2-1/n$. In displays valid for either model we write $I,J$ for its two sets.
+
+\subsection{Existence and bounds}
+We seek positive even functions $a,s$ on $I,J$ respectively, with
+\begin{align}
+ w(x,y)&=a(x)a(y)s(x-y)s(x+y),\label{eq:wxyd}\\
+ 1&=\int_I w(x,y)\,\diff y,\label{eq:asrow}\\
+ 1&=s(d)+\int_{I\cap(I+d)} w(x,x-d)\,\diff x.\label{eq:asdia}
+\end{align}
+Here and in other formulas a summation measure uses genuine grid points only. By symmetry these equations impose the same conditions at columns and sum diagonals. We use $a_n,s_n,w_n$ for the grid solution.
+
+\begin{lemma}\label{lem:balsq}
+There is a unique solution with bounded logarithms, on the grids for all sufficiently large $n$ and in the continuum up to null sets. The bounds on both logarithms are absolute.
+\end{lemma}
+\begin{proof}
+Both models admit weights $w^0$ with both axis marginals one, $c\le w^0\le C$, and both diagonal marginals bounded by $1-c$, for some absolute $c>0$. Take
+\[
+ w^0(x,y)=1-\epsilon\cos(2\pi x)\cos(2\pi y).
+\]
+The cosine integrates to zero on the axis, and its square integrates to $1/2$ in both models for $n\ge3$. On a difference diagonal within distance $\eta$ of zero the integral of the product of cosines is at least $1/2-(1+2\pi)\eta$ by the length lost and the derivative bound. Fix a sufficiently small $\eta$ and $0<\epsilon<\eta/2$. Outside this interval the diagonal integral of $w^0$ is at most $(1+\epsilon)(1-\eta)$. Reflection gives the sum-diagonal result.
+
+Put $u=\log a$, $v=\log s$, and minimize
+\[
+ \mathcal J(u,v)=
+ \int_{I^2}\e^{B(x,y)}\diff x\diff y+2\int_J\e^v
+     -2\int_I u-2\int_J v,\qquad
+ B(x,y)=u(x)+u(y)+v(x-y)+v(x+y).
+\]
+First restrict to even functions with both absolute values at most $M$ for a large fixed $M$. The minimum exists. On the continuum this follows from weak compactness of the closed convex box in the product of the two real $L^2$ spaces and weak lower semicontinuity of the functional. For the latter, each exponential integral is the supremum of its affine tangent integrals taken at bounded inputs. All linear maps to $B$ are bounded in $L^2$ by the lengths of the sections. Strict convexity holds since $v$ is seen on its own and $u(x)+u(y)=0$ almost everywhere implies $u=0$ almost everywhere.
+
+Let $s^0$ be one minus the diagonal marginal of $w^0$. The objective is
+\[
+ \int_{I^2}(\e^B-w^0 B)+2\int_J(\e^v-s^0 v).
+\]
+For $c\le b\le C$, $\e^z-bz\ge c'|z|-C'$ with uniform constants. Comparing with the zero functions bounds the $L^1$ norms of $v$ and $B$ independently of $M$. Hence $\int |u(x)+u(y)|$ over the square is bounded. Averaging first in both variables bounds the absolute mean of $u$, and then averaging in $y$ bounds $\int |u|$.
+
+The derivatives in $u,v$ are twice the residuals, right side minus one, in \cref{eq:asrow,eq:asdia}. They are even. Where a log variable is greater than $-M$, the corresponding right side is at most one. In particular $s\le1$. In the row equation the coefficient of $a(x)$ is bounded below by an absolute positive constant, by Jensen's inequality and the three $L^1$ bounds on $u(y),v(x-y),v(x+y)$ for fixed $x$. Thus $a\le C_1$ uniformly, also where $u=-M$. Taking $M$ large, neither variable reaches the upper bound. Both right sides are therefore at least one. The diagonal right side is at most $s(d)(1+C_1^2)$, and the row right side is at most $C_1 a(x)$. These lower bounds on $s,a$ exclude the lower wall for sufficiently large $M$. This proves the equations, with uniqueness by strict convexity since any two bounded solutions would both be minimizers on a common box.
+\end{proof}
+
+\subsection{Smoothness and the error in the exponential rate}
+
+\begin{lemma}\label{lem:sqregular}
+The continuum solution has representatives with $a$ continuously differentiable with Lipschitz derivative on $I$, and $s$ continuous on $J$ with this differentiability property on each of $[-1,0]$ and $[0,1]$ separately. Moreover, on the grid,
+\begin{equation}\label{eq:uniformsquare}
+ \max_{I_n}|a_n-a|+\max_{J_n}|s_n-s|=O(n^{-2}).
+\end{equation}
+\end{lemma}
+\begin{proof}
+We first prove Lipschitz continuity. Extend $s$ by one outside $J$ and define $a$ outside $I$ by the reciprocal integral in \eqref{eq:asrow}, using this extension. All logarithms are still uniformly bounded. Allow separate logarithms $u_1,u_2,v_1,v_2$ for the four lines, replacing the two equal copies of each in the objective by separate terms and using
+$u_1(x)+u_2(y)+v_1(x-y)+v_2(x+y)$ in the exponent. At the original solution the four residuals vanish. Replace the logarithms by
+\[
+ u(x+h),\quad u(y),\quad v(d+h),\quad v(t+h).
+\]
+Then every residual is $O(|h|)$ in supremum norm up to null sets. The row equation stays exact. For columns change $x$ to $x+h$, which changes the integration interval by length at most $2|h|$ in symmetric difference. For difference diagonals the new integration interval in the shifted variable is $(I+h)\cap(I+d+h)$ in place of $I\cap(I+d+h)$. The sum-diagonal calculation uses $(I+h)\cap(t+h-I)$ in place of $I\cap(t+h-I)$. These comparisons also apply outside $J$ by the extension of $s$.
+
+The second variation along the segment, for an increment $(U,0,V_1,V_2)$, is at least a fixed positive constant times
+\[
+ \int_{I^2}|U(x)+V_1(x-y)+V_2(x+y)|^2
+ +\int_J(|V_1|^2+|V_2|^2).
+\]
+This controls the sum of the three squared $L^2$ norms by the triangle inequality and the section bounds. Integrating the second variation and using Cauchy--Schwarz with the residuals proves that the $L^2$ translation differences of $u,v$ on their intervals are $O(|h|)$. The same holds for $a,s$. Inserting these bounds in the reciprocal formula for $a$ gives a Lipschitz bound for $a$, since each translated argument of $s$ is integrated over a subinterval of $J$ with unit speed. For the reciprocal formula
+\[
+ s(d)^{-1}=1+\int_{I\cap(I+d)} a(x)a(x-d)s(2x-d)\,\diff x
+\]
+use the change in interval lengths, the Lipschitz bound for $a$, and the translation bound on $s$ with argument varying at speed two. This gives Lipschitz representatives, now satisfying the equations everywhere. In particular $s(\pm1)=1$.
+
+Differentiate the reciprocal formulas almost everywhere. The boundary terms have Lipschitz dependence on the parameter on each interval where the endpoints are affine, with the only interior break at $d=0$. For a term with one differentiated factor, change the integration variable to the argument of that factor, which has speed of absolute value one or two. Now that factor is bounded and independent of the parameter, the other factors are Lipschitz, and the interval endpoints are Lipschitz. Thus the term has Lipschitz dependence as well. Using absolute continuity and taking reciprocals proves the stated regularity.
+
+For the discrete equations at the sampled continuum solution the residuals are $O(n^{-2})$ uniformly by midpoint quadrature. The functions integrated have Lipschitz derivatives with uniform constants except at a bounded number of breaks, and are everywhere Lipschitz. On each interval of width $1/n$ containing a break use the Lipschitz bound, at cost $O(n^{-2})$ there. On all other intervals the error per interval is $O(n^{-3})$. For the diagonal integrals the domain has length $1-|d|$, and the grid points used are exactly the midpoints.
+
+The second variation between the sampled and optimal grid logarithms is uniformly positive definite on the subspace with identical row and column increments and identical diagonal increments, in the grid $L^2$ norms. Indeed the diagonal increments are controlled as above, and
+$\int_{I^2}|U(x)+U(y)|^2\ge2\int_I|U|^2$.
+Thus the log differences have grid $L^2$ norms $O(n^{-2})$ by the residual argument. To get the supremum bound, use the reciprocal formulas, now with grid sums and residuals $O(n^{-2})$. Each integrated difference is controlled by the grid $L^1$ norm of a difference, since the arguments are injective along the line, including $2x-d$. All factors and their reciprocals are bounded. This proves \eqref{eq:uniformsquare}.
+\end{proof}
+
+In particular, define
+\begin{align}
+ \alpha&=3+2\int_I\log a+2\int_J\log s, &D&=\int_{I^2}w^2,\label{eq:alphalim}\\
+ \alpha_n&=3+\frac2n\left(\sum_{I_n}\log a_n+\sum_{J_n}\log s_n\right),
+ & D_n&=\frac1{n^2}\sum_{I_n^2}w_n^2.\notag
+\end{align}
+Then $\alpha_n=\alpha+O(n^{-2})$ and $D_n=D+O(n^{-2})$. Use midpoint quadrature in each axis, once in each for $D$, and the trapezoidal rule for the diagonal integral, where the omitted endpoint values are zero. The error proof for trapezoids is the same as for midpoints.

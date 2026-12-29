@@ -1,0 +1,89 @@
+\subsection{Exponential precision without a rank bound on the group}\label{sub:groupfac}
+
+We give a more general estimate. Return to abelian groups $G$ of admissible order $n$. In the formal coefficients of \eqref{eq:series} freeze the functions $h_A(G)$ and collect by ordinary degree $j$ in $u$, writing $a_j(G)$ for the resulting coefficient at $t=1$ after removing $\e^{-3/2}$. Thus $a_j(G)$ need not be bounded at fixed $j$. The following result is a remainder estimate in this particular order of summation.
+
+\begin{theorem}\label{th:groupfac}
+Put $\sigma=1-\log_5\rho>0.62$ with $\rho=\sqrt{27/8}$. There are absolute $B,C$ such that for all sufficiently large admissible $n$, every abelian group $G$ of that order and all integers $0\le q<n$,
+\[
+ \left|\frac{R(G)}{n^2|\calB(G)|\e^{-3/2}}
+        -\sum_{j=0}^{q}\frac{a_j(G)}{n^j}\right|
+ \le C B^{q+1}\left(\frac{(q+1)!}{n^{q+1}}\right)^\sigma.
+\]
+If $G$ has a bounded number of generators we may take $\sigma=1$, allowing $B,C$ to depend on that bound.
+\end{theorem}
+In particular one still gets exponential accuracy at a sufficiently small linear truncation, uniformly over the groups. At a fixed low order the finer filtration \eqref{eq:filtration} can be useful for identifying the individual terms.
+
+\begin{lemma}\label[lemma]{lem:mass}
+On $v\le2m$ points take a list without repetition of comparisons of the four colors. Let $B$ run over rationally independent $r$-subsets with $r\ge m\ge1$, and let $w_B$ be the number of nontrivial invariant factors of the admissible part of the lattice index group. Then
+\begin{equation}\label{eq:mass}
+ \sum_B m^{w_B}\le C_1^m m^r
+\end{equation}
+for an absolute $C_1$.
+\end{lemma}
+
+\begin{proof}
+Consider independent uniform points in $U^2$ where $U$ is an elementary abelian $p$-group with $p>3$ and $|U|=l\le m$. We first bound the expected number of the sets $B$ whose comparisons hold by $C_2^m(m/l)^r$.
+
+For each $B$ choose a nonzero maximal minor of its comparison matrix. Expanding the determinant by the groups of columns belonging to individual points gives an assignment of each comparison to one of its endpoints, with at most two assignments per point. If two are assigned they have distinct colors, since the contributing local determinant is nonzero. The sets $S_i$ of colors assigned to point $i$ have at most eleven choices each. For fixed $S_i$, the number of assignments possible on a given configuration is bounded by
+\[
+ \prod_i\prod_{c\in S_i} D_c(L_c(i)),
+\]
+where $L_c(i)$ is its label at point $i$ and $D_c(t)$ is the number of points with label $t$ in column $c$. Indeed this allows all choices of the other endpoint, and the choices determine the set $B$.
+
+Group the points according to their set $S_i$. For a group of size $a>0$ and one of its assigned colors, write $D'_c$ for the counts within that group. Then
+\[
+ \prod_t D_c(t)^{D'_c(t)}
+ \le (v/a)^a \prod_t D'_c(t)^{D'_c(t)}
+\]
+by the weighted arithmetic-geometric mean inequality for $D_c(t)/D'_c(t)$ on the nonempty fibers. The extra factors over all groups and colors multiply to at most $11^{2v}$ by the same inequality. The remaining products are independent across groups, and within each group they are independent for the at most two assigned colors by pairwise invertibility. For a single column the multinomial formula gives
+\[
+ \E\prod_t D'_c(t)^{D'_c(t)}
+ \le\frac{\e^a a!}{l^a}\binom{a+l-1}{a}
+ \le (3\e m/l)^a .
+\]
+We used $j^j\le\e^j j!$, $0^0=1$ and $a+l\le3m$. This proves the expectation bound, as the exponents $a$ sum to $r$ when counted for each assigned color.
+
+
+Write $w_p(B)=r-\rank_{\mathbb F_p} B$. Then $w_B=\max_{p>3}w_p(B)$ and $p^{w_p(B)}\le2^r$ by Hadamard. For $p\le m$ take $l$ to be the largest power of $p$ at most $m$. A set $B$ is satisfied in the experiment with probability $l^{-r+w_p(B)}$. Since $m/l<p$,
+\[
+ \sum_B m^{w_p(B)}
+   \le2^r l^r\sum_B l^{-r+w_p(B)}
+   \le2^r C_2^m m^r .
+\]
+For all $p>m$ simultaneously use $m^{w_p(B)}\le2^r$ and the crude count $\binom{4\binom v2}{r}\le(8\e m)^r$. The maximum is bounded by summing the first estimates over at most $m$ primes and adding the last one. As $r\le 4m$, this proves \eqref{eq:mass}.
+\end{proof}
+
+\begin{proof}[Proof of \cref{th:groupfac}]
+Use the polynomials $C_m(z;G)$ obtained by freezing all $h_A(G)$. We claim that for $m\ge2$,
+\begin{equation}\label{eq:groupcoef}
+ \frac{|[z^i]C_m(z;G)|}{m!\,n^i}
+ \le C_3^m \max\left((m/n)^{\sigma i},(m/n)^i\right)
+ \qquad(i\ge0).
+\end{equation}
+Expand \eqref{eq:connected} in individual comparisons, and split any chosen rows for the product measure as in the proof of \eqref{eq:contract}. These identities apply to the frozen polynomials as well. Indeed appending a cyclic factor of growing prime-power order at a prime absent from every relevant index keeps all $h_A$ fixed and gives infinitely many values at which to verify the polynomial identities. We need systems of rank $r=m+i$ on at most $2m$ points. Connectivity is tested on the original $m$ rows, after identifying the split copies.
+
+For each split choice apply the greedy cancellation in the proof of \eqref{eq:Hcoef}, now with maps from the saturation to $G$. The connectivity test is constant on subsets spanning the same rational space. In fact independent translation of a proper nonempty set of original rows preserves the equations if and only if no comparison crosses that cut, a condition on the rational span after identifying the copies. Thus the absolute sum after cancellation is bounded by
+\[
+ \sum_B h_{A_B}(G)
+\]
+over independent $r$-subsets $B$ with the required connectivity, where $A_B$ is the admissible part of the index group. For every such $B$, \cref{prop:tree} and the split argument give $|A_B|\le\rho^i$, so $w_B\le(1-\sigma)i$. Therefore
+\[
+ h_{A_B}(G)\le n^{w_B}
+ \le m^{w_B}\max(1,n/m)^{(1-\sigma)i}.
+\]
+Use \cref{lem:mass}, allow the $2^m$ split choices and divide by $m!\,n^i$. Since $m^m/m!\le\e^m$ this proves \eqref{eq:groupcoef}. For at most $s$ generators one has $h_{A_B}(G)\le|A_B|^s\le\rho^{is}$ by decomposition of the target into cyclic groups. This yields \eqref{eq:groupcoef} with $\sigma=1$ and constants depending only on $s$, since $i\le3m$ whenever the rank is attainable.
+
+Put $D_m=\max((m/n)^\sigma,m/n)$. Use $z=x/n$ as formal variable substitution. By \eqref{eq:groupcoef}, for $|x|\le\epsilon/D_m$ and $2\le a\le m$,
+\[
+ \frac{|C_a(x/n;G)|}{a!}
+ \le C_3^a\sum_{i\ge\ceil{a/2-1}}\epsilon^i
+\]
+by \eqref{eq:filtration}. Since $m|x|/n\le\epsilon$, the same exponential and denominator bounds as in \cref{sec:factorial} give $|b_m(x/n;G)|\ll4^{-m}$ on this disk for sufficiently small absolute $\epsilon>0$. The Taylor coefficients in $x$ are thus $O(4^{-m}(D_m/\epsilon)^j)$ in degree $j$. For $0\le j\le n$,
+\[
+ \sum_{m\ge1}4^{-m}D_m^j
+  \ll \left(j!/n^j\right)^\sigma+j!/n^j
+  \le 2\left(j!/n^j\right)^\sigma
+\]
+where the first estimate uses Hölder's inequality and the integer moment bound in \cref{sec:factorial}. For $m\le\delta n$ reduce $\delta$ so that $D_m\le\epsilon/2$. The Taylor remainder at $x=1$ is $O(4^{-m}(D_m/\epsilon)^{q+1})$. The tail $m>\delta n$ of the Taylor terms costs at most a constant times $\sum_{m>\delta n}(q+1)4^{-m}(1+(D_m/\epsilon)^{q+1})$. Summation and the argument after \eqref{eq:beta} now give the stated result, since the full sums of the Taylor coefficients are $\e^{-3/2}a_j(G)/n^j$ by the same formal identity.
+\end{proof}
+

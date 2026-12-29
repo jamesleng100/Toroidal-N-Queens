@@ -1,0 +1,208 @@
+\section{Normalized cubic uniformity and an inverse statement}\label{sec:cube}
+We return to $G=\Z/n\Z$ with $(n,6)=1$ and put $H=G^n$. Denote the product of conjugations in a Gowers cube by using $\mathsf{K}$ for complex conjugation. With $V=\{0,1\}^3$ the norm is defined by
+\[
+ \|f\|_{U^3}^8=\E_{x,h_1,h_2,h_3\in H}
+         \prod_{\omega\in V}\mathsf{K}^{|\omega|} f(x+\omega\cdot h).
+\]
+We study the approximation to the normalized permutation indicator $F$ by
+\begin{equation}\label{eq:model}
+ D_0(x)=n^2\one_{\sum_i x_i=0,\ \sum_i x_i^2=0},\qquad
+ F_s(x)=D_0(x)\sum_{|A|\le s}\Pi_A F(x).
+\end{equation}
+Thus $F_0=F_1=D_0$ as a single coordinate of a permutation is uniform. These functions are real, but positivity is not required. They consist of at most $n^2$ quadratic modulations of the low-support part of the Fourier expansion.
+
+\begin{theorem}\label{th:cube}
+As $n\to\infty$ through admissible orders,
+\begin{align}
+ \|F\|_{U^3}^8&=n^5(1+6/n+O(n^{-2})),\label{eq:Unorm}\\
+ \|F-D_0\|_{U^3}^8&=2n^3+O(n^2).\label{eq:Ures}
+\end{align}
+For all sufficiently small fixed $\lambda>0$ there exists $c_\lambda>0$ such that, with $s=\floor{\lambda n}$,
+\begin{equation}\label{eq:Uexp}
+ \|F-F_s\|_{U^3}\ll_\lambda \e^{-c_\lambda n}.
+\end{equation}
+For the four forms $L_i$, take each $f_i$ to be one of $F,F_s,F-F_s$ with at least one $F-F_s$. Then
+\begin{equation}\label{eq:four-exp}
+ \left|\E_{a,b\in H}\prod_i f_i(L_i(a,b))\right|
+    \ll_\lambda\e^{-c_\lambda n}.
+\end{equation}
+For every fixed integer $s\ge0$, put $r=\floor{s/2}+1$. Then
+\begin{equation}\label{eq:Ks}
+ \|F-F_s\|_{U^3}^8=n^{5-2r}(K_r+O_s(n^{-1})),\qquad
+ K_r=[z^r]\e^{z/2}
+ \left(\sum_{j\ge0}\frac{z^j}{4^j(j!)^2}\right)^6 .
+\end{equation}
+\end{theorem}
+In particular the elementary model $D_0$ has relative error asymptotic to $2^{1/8}n^{-1/4}$ in $U^3$. By inclusion-exclusion in the projections, $\|\Pi_A F\|_\infty\le 2^{|A|}U_{|A|}\le4^{|A|}$ when $|A|\le n/2$. Thus the exponential rate of growth of $\|F_s\|_\infty$ in \eqref{eq:Uexp} can be made arbitrarily small. The joint assertion \eqref{eq:four-exp} is proved directly. Applying the usual bounded-function generalized von Neumann estimate to three factors of size $p^{-1}$ would lose an exponential factor.
+
+The distinction between proper subsets of a cube and the whole cube also occurs in Pei's analysis of sieve tails \cite[Lemma 5.4 and Section 6.4]{Pei}. In the proof of \eqref{eq:Ks}, the rank and size of active sets combine with a coverage requirement at every vertex. Here pairs of complementary planes make a contribution of the same order as the full cube.
+
+\subsection{Cube geometry and compatible phases}
+For $\omega\in V$ write $v_\omega=(1,\omega)$ and $M_\omega(u)=v_\omega\cdot u$ on $G^4$. We say vertices form a basis if their four vectors are independent over $\Q$. These bases have unit determinant modulo $n$. Indeed flipping coordinates to take one vertex to zero reduces each determinant up to sign to that of a three by three zero-one matrix. Its absolute value is at most two, since three positive or three negative nonzero terms in the determinant force every entry to be one. All triples are independent, as two distinct nonzero zero-one vectors are independent modulo two. Any five vertices contain a basis, since a plane can have at most one point for each pair of values of two suitable coordinates. A plane with four vertices is the graph of a zero-one valued affine function of these two coordinates. Comparing its four corner values shows it is constant, one coordinate or its complement. Thus there are twelve coplanar four-sets, the six faces and the six planes specifying equality or complementarity of two coordinates. The complement of each is coplanar, so every basis has a complementary basis. Any independent set extends to a basis. In particular for uniform $u$, the probability of prescribed labels on a set $J$ is at most $n^{-\rank J}$, where rank throughout this section means rational rank of the $v_\omega$.
+
+The full tensor is
+\[
+ X_{\rm cube}(z)=\E_{u\in G^4}\prod_{\omega\in V}\sqrt n\,z_\omega(M_\omega(u)).
+\]
+Cauchy--Schwarz across two complementary bases gives norm at most one. Take normalized phases $\phi_\omega(t)=e_n(q_\omega t^2+r_\omega t)$. Their product on the labels equals one identically precisely when
+\begin{equation}\label{eq:compatible}
+ q_\omega=(-1)^{|\omega|}q,\qquad
+ \sum_{\omega\in V} r_\omega v_\omega=0 .
+\end{equation}
+Indeed polarization gives vanishing moments of the $q_\omega$ against $1,\omega_i,\omega_i\omega_j$ for $i<j$, since two is a unit. The evaluation matrix on $V$ of all squarefree monomials, including the cubic, is unit triangular in subset order. This leaves exactly the indicated alternating solution. The linear equation has four free parameters, giving $n^5$ compatible tuples.
+
+Near equality for flat inputs again forces these tuples. As in \cref{prop:rigid}, telescope within each complementary basis of independent labels to see that if $M(u')\le\kappa$ and $|X_{\rm cube}(u')|\ge1-\kappa$ for a tuple of unit vectors $u'$, the product of their phases on the labels is within $O(\sqrt\kappa)$ in $L^2$ of a unit constant. To isolate a vertex $i$, for each coordinate $a=1,2,3$ difference along a shift of the underlying four variables which changes $M_\omega$ by $b_a(\omega_a-(1-i_a))$. This fixes the entire opposite face and prescribes an arbitrary shift at $i$. Three such differences remove all other vertices. Now \cref{lem:derivatives} gives quadratic phases within $O(\sqrt\kappa)$ of the original ones up to scalar phases, and \eqref{eq:gap} on $G^4$ forces \eqref{eq:compatible}. The normalized tuples $h_\omega=\phi_\omega/\sqrt n$ are separated as before. Inserting one, two or three perpendicular factors at a compatible tuple gives zero by independence.
+
+
+\subsection{Covering the derivatives of the cube tensor}
+Fix an output vertex $i$ and let the seven other unit-ball inputs all vary. Up to conjugation an entry of the derivative is a sum of products of their entries over $u$ with $M_i(u)$ prescribed. There is no normalizing factor since $n^4=|G^4|$.
+
+Set $K=n^{1/16}$, $\rho=n^{-1/16}$. Split each input at magnitude $K/\sqrt n$, into an upper part supported on at most $n/K^2$ coordinates and a bounded part. Expand into at most $2^7$ terms. In each term keep the upper parts, and independently retain coordinates of bounded parts with probability $\rho$, dividing retained entries by $\rho$. The derivative is estimated without bias. Within an output coordinate, two summands have zero covariance unless they have the same label in a sampled slot $j$. In absolute value the covariance is at most $\rho^{-7}$ times the product of the original absolute weights, by multiplication of Bernoulli variables. The sum of these absolute products over all pairs sharing the two labels $i,j$ is
+\[
+ \sum_{a,b}|z_j(b)|^2
+ \left(\sum_{u:M_i(u)=a,\ M_j(u)=b}
+       \prod_{\omega\ne i,j}|z_\omega(M_\omega(u))|\right)^2
+ \le K^2/n .
+\]
+To see this, extend $i,j$ to a basis by two more vertices. Apply Cauchy--Schwarz inside the square, splitting these two vertices from the complementary basis. For fixed $a,b$ the first sum of squares is at most one. The second sums to at most one over $a,b$, and $|z_j(b)|\le K/\sqrt n$.
+
+The total expected squared error for the term is at most $7\rho^{-7}K^2/n=o(1)$. Markov's inequality gives arbitrarily small fixed error for large $n$ simultaneously with support sizes $O(n\rho)$ and norms at most $\rho^{-1}$. As in \cref{lem:entropy}, discretizing those supports to mesh $c\alpha\rho^6$ for sufficiently small absolute $c$ gives an $\alpha$-net of log cardinality $O_\alpha(n^{15/16}\log n)=o(n)$ after adding the $2^7$ terms. Multiplication by any scalar phase is already allowed by varying one of the seven inputs. These nets cover derivatives even when some or all of those inputs are subsequently fixed.
+
+\subsection{A common localization for mixed averages}
+Write $J$ for the set of slots of either the four-form system or the cube, $M_i$ for its labels, and $N_*$ for the number of compatible normalized phase tuples, namely $n^3$ or $n^5$. Choose $n$ independent uniform inputs $u_a$ to the system, one for each position $a$. Put $X^{(i)}=(M_i(u_a))_{a=1}^n$ and
+\[
+ B(\mathbf A)=\E\prod_{i\in J}(\Pi_{A_i}F)(X^{(i)}).
+\]
+The following identity specifies which projections survive when some of the functions in a normalized average are replaced.
+
+\begin{lemma}\label[lemma]{lem:mixed}
+Take $\delta>0$ sufficiently small. There are constants $\lambda_1,b>0$ such that for every $I\subseteq J$ and integer $0\le s\le\lambda_1 n$,
+\begin{equation}\label{eq:mixed}
+ \E\prod_{i\in I} F(X^{(i)})\prod_{i\notin I} F_s(X^{(i)})
+ =
+ N_*\!\!\sum_{\substack{|\bigcup A_i|\le\delta n\\ |A_i|\le s\ (i\notin I)}}
+       B(\mathbf A)+O(\e^{-bn}).
+\end{equation}
+\end{lemma}
+\begin{proof}
+For each $i\notin I$, expand the low-support sum in \eqref{eq:model}, and expand
+\[
+ D_0(x)=\sum_{q,r\in G}\prod_a e_n(qx_a^2+rx_a).
+\]
+Fix one term for every such $i$, with phases $\phi_i$ and sets $A_i$. Put $E=\bigcup_{i\notin I} A_i$, $l=|E|$ and $k=|I|$. In the full tensor fix $z_i=\phi_i/\sqrt n$ outside $I$, obtaining a $k$-linear form $X$. For the exceptional positions define the polynomial
+\[
+ Y(z)=\E_{(u_a)_{a\in E}}
+ \left(\prod_{i\notin I}(\Pi_{A_i}F)(X^{(i)})\right)
+ \prod_{a\in E}\prod_{i\in J}\sqrt n\,z_i(M_i(u_a)).
+\]
+Here each projection depends only on coordinates in $E$. We have $|Y(z)|\le 4^{|J|l}\prod_{i\in I}\|z_i\|^l$, by the supremum bound following \cref{th:cube} and the tensor norm applied to absolute values. For $k>0$ the chosen term of the left side of \eqref{eq:mixed} equals $p^{-k}\calC(YX^{n-l})$, since the squarefree coefficient tests the $k$ remaining permutations.
+
+The hypotheses of \cref{th:loc} hold with centers the completions of the fixed phases to compatible tuples. Indeed the derivative sets are covered by the full nets. Near equality implies near equality for the full tensor with flat moduli in the fixed slots. Uniform separation forces their approximating normalized phases to agree with the prescribed ones. Every compatible completion has the required vanishing on insertion of one or two perpendicular factors. Thus \cref{cor:multiplier} applies, including when the completion set is empty.
+
+
+Rotate each variable slot by its completing phase as in \cref{sec:rigid}. The squarefree coefficient is unchanged. Compatibility cancels the product of phases at every position, including the exceptional ones. On $[n]\setminus E$, the $A_h$ factors now use independent uniform variable labels and the $X-A_h$ factors use the difference between the joint law and independent labels. On $E$ we have the full joint law with the prescribed projections. Expand the remaining $F$ in projections. As in \eqref{eq:bm}, the positions outside $E$ using the difference law must be exactly those with an active projection there, and on such terms the difference law can be replaced by the joint law. The cutoff $j\le\delta n-l$ is precisely the union-size constraint in \eqref{eq:mixed}.
+
+For $k=0$ the same conclusion follows directly. The full phase product has mean one if compatible and otherwise has mean of modulus at most $1/\sqrt5$. The $n-l$ regular positions then give an exponential gain, which absorbs $4^{|J|l}$ for sufficiently small $\lambda_1$. For $k>0$ the errors after multiplication by $p^{-k}$ are exponentially small uniformly by \cref{cor:multiplier} and $p\ge \e^{-n}$. Take $\lambda_1$ so small that $l\le |J|\lambda_1 n\le\lambda_0 n$ and the number of choices
+$n^{2|J|}\exp(|J|nH(\lambda_1))$ is absorbed in these gains, with $H(\lambda_1)$ the binary entropy in \cref{sec:loc}. Each full compatible tuple is counted once for each choice of the prescribed sets. This proves \eqref{eq:mixed}.
+\end{proof}
+
+Subtracting two instances of \eqref{eq:mixed} shows that an $F-F_s$ slot requires $|A_i|>s$ in the main sum. This holds simultaneously in any set of slots by inclusion-exclusion. For the four forms the absolute support bound \cref{lem:sparse} therefore proves \eqref{eq:four-exp}.
+
+\subsection{Support estimates for the cube}
+Now $J=V$. Each position in the union must have at least four active slots, since any three labels are independent. A slot with a single active position gives zero. In the following estimates we may retain any subcollection of the surviving patterns.
+
+Fix a surviving support and a realization of the $m$ underlying cells. At position $i$ let $J_i$ be its set of $k_i\ge4$ active slots. Write $T=\sum_i k_i=\sum_\omega |A_\omega|$. For an exposure order $\sigma$ let $P_i$ be the slots whose active label at $i$ also occurs earlier, and let $Q_i$ be those for which it also occurs later. Let $d_i=|J_i\setminus(P_i\cup Q_i)|$. Put
+\[
+ S(\sigma)=\sum_i\operatorname{rank}P_i,\qquad
+ e=\sum_i |P_i\cap Q_i|
+   =\sum_{\omega}\sum_{\text{active fibers }D}(|D|-2)_+ .
+\]
+The last expression is independent of the order. Let $s_\omega$ denote the number of singleton fibers in slot $\omega$, let $s'=\sum_\omega s_\omega=\sum_i d_i$, let $p_o$ count the odd $s_\omega$, and let $o$ count the odd $|A_\omega|$. The fiber estimate before pooling the slots bounds the absolute weight by
+\[
+ C^m(m/n)^h,\qquad
+ h=\sum_\omega\lceil s_\omega/2\rceil=(s'+p_o)/2 .
+\]
+Each odd support has an odd number of singleton fibers or at least one odd fiber of size at least three, so $p_o+e\ge o$.
+
+By submodularity of rational rank and $\operatorname{rank}D\ge |D|/2$ for every subset of the cube,
+\[
+ \operatorname{rank}P_i+\operatorname{rank}Q_i+d_i
+ \ge \operatorname{rank}J_i+\tfrac12|P_i\cap Q_i|.
+\]
+Also $\operatorname{rank}J_i\ge3$ and $\operatorname{rank}J_i\ge 2+k_i/4$. In each pair of opposite orders choose the one maximizing $S$. Since the reversed order exchanges $P_i,Q_i$, at least half the orders satisfy
+\begin{equation}\label{eq:cube-order}
+ S+h-m\ \ge\
+ \max\left(\tfrac m2,\ \tfrac T8+\tfrac e4+\tfrac{p_o}2\right)
+ \ \ge\ \max\left(\tfrac m2,\ \tfrac{T+2o}{8}\right).
+\end{equation}
+For a fixed order, specifying the subsets $P_i$ gives at most $m^{S}n^{4m-S}$ assignments. Indeed, extend an independent subset of $P_i$ to a basis and use at most $m$ old labels per specified basis slot and $n$ for the others. Sum over these specifications, the supports, and the $O(m+1)$ possible values of $h$, then divide by $n^{4m}$ and include $\binom nm$. The factor two for good orders is absorbed into $C^m$. Thus one may use any common lower bound for the integer $S+h-m$ in \eqref{eq:cube-order} as the exponent of $m/n$ in the sparse estimate.
+
+In particular, for $1\le m\le\delta n$,
+\begin{equation}\label{eq:cubesparse}
+ \sum_{\mathbf A:\,|\bigcup A_\omega|=m}|B(\mathbf A)|
+     \le C^m(m/n)^{\ceil{m/2}} .
+\end{equation}
+For $s=\floor{\lambda n}$, every term in the residual sum has $m>s$. Thus after reducing $\delta$ so that $C\sqrt\delta<1$, the bound \eqref{eq:cubesparse} and \cref{lem:mixed} prove \eqref{eq:Uexp}, taking $\lambda_1$ small enough for this choice of $\delta$.
+
+Now fix $s$ and write $r=\floor{s/2}+1$. For a residual support every slot has size $>s$. Then
+\[
+ |A_\omega|+2\mathbf1_{|A_\omega|\text{ odd}}\ge2r,
+\]
+with equality only at $|A_\omega|=2r$. Therefore the exponent is at least $2r$, and at least $2r+1$ if any support size differs from $2r$. For $m\ge4r+1$ the original $m/2$ bound already gives $O_s(n^{-2r-1})$ after summation, since $C\sqrt\delta<1$ may be imposed. Here one can extract a factor $(m/n)^{2r+1}$ before summing with a geometric weight. We henceforth need only finitely many $m\le4r$.
+
+\subsection{Equality forces matched pairs}
+
+For fixed $m$ a single order with $S+h-m>2r$ suffices to contribute $O_s(n^{-2r-1})$, since summing over all $m!$ orders costs only a constant. Assume all eight supports have size $2r$. Strictness in $\operatorname{rank}J_i\ge 2+k_i/4$ already supplies such an order. Thus every $J_i$ is a four-vertex plane or the full cube. Each of these sets retains its rank on deleting a single slot, so $d_i>0$ gives
+$\operatorname{rank}(P_i\cup Q_i)+d_i>\operatorname{rank}J_i$.
+It remains to consider positions where every active label repeats.
+
+If a position has two distinct witness positions, take an order with one witness before it and one after. Then $P_i,Q_i$ are both nonempty with union $J_i$, and their ranks sum to strictly more than $\operatorname{rank}J_i$. For a plane this follows because all triples are independent. For the full cube, either one set has at least five elements, giving rank four already, or both sets have size four and each has rank at least three. Choosing the better order of this reversed pair gives strictness in \eqref{eq:cube-order} at the threshold $2r$.
+
+Consequently every leading realization has each position sharing all its active labels with one single other position. The partner has the identical active set and shares no active label with any third position. The realization determines a unique matching, whose pairs are labelled by planes or the full cube.
+
+\subsection{Evaluating the matching contribution}
+
+Let $\mathcal P$ consist of the twelve planes and $V$. Suppose there are $a$ pairs with assigned sets $J_1,\ldots,J_a\in\mathcal P$, covering each cube vertex exactly $r$ times. The probability of the required coincidences is $n^{-\sum_j\operatorname{rank}J_j}$. Conditioned on these coincidences, labels in different pairs are independent and each common label is uniform, by translation invariance or conditioning on the first cell. Excluding additional coincidences across pairs in the same active slot costs relative $O_s(n^{-1})$. Each active fiber has size two, so the projection in each slot equals
+\[
+ (-1)^r\mathsf U((2z-1)^r)=(-1)^r(1+O_s(n^{-1})).
+\]
+The product over eight slots is $1+O_s(n^{-1})$. Since $\sum_j(\operatorname{rank}J_j-2)=\sum_j|J_j|/4=2r$, choosing the matching on positions in $(n)_{2a}/(2^a a!)$ ways gives the coefficient
+\[
+ K_r=[\prod_{\omega\in V}x_\omega^r]
+       \exp\left(\frac12\sum_{J\in\mathcal P}\prod_{\omega\in J}x_\omega\right).
+\]
+Here matching pairs are ordered by their least positions when assigning the sequence of sets. Different matchings for the same supports yield disjoint leading realizations by uniqueness of the partners.
+
+The twelve planes form six complementary pairs, with indicators $(1\pm\chi)/2$ for the six distinct Walsh characters of weights one and two on $\{0,1\}^3$. For constant coverage, orthogonality forces equal multiplicity for the two planes in each complementary pair. A full-cube pair contributes one unit of coverage and weight $1/2$. Using both planes of a fixed direction $j$ times contributes $j$ units and weight $1/(4^j(j!)^2)$. This gives the coefficient in \eqref{eq:Ks}. Multiplying by $n^5$ in \eqref{eq:mixed} proves the claimed expansion.
+
+In particular $K_1=1/2+6/4=2$, giving \eqref{eq:Ures}, and $K_2=61/32$. To recover \eqref{eq:Unorm}, take all slots equal to $F$. The empty pattern contributes one before multiplication by $n^5$. Singletons vanish, and $m\ge3$ costs $O(n^{-2})$ by \eqref{eq:cubesparse}. At $m=2$ each used slot must be active at both positions. To have $S+h-m=1$, \eqref{eq:cube-order} forces a plane of four active slots. All four labels must repeat since deleting a single slot preserves the rank. The probability is $n^{-3}$ and each of the four projection factors equals $-1$ on a repeated pair by \eqref{eq:fiber}. Thus the order-$1/n$ contribution is $12\binom n2 n^{-3}=6/n+O(n^{-2})$. This finishes the proof of \cref{th:cube}.
+
+\subsection{Large correlations with arbitrary quadratic phases}
+The approximation in \eqref{eq:Uexp} gives an inverse statement for quadratic tests on $G^n$, including those with mixed monomials. All image sizes below are cardinalities of finite groups. No field structure is required.
+
+\begin{corollary}\label[corollary]{cor:inverse}
+For every $\eta>0$ there is $c>0$ such that for all sufficiently large admissible $n$ the following holds. Let $M$ be a symmetric $n\times n$ matrix over $G=\Z/n\Z$ and $\ell\in G^n$. If
+\[
+ \left|\E_{x\in S} e_n(x^{\mathsf T}Mx+\ell\cdot x)\right|\ge\e^{-cn},
+\]
+there are $q,r\in G$ and $A\subseteq[n]$, $|A|\le\eta n$, such that with $B=[n]\setminus A$ and $N=M-q\,\id$,
+\begin{equation}\label{eq:smallimage}
+ |\im N_{BB}|\le\e^{\eta n},\qquad
+ (\ell-r\one)_B\in\im N_{B,[n]} .
+\end{equation}
+In particular for prime $n$ the rank of $N_{BB}$ is at most $\eta n/\log n$. For diagonal $M$ the pairs $(M_{ii},\ell_i)$ are constant apart from at most $\eta n$ exceptions, after decreasing $c$ if necessary.
+\end{corollary}
+\begin{proof}
+For any phase $\phi$ of degree at most two and function $f$ on $H$,
+$|\E_H f\bar\phi|\le\|f\|_{U^3}$. Indeed $|\E g|\le\|g\|_{U^3}$ follows by three applications of Cauchy--Schwarz to translated averages, and the third multiplicative difference of $\phi$ is one, so $\|f\bar\phi\|_{U^3}=\|f\|_{U^3}$. Use \cref{th:cube} with $s=\floor{\lambda n}$, where $\lambda<\eta$ is so small that $H(\lambda)+\lambda\log4<\eta/8$. Here $H(\lambda)$ denotes binary entropy. For $c<c_\lambda$ the correlation with $F_s$ has modulus at least $\e^{-cn}/2$ for large $n$.
+
+Expand $F_s$ as in the proof of \cref{lem:mixed}, with a choice of $q,r$ and $A$. Condition on $x_A$. The remaining phase has quadratic matrix $N_{BB}$ and linear coefficient $(\ell-r\one)_B+2N_{BA}x_A$, up to overall sign. For a symmetric matrix $P$, the squared modulus of a normalized quadratic sum with linear part $b$ is $|\im P|^{-1}$ if $b\in\im P$ and zero otherwise. Indeed a difference with shift $h$ has zero mean unless $Ph=0$, and on that kernel it contributes $e_n(b\cdot h)$. The annihilator of $\ker P$ equals $\im P$ by symmetry and cardinality. Thus a nonzero term requires the second condition of \eqref{eq:smallimage}. If every such term failed the first condition, the correlation would be at most
+\[
+ n^2 \exp\big(n(H(\lambda)+\lambda\log4-\eta/2)\big)
+\]
+by $\|\Pi_A F\|_\infty\le4^{|A|}$. This contradicts the lower bound if $c$ is also less than $\eta/4$.
+
+For diagonal $M$ each nonzero diagonal entry of $N_{BB}$ contributes a factor at least five to the image size. Outside these entries $\ell_i=r$ for $i\in B$ by \eqref{eq:smallimage}. Apply the result with $\eta/2$ in place of $\eta$ to obtain the last assertion.
+\end{proof}
+
+

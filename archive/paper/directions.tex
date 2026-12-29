@@ -1,0 +1,658 @@
+% Standalone extension to a fixed number of directions.
+% Run pdflatex twice in this directory.
+\input{preamble}
+\hypersetup{pdftitle={Permutation systems and higher Gowers uniformity}}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\vol}{\mathop{\rm vol}}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\pp}{p'}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\sffamily\small\color{teal} RESEARCH DRAFT \quad $\cdot$ \quad 29 DECEMBER 2026\par}
+\vspace{11pt}
+{\LARGE\bfseries\color{ink} Permutation systems and higher Gowers uniformity\par}
+\vspace{9pt}
+{\small OpenAI Codex\par}
+\end{center}
+
+\section{The formula}
+
+Let $k\ge3$ be fixed. On $G^2$, where $G=\Z/n\Z$, prescribe $k$ linear forms $L_i(x,y)=a_i x+b_i y$ such that every two form an invertible pair. Let $T_L$ count the subsets of $n$ points projecting bijectively under every $L_i$. Equivalently use the first two forms as coordinates and count the graphs of permutations whose projections under the remaining forms are permutations. For $k=4$ and forms $x,y,x+y,x-y$ these are the toroidal queens. Put
+\[
+ r_k=\binom{k-1}2,\qquad c_k=r_k/2.
+\]
+
+\begin{theorem}\label{th:dir}
+If a prime $p$ dividing $n$ equals $k-1$, then $T_L=0$. Otherwise, uniformly in the forms as $n\to\infty$,
+\[
+ T_L=\e^{-c_k}n^{r_k}\frac{(n!)^{k-1}}{n^{(k-2)n}}\big(1+O_k(1/n)\big).
+\]
+In particular, for a prime board of sufficiently large order, the leading term is the same for all sets of $k$ distinct projective directions.
+\end{theorem}
+
+The assumptions already require $k\le p+1$ for every $p\mid n$, by reducing to the projective line modulo $p$. The case $k=3$ is the cyclic case of the additive triples theorem of Eberhard, Manners and Mrazović \cite{EMM}. At $k=4$ see the more detailed expansion in \cite{TQ}. For $k>4$ the usual Euclidean norm bound on the cell tensor breaks down even on a single cell. We give a higher-power version of the contour argument, with a separate term to control spikes in the variables of integration.
+
+We first work on an array $\Omega$ of $n^2$ cells, each specifying $k$ labels $L_i$ in sets of size $n$. Each pair of labels in different columns must occur exactly once. These are transversal designs $TD(k,n)$ or orthogonal arrays of strength two and index one. A transversal selects $n$ cells with all labels different in each column. The law $\nu$ of a uniform cell has pairwise independent uniform labels. More generally we allow \emph{any} joint law $\nu$ of $k$ labels with this property, writing $\nu_0$ for independent uniform labels and calling the support points cells. Let $E_n$ be the event that $n$ independent samples from $\nu$ give permutations in all $k$ columns, and $\pi_n=n!/n^n$. Put
+\begin{equation}\label{eq:wnu}
+ w_\nu=\frac12\sum_{J\subseteq[k],\ |J|\ge3}(-1)^{|J|} n^2\Prob[X_J=Y_J]
+\end{equation}
+where $X,Y$ have law $\nu$ independently and subscripts restrict labels to a set of columns. The summands apart from the sign and $1/2$ lie in $[0,1]$ by pair independence. For a transversal design each equals one, so $w_\nu=-c_k$. Averages within an individual block of $n$ coordinates also use probability measure. A phase is a function of modulus one. A tuple $\phi=(\phi_1,\ldots,\phi_k)$ of phases on the individual label sets is compatible if $\prod_i\phi_i(L_i)=1$ on all cells. We take representatives modulo independent scalar phase factors with product one.
+
+\begin{theorem}\label{th:td}
+Suppose there is a set $\cH$ of compatible representatives with $\log|\cH|=o(n)$ satisfying the following uniform conditions.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item Distinct representatives have some slot $i$ with $|\ang{\phi_i}{\psi_i}|\le 1-b$ for a fixed $b>0$. Inner products in this paper are normalized, linear in the first slot.
+\item Whenever phases $v_i$ satisfy $|\E_\nu\prod_i v_i(L_i)|=1-o(1)$ along a sequence of the laws, we have
+\[
+ \min_{\phi\in\cH}\sum_i(1-|\ang{v_i}{\phi_i}|^2)=o(1).
+\]
+\end{enumerate}
+If $\prod_{i,x}\phi_i(x)\ne1$ for some representative then $E_n$ is impossible. Otherwise
+\[
+ \Prob_\nu[E_n]=\pi_n^k\,|\cH|\exp(w_\nu)\big(1+O_k(1/n)\big).
+\]
+In the transversal design case this gives, for the number of transversals,
+\[
+ T_L=\e^{-c_k}|\cH|\frac{(n!)^{k-1}}{n^{(k-2)n}}\big(1+O_k(1/n)\big)
+\]
+for sufficiently large $n$. In particular this theorem applies to any uniform distribution on a finite abelian group $\Gamma$ with homomorphisms $L_i:\Gamma\to G$ to a finite abelian group $G$ of order $n$, provided each pair maps onto $G^2$. There $\cH$ consists of the compatible tuples of normalized polynomial phases of degree at most $k-2$.
+\end{theorem}
+
+The obstruction follows by multiplying the identities over a transversal. For general arrays the stability hypothesis (ii) is substantive. Small edits can break an exact relation while leaving a highly accurate approximate one. We verify the hypothesis on groups below.
+
+\section{A contour adapted to a higher power}\label{sec:dl}
+
+Set $p=2k$, $\pp=p/(p-1)$, and $d=kn$. For $z\in\C^d$ write $\|z\|_s^s=\sum_i\E_x|z_i(x)|^s$, so $\|z\|_2^2=\ang zz$ with $\ang zw=n^{-1}\sum_j z_j\overline{w_j}$ in flattened coordinates. All inner products and norms below use this convention except standard determinants, traces and Lebesgue measures. Define
+\[
+ X(z)=\E_\nu\prod_i z_i(L_i),\quad
+ A_\phi(z)=\prod_i\ang{z_i}{\phi_i},\quad
+ B_\phi=X-A_\phi,\qquad [P]=\left[\prod_{j=1}^d z_j\right]P .
+\]
+Thus $[X^n]=\Prob_\nu[E_n]$, equal to $n!T_L/n^{2n}$ for a transversal design. For $0<\delta<1$ let
+\[
+ P_\phi=\sum_{0\le j\le\delta n}\binom nj A_\phi^{n-j} B_\phi^j.
+\]
+We will show that under (i),(ii), for every sufficiently small fixed $\delta$ there is $c>0$ for which
+\begin{equation}\label{eq:locd}
+ [X^n]=\sum_{\phi\in\cH}[P_\phi]+O(\e^{-(k+c)n}).
+\end{equation}
+
+\subsection{Tensor estimates and entropy}
+
+For any $s\ge2$ slots and arbitrary functions $f_i$ there,
+\begin{equation}\label{eq:pairHolder}
+ \E_\nu\prod_{i=1}^s|f_i(L_i)|\le\prod_{i=1}^s\|f_i\|_{s/2}.
+\end{equation}
+Indeed apply Hölder with $\binom s2$ factors to the product over pairs of $|f_i(L_i)f_j(L_j)|^{1/(s-1)}$, and use pair independence. In particular $|X|\le\prod\|z_i\|_p$.
+
+Let $\calD_i$ be the vectors representing the linear function of $z_i$ in $X(z)$ with the other blocks in their $L^p$ unit balls. With respect to $\ang{\cdot}{\cdot}$ the representer is the conjugate of the conditional mean of the product over the other slots given $L_i$. Jensen and Hölder give the bound
+\[
+ \|D_i(f)\|_2\le\prod_{j\ne i}\|f_j\|_{2(k-1)}
+\]
+for this representer. Its $L^2$ covering number at any fixed positive radius is $\exp(o(n))$. First truncate all inputs at a sufficiently large fixed level $M$. Indeed their tails in $L^{2(k-1)}$ are uniformly small by $p>2(k-1)$, and one can telescope the change using the last bound. For truncated inputs retain each coordinate independently with probability $q=n^{-1/(2(k-1))}$ and divide retained entries by $q$. Each output coordinate is an unbiased estimate of the truncated conditional mean. To estimate the variance take two independent cells from the same conditional law given the output label. The products on these cells use disjoint samples unless another label agrees, an event of probability at most $(k-1)/n$ by pair independence. The absolute covariance in that case is at most $M^{2(k-1)}q^{-(k-1)}$ by the Bernoulli moments. Hence the variance is at most
+\[
+ (k-1)M^{2(k-1)}n^{-1}q^{-(k-1)}=O_{k,M}(n^{-1/2}).
+\]
+Thus for all large $n$ there is a realization with the required small error in $L^2$ and with $O_k(nq)$ retained coordinates, by Markov's inequality. The support and the retained values to mesh $n^{-2k}$ take $O_{k,M}(nq\log n)$ bits, with additional error $o(1)$ by bounding every entry by $M/q$ and telescoping. This proves the net claim. The sets include all phase rotations, as well as $\phi_i$ for every compatible $\phi$ by direct substitution.
+
+\subsection{A convex potential}
+
+Put $F(z)=\|z\|_p^p/p$, and denote its gradient in the real part of our inner product by $G(z)$, so $G(z)_j=|z_j|^{p-2}z_j$. Fix a large constant $R>1$ and a small $\tau>0$. Embed symmetric $\tau/(4R)$-nets of the $\calD_i$ in their respective blocks, with centers in those sets. Combine them as $E$ and set
+\[
+ \cK=\{r:\Rea\ang ra\le\tau/2\ \text{for every }a\in E\},\quad
+ \Phi(z)=\min_{r\in\cK} F(z-r),\quad y=z-r,\quad s=G(y),
+\]
+where $r$ is the minimizer. The minimum exists by coercivity and is unique by strict convexity. The minimizer is continuous by compactness on bounded sets and uniqueness. The function $\Phi$ is even and convex, by taking convex combinations of minimizers for the convexity inequality. It is $C^1$ with gradient $s$. Indeed upper-bound $\Phi(z+w)$ using the minimizer at $z$, then reverse the roles, and use continuity of the minimizer. We have
+\begin{equation}\label{eq:phi}
+ \|y\|_p\le\|z\|_p,\qquad
+ \Rea\ang zs\ge\|y\|_p^p,\qquad
+ \Phi(z+w)\le F(y+w).
+\end{equation}
+The middle inequality follows by varying $r$ toward zero.
+
+For $\|z\|_p\le R$, $\|r\|_2\le2R k^{1/2-1/p}$ and $\|r_i\|_2\le 2R$ in each individual block. The net and phase rotations give $|\ang{r_i}{a}|\le\tau$ for every $a\in\calD_i$. Consequently
+\begin{equation}\label{eq:weakd}
+ |X(z)-X(y)|,\quad |A_\phi(z)-A_\phi(y)|\le k\tau R^{k-1}
+\end{equation}
+by telescoping. On the same ball the range of $s$ has $L^2$ nets at each fixed radius of size $\exp(o(n))$. In fact $s$ is in the positive cone of the active normals at $r$. Otherwise separation gives a feasible direction at $r$ strictly decreasing $F(z-r)$. The coefficients of a conical combination sum to $2\Rea\ang rs/\tau\le4R^p/\tau$ by Hölder. Thus $s$ is a fixed constant times the mean of a random vector in $E\cup\{0\}$. These vectors have $L^2$ norm at most one. An average of $b$ samples approximates the mean with expected squared error at most $1/b$. Taking $b$ sufficiently large but fixed proves the assertion.
+
+\subsection{Volume control and an auxiliary term}
+
+We give details of the contour estimates since the dimension is growing. For $0<\eps<1$ put $\lambda=\eps^p$. Smooth $\Phi$ by convolution with a nonnegative even smooth probability density supported in a $\|\cdot\|_p$ ball of radius $\sigma\le1$. Denote the result by $\Phi_\sigma$, its gradient by $s_\sigma$ and its real Hessian, in gradient coordinates, by $H_\sigma$. This Hessian is positive semidefinite. We may take $\sigma$ arbitrarily small for each $n$. In particular $s_\sigma\to s$ uniformly on compact sets for each fixed $n$.
+
+Let $H_F(z)$ be the real derivative of $G$. In the two real coordinates at entry $j$ its eigenvalues are $|z_j|^{p-2}$ and $(p-1)|z_j|^{p-2}$. Thus
+\begin{equation}\label{eq:trd}
+ \operatorname{tr}H_\sigma(z)+\operatorname{tr}H_F(z)\le C_k n(1+\|z\|_p)^{p-2}.
+\end{equation}
+To check the first term use \eqref{eq:phi} to bound the second symmetric differences of $\Phi$ from above by those of $F$ at $y$. Convolve, then take the limit of the difference quotients, using bounded second derivatives of $F$ on compact sets in fixed dimension. This gives the bound by the average of $\operatorname{tr}H_F(y(z+w))$ over the smoothing, and $\|y(z+w)\|_p\le\|z\|_p+1$.
+
+For the deformed graph set
+\[
+ W=s_\sigma+\eps z+\lambda G(z),\qquad
+ J=\det_{\C}\frac{\partial\overline W}{\partial\bar z},\qquad
+ Q(w)=\prod_{j=1}^d w_j.
+\]
+Then for every complex polynomial $P$,
+\begin{equation}\label{eq:contd}
+ [P]=\pi^{-d}\int_{\C^d} P(z)Q(\overline W)\e^{-n\ang zW}J\,\diff^{2d}z .
+\end{equation}
+For $W=z$ it is the usual complex Gaussian integral, as the moment of $z_j^a\bar z_j$ is one for $a=1$ and zero otherwise. For the identity use the closed holomorphic top form
+\[
+ \pi^{-d} P(z)Q(w)\e^{-\sum_j z_jw_j}
+ \left(\frac{\ii}2\right)^d\bigwedge_{j=1}^d(\diff z_j\wedge\diff w_j)
+\]
+and deform $w=\bar z$ linearly to $w=\overline W$. In the pullback, the $\diff z_j$ factors leave only the $\diff\bar z_j$ parts of the $\diff w_i$. Along the homotopy the real part of the negative exponent is at most $-n\eps\|z\|_2^2$ by evenness and convexity of $\Phi_\sigma$. All other factors have polynomial growth by \cref{eq:phi,eq:trd} at fixed $n$, so Stokes' theorem on a ball followed by letting its radius tend to infinity applies.
+
+In real and imaginary blocks let $Ta=(a,-\ii a)/\sqrt2$ be the complex isometry into the complexified real space. Up to conjugation the Wirtinger matrix in $J$ is
+\[
+ T^*(\eps\id+H_\sigma+\lambda H_F)T.
+\]
+Thus $J\ge0$, and the arithmetic-geometric mean of its eigenvalues and \eqref{eq:trd} show
+\begin{equation}\label{eq:coarsed}
+ J\le\big(C_k(1+\|z\|_p)^{p-2}\big)^d .
+\end{equation}
+For a more precise estimate put $v=z+s_\sigma/\eps$. Then
+\begin{equation}\label{eq:jprecision}
+ J\le \eps^d\det_{\R}(\id+H_\sigma/\eps)
+       \exp\!\big(\tfrac12 n\lambda\|z\|_p^p+C_k n\eps^{p/2}\big).
+\end{equation}
+Indeed with $\lambda H_F$ omitted, compression to a subspace can only decrease the ordered eigenvalues, and all eigenvalues of $\id+H_\sigma/\eps$ are at least one. Restoring the positive term costs at most $\exp((\lambda/\eps)\operatorname{tr}H_F)$ by factoring out the old matrix and using $\log(1+a)\le a$. For each coordinate use
+\[
+ p\lambda |z_j|^{p-2}/\eps\le\tfrac12\lambda |z_j|^p+C_p\lambda\eps^{-p/2}.
+\]
+This proves \eqref{eq:jprecision}. The real determinant is the Jacobian of $z\mapsto v$, a diffeomorphism since solving for $z$ amounts to minimizing a coercive strongly convex function $\|z-v\|_2^2/2+\Phi_\sigma(z)/\eps$.
+
+On $\|z\|_p\le R$ choose $\sigma$ so small that $\|s_\sigma-s\|_2\le1/n$. Then
+\begin{equation}\label{eq:volumed}
+ \pi^{-d}\int_{\|z\|_p\le R}
+ \e^{-n\eps\|z\|_2^2}\eps^d\det_{\R}(\id+H_\sigma/\eps)\,\diff^{2d}z
+ \le\exp(o(n)).
+\end{equation}
+For any fixed $\beta>0$ we have a $\beta$-net $\mathcal A$ for $s_\sigma$ of size $\exp(o(n))$. With $a$ a net point for $s_\sigma(z)$,
+\[
+ \eps\|v-a/\eps\|_2^2\le\eps\|z\|_2^2+2k^{1/2-1/p}R\beta+\beta^2/\eps.
+\]
+Change variables to $v$ and sum over the net. Each translated Gaussian with factor $(\eps/\pi)^d$ has mass one. Dividing the logarithm by $n$, taking the upper limit and then letting $\beta$ tend to zero proves \eqref{eq:volumed}.
+
+\subsection{Exponential accuracy}
+
+Set $P=X^n-\sum_\phi P_\phi$ and use the contour \eqref{eq:contd}. The choice
+\[
+ R=\eps^{-1-1/(2p)},\qquad R_2=\eps^{-3/4}
+\]
+gives $\lambda R^{p-1}=o(1)$ and $\eps R_2=o(1)$ as $\eps\to0$. Work first outside $\|z\|_p\le R$, $\|z\|_2\le R_2$. There
+$\eps\|z\|_2^2+\lambda\|z\|_p^p\ge\eps^{-1/2}$. With $t=\|z\|_p$ we have
+\[
+ |P(z)|\le(1+|\cH|)3^n(1+t)^{kn},\qquad
+ |Q(\overline W)|^{1/n}\le\prod_i\|W_i\|_{\pp}\le C_k(1+t)^{k(p-1)}
+\]
+by the arithmetic-geometric mean inequality, \eqref{eq:phi} and $\|G(y)\|_{\pp}=\|y\|_p^{p-1}$. Use \eqref{eq:coarsed} and $\Rea\ang{z}{s_\sigma}\ge0$. One half of each of the two remaining terms in the exponent gives a gain $\exp(-n\eps^{-1/2}/2)$. The other half absorbs all the displayed powers and integrates the Gaussian, at cost at most $(C_k\eps^{-C_k})^n$ since
+\[
+ \sup_{t\ge0}(1+t)^{C_k}\e^{-\lambda t^p/2}\ll_k\eps^{-C_k},\qquad
+ \pi^{-d}\int\e^{-n\eps\|z\|_2^2/2}\diff^{2d}z=(2/\eps)^d .
+\]
+This suffices for all sufficiently small fixed $\eps$.
+
+On the inner region write $y_i=\rho_i u_i$ with $\rho_i=\|y_i\|_p$, $\|u_i\|_p=1$, choosing any unit vector if $\rho_i=0$. Let
+\[
+ d_\phi(u)^2=\sum_i(1-|\ang{u_i}{\phi_i}|^2).
+\]
+For small fixed $\eta>0$ the neighborhoods $d_\phi(u)<\eta$ are disjoint by (i) and $\|u_i\|_2\le1$. In their complement $|X(u)|\le1-\kappa$ for some $\kappa>0$ independent of $n$ for all sufficiently large $n$. Indeed if $|X(u)|\to1$ then every $\|u_i\|_{k/2}\to1$ by \eqref{eq:pairHolder}. This implies $\||u_i|-1\|_{k/2}\to0$. For instance $v=|u_i|^{k/2}$ has $\E v^4=1$ and $\E v\to1$, so $\E(v-1)^2\to0$ and $|a-1|^{k/2}\le |a^{k/2}-1|$ for $a\ge0$. Replacing $u_i$ by its phase at a cost $o(1)$ in $X$ by \eqref{eq:pairHolder} now gives the claim by (ii), since the inner products with bounded phases change by $o(1)$.
+
+When $d_\phi(u)<\eta$ we have
+\begin{equation}\label{eq:vanish}
+ |B_\phi(u)|\le C_k\eta^3.
+\end{equation}
+To prove this, write $u_i=\ang{u_i}{\phi_i}\phi_i+w_i$, with $\|w_i\|_2\le\eta$ and $\|w_i\|_p\le2$. Terms with one or two $w_i$ in the expansion of $X$ vanish by compatibility, orthogonality and pair independence. For $l\ge3$ such terms use \eqref{eq:pairHolder} on just the $l$ deviations. If $l\le4$ this costs at most $\eta^l$. For $l>4$ interpolate the $L^{l/2}$ norms between $L^2$ and $L^p$. The total exponent on $\eta$ is $(4p-2l)/(p-2)\ge3$ by $p=2k$. This gives \eqref{eq:vanish}.
+
+Choose $\eta=\delta^{2/5}$ for $\delta$ sufficiently small. Choose a further sufficiently small $\gamma>0$ depending on $k,\delta,\kappa$. Take $\eps$ small enough that
+$\eps R_2+\lambda R^{p-1}\le\gamma^{p-1}/2$ and $C_k\eps^{p/2}\le\gamma$ in \eqref{eq:jprecision}. Then choose $\tau$ small enough that $k\tau R^{k-1}\le\gamma^{k+1}$. By \eqref{eq:weakd}, writing $V=\prod_i(\rho_i+\gamma)$,
+\[
+ \frac{|X(z)|}{V}\le |X(u)|+\gamma,\quad
+ \frac{|A_\phi(z)|}{V}\le |A_\phi(u)|+\gamma,\quad
+ \frac{|B_\phi(z)|}{V}\le |B_\phi(u)|+2\gamma .
+\]
+For $\sigma$ as in \eqref{eq:volumed}, for large $n$,
+\[
+ |Q(\overline W)|^{1/n}\le\prod_i\|W_i\|_{\pp}
+ \le\prod_i(\rho_i^{p-1}+\gamma^{p-1})\le V^{p-1}.
+\]
+Also $\Rea\ang{z}{s_\sigma}\ge\sum_i\rho_i^p-R_2/n$. The radial estimate is
+\[
+ V^p\exp\left(-\sum_i\rho_i^p\right)\le\exp(-k+pk\gamma)
+\]
+by $\log t\le t-1$ and $\rho^p\ge1+p(\rho-1)$.
+
+For $d_\phi(u)\ge\eta$, $|A_\phi(u)|\le\e^{-\eta^2/2}$, so for $\gamma$ small
+\[
+ |P_\phi(z)|/V^n\le
+ \exp\!\left(n[H(\delta)+\delta\log3-(1-\delta)\eta^2/3]\right)
+ \le\e^{-n\eta^2/5}.
+\]
+Here $H(t)=-t\log t-(1-t)\log(1-t)$ and $\sum_{j\le\delta n}\binom nj\le\e^{nH(\delta)}$. For $d_\phi(u)<\eta$ weight the complementary terms by $2^{j-\delta n}$ to get
+\[
+ |X(z)^n-P_\phi(z)|/V^n\le
+ 2^{-\delta n}(1+5\gamma+2C_k\eta^3)^n\le 2^{-\delta n/2}
+\]
+by \eqref{eq:vanish}. Here $\delta\log(1/\delta)=o(\eta^2)$ and $\eta^3=o(\delta)$. If there is no close representative, $|X(z)|/V\le1-\kappa+\gamma$. Thus after summing the $\exp(o(n))$ terms and applying \eqref{eq:jprecision}, the preceding gains dominate the loss $\exp((pk+1)\gamma n+R_2)$ for $\gamma$ small enough. Integrate the remaining factor using \eqref{eq:volumed}, discarding the remaining decay $\exp(-n\lambda\|z\|_p^p/2)$. This proves \eqref{eq:locd}.
+
+\section{Local terms for an arbitrary array}\label{sec:dsparse}
+
+By compatibility the substitution $z_i\mapsto z_i\phi_i$ preserves $X$ and takes $A_\phi$ to $A_{\one}$. If the global phase products are all one it preserves the squarefree coefficient as well. Hence all $[P_\phi]$ agree. It remains to compute $[P_{\one}]/\pi_n^k$ with an $O_k(n^{-1})$ error. We supply the estimate on sparse supports, keeping track of its dependence on the number of columns.
+
+Write $S$ for the permutation strings in one column, $F=\one_S/\pi_n$ for the normalized indicator in that column, and $\mu=\nu-\nu_0$. Define
+\[
+ \sum_{m=0}^n b_m t^m
+  =\int\prod_{i=1}^k F(X^{(i)})\,\diff(\nu_0+t\mu)^{\otimes n},
+\]
+where $X^{(i)}$ is the full string of labels in column $i$. Since $A_{\one}$ uses independent labels, the squarefree coefficient of $(A_{\one}+t B_{\one})^n$ is $\pi_n^k$ times this expression, and $[P_{\one}]/\pi_n^k=\sum_{m\le\delta n}b_m$.
+
+For $A\subseteq[n]$, let $\Pi_A$ average coordinates outside $A$ and apply identity minus averaging on the coordinates of $A$. These commuting projections sum to the identity. A site in column $i$ is called active when its index is in $A_i$. We have
+\begin{equation}\label{eq:bmd}
+ b_m=\sum_{|\cup_i A_i|=m}\E_{\nu^{\otimes n}}\prod_i(\Pi_{A_i}F)(X^{(i)}).
+\end{equation}
+Indeed $\nu_0$ integrates an active site to zero, whereas $\mu$ gives zero if none are active in its row. At each of the $m$ rows in the union at least three sites must be active, by pair independence.
+
+Use the linear functional $\U(z^j)=n^j/(n)_j$ for $0\le j\le n$ with $(n)_j=n(n-1)\cdots(n-j+1)$. If $\pi$ partitions $A$ by equal labels of a string $v$, then
+\begin{equation}\label{eq:projdir}
+ (\Pi_A F)(v)=(-1)^{|A|-|\pi|}\U\left(\prod_{B\in\pi}(|B|z-1)\right).
+\end{equation}
+In fact conditional expectation given the sites of $A'\subseteq A$ is $\U(z^{|A'|})$ times the injectivity test on $A'$. The alternating sum over $A'$ chooses at most one site per fiber, proving \eqref{eq:projdir} as in \cite[Lemma 4.4]{Latin}. Put $h_j=\U((z-1)^j)$. Since $n\U((z-1)f)=\U(z^2 f')$ for $\deg f<n$ by testing monomials,
+\[
+ h_0=1,\quad h_1=0,\quad (n-j)h_{j+1}=j(h_{j-1}+2h_j)\quad(1\le j<n).
+\]
+Induction gives $0\le h_j\le6^j(m/n)^{\ceil{j/2}}$ if $j\le m\le n/2$. Expand each factor in \eqref{eq:projdir} as $(|B|-1)+|B|(z-1)$. Each singleton forces a factor $z-1$. Thus, with $s$ the total number of singleton fibers across the active sites in all columns,
+\[
+ \prod_i |(\Pi_{A_i}F)(X^{(i)})|\le C_k^m(m/n)^{\ceil{s/2}},
+\]
+since $\prod_{B\in\pi}(2|B|-1)\le3^{|A|}$.
+
+\subsection{Removing pairs}
+
+Join two rows in the union when they agree in a column active at both. Remove each two-vertex component in which every active label is repeated. Its vertices have identical active sets of columns and matching labels on that set. Write $a$ for the number of removed pairs and $r=m-2a$. We claim that the total absolute contribution at given $a,r$ to \eqref{eq:bmd}, keeping only supports with at least three active sites per row, is at most
+\begin{equation}\label{eq:sparsed}
+ \frac{C_k^m}{a!}(m/n)^{\ceil{\beta_k r}}\qquad (m\le n/2)
+\end{equation}
+for some $\beta_k>0$.
+
+Take a uniformly random ordering of the $r$ residual vertices. For each vertex $v$ let $k_v$ be its number of active sites, $t_v$ the number of these with repeated label in their active column, and $R_v$ the number with such a witness earlier in the order. Let $z_v=(2-R_v)_+$ and
+\[
+ d_v=1-\E z_v+(k_v-t_v)/2.
+\]
+If $t_v\le2$ then $\E R_v\ge t_v/2$ and $d_v\ge1/2$. If $t_v\ge3$ with at least two distinct neighbors, take three repeated labels with witnesses using at least two neighbors. Such a choice exists by first taking two labels with distinct witnesses. Count witnesses earlier than $v$ with multiplicity to bound $R_v$ from below. For three distinct witnesses $\E z_v\le3/4$. For multiplicities two and one $\E z_v\le2/3+1/6=5/6$. Thus $d_v\ge1/6$. If there is just one neighbor and $t_v\ge3$, then $\E z_v=1$ and $d_v\ge1/2$ unless $k_v=t_v$.
+
+In that exception $d_v=0$. Two such exceptions cannot be adjacent by the removal of pairs. Exceptions with the same neighbor have disjoint active sets of columns, since a common one would join them. Hence at most $\floor{k/3}$ exceptions point to each other vertex. With $\beta_k=1/(6(1+\floor{k/3}))$ we obtain
+\[
+ \E\sum_v z_v\le r+s/2-\beta_k r.
+\]
+For $r>0$ a fraction at least $c'_k/r$ of all orders therefore have sum at most
+$B=\min(2r,\floor{r+s/2-\beta_k r})$. Indeed use Markov's inequality at $B+1$ if $B<2r$, since the bound is a multiple of $\beta_k$. In a fixed such order, record at each step which active labels have already appeared, at cost at most $2^{kr}$ choices. At a new vertex the probability of the recorded matches is at most $(r/n)^{2-z_v}$, since we can require up to two of the specified labels to each hit a set of size at most $r$. Averaging over orders and using the fraction of good ones therefore bounds the probability of the residual requirements, for given supports and $s$, by $C_k^r(r/n)^{2r-B}$.
+
+Choose vertices and pairs in at most $n^m/(2^a a! r!)$ ways and supports in at most $2^{km}$ ways. The required equalities in the removed pairs have probability at most $n^{-2a}$ and are independent of the residual rows. For $r>0$ the resulting bound is
+\[
+ \frac{C_k^m}{a!}\frac{n^r}{r!}(r/n)^{2r-B}(m/n)^{\ceil{s/2}}
+ \le\frac{C_k^m}{a!}(m/n)^{r-B+\ceil{s/2}},
+\]
+using $r!\ge (r/\e)^r$ and $(m/r)^r\le\e^{m/\e}$ when $B>r$. Summing over at most $kr+1$ values of $s$ and increasing $C_k$ proves \eqref{eq:sparsed}. The case $r=0$ follows from the pair count directly. In particular for any fixed $K>0$ the absolute sum is $O_{k,K}(\e^{-Km})$ for $m\le\delta n$ and sufficiently small $\delta=\delta(k,K)>0$, by summing the factorial and geometric majorants separately.
+
+\subsection{Evaluating the pairs}
+
+For sufficiently small fixed $\delta$ the sum of \eqref{eq:sparsed} over $r>0$ and $2a+r\le\delta n$ is $O_k(1/n)$. Indeed remove one factor $m/n$, bound the remaining power by $\delta^{\beta_k r-1}$ and sum. For $r=0$, fix pairs and their active column sets. Require equal labels in each pair on its active set. The probability is $\prod_{j=1}^a\Prob[X_{J_j}=Y_{J_j}]$ for these sets $J_j$, at most $n^{-2a}$. The probability of these requirements together with an additional active collision between pairs is $O_k(a^2 n^{-2a-1})$. Indeed expose one pair first, then the first row of the second pair must agree in one specified label, at cost $1/n$, and its partner must agree in at least two labels. In the absence of additional collisions, the projection in a column with $b$ pairs is
+\[
+ (-1)^b\U((2z-1)^b)=(-1)^b\big(1+O(C^b m/n)\big)
+\]
+by expanding about 1 and the bounds on $h_j$. Hence multiplying all columns and using $(n)_{2a}/n^{2a}=1+O(a^2/n)$ contributes an error at most $C_k^{2a}/(n a!)$ after summing choices, for $a\ge1$. The signed sum of the matching probabilities for the active column set of one pair equals $2 w_\nu/n^2$. Including the number $(n)_{2a}/(2^a a!)$ of pairings gives
+\[
+ \sum_{m\le\delta n} b_m
+ =\sum_{2a\le\delta n}\frac{w_\nu^a}{a!}+O_k(1/n)
+ =\exp(w_\nu)+O_k(1/n),
+\]
+since the omitted factorial tail is exponentially small. With $\pi_n\ge\e^{-n}$, \eqref{eq:locd} gives the assertion of \cref{th:td} under (i),(ii).
+
+\section{Polynomial phases on finite abelian groups}
+
+For $v$ a phase on an abelian group, put $\Delta_a v(x)=v(x+a)/v(x)$. A phase has degree at most $d$ if every $(d+1)$-fold difference is one. We normalize a phase by dividing by its value at the identity. The normalized phases of degree at most $d$ form a group $\cP_d$ under multiplication.
+
+\begin{lemma}\label[lemma]{lem:phaseD}
+Fix $d\ge0$. On every finite abelian group of order $n$,
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item Nonconstant phases of degree at most $d$ have mean of modulus at most $c(d)<1$.
+\item $\log|\cP_d|=O_d((1+\log n)^d)$.
+\item If $\|\Delta_{a_1}\cdots\Delta_{a_{d+1}}v-1\|_2\le\lambda$ for all increments, then $v$ is within $O_d(\lambda)$ in $L^2$ of a phase of degree at most $d$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+For $d=0$ the first two parts are immediate. For (c), averaging the squared distance over shifts gives $2(1-|\E v|^2)\le\lambda^2$, sufficient for approximation by a constant. Suppose now $d\ge1$.
+
+For (a), the increments with constant derivative form a subgroup. If it is all of the group, the phase is a character up to a constant and has mean zero if nonconstant. Otherwise at least half of the derivatives are nonconstant of degree at most $d-1$. Since $|\E v|^2=\E_{a,x}\Delta_a v(x)$, we can take $c(d)=((1+c(d-1))/2)^{1/2}$ with $c(0)=0$.
+
+The normalized derivatives $U_a$ of a degree at most $d$ phase lie in $\cP_{d-1}$ and satisfy
+\begin{equation}\label{eq:compD}
+ U_{a+b}(x)=U_a(x+b)U_b(x)/U_a(b).
+\end{equation}
+They are determined by their values as functions for a generating set of increments, of size at most $\log_2 n$. A normalized phase with given normalized derivatives is determined up to a character. Thus $|\cP_d|\le n|\cP_{d-1}|^{\log_2 n}$, giving (b).
+
+For (c), take $\lambda$ sufficiently small in terms of $d$, since larger errors are immediate with a larger constant. For each $a$, approximate $\Delta_a v$ by a scalar multiple of $U_a\in\cP_{d-1}$ to within $O_d(\lambda)$ by induction. By the exact derivative composition law for $v$, the two sides of \eqref{eq:compD} are at distance $O_d(\lambda)$ up to scalar factors. They are normalized phases of degree at most $d-1$, so (a) applied to their quotient forces equality. On $L^2(G)$ define $D_a f(x)=f(x+a)/U_a(x)$. By \eqref{eq:compD}, $D_b D_a=U_a(b)^{-1}D_{a+b}$. Conjugation by these operators gives a group action on matrices. The orthogonal projector onto $v$ is within $O_d(\lambda)$ in operator norm of each conjugate, since $D_a v$ is close to a scalar multiple of $v$. Their mean $M$ is positive of trace one and has largest eigenvalue $1-O_d(\lambda)$, necessarily simple. Its unit eigenvector $w$ is within $O_d(\lambda)$ of $v$ up to scalar multiplication. Indeed project the eigenvalue equation onto $v^\perp$ and use the bound on the distance of $M$ from the original projector. The eigenline is invariant under each $D_a$. Thus $w$ has constant modulus one by transitivity, and $\Delta_a w$ is a scalar multiple of $U_a$ for every $a$. This gives (c).
+\end{proof}
+
+Suppose now $L_i:\Gamma\to G$ are homomorphisms with every pair surjective. Let $v_i$ be phases and
+$\lambda=\|\prod_i v_i(L_i)-\theta\|_2$ for a constant phase $\theta$. Fix $i$ and take a difference along the kernel of each $L_j$, $j\ne i$. Each such difference kills the corresponding factor, and increases the distance of two phases by at most a factor of two in $L^2$. The increments of $L_i$ can be prescribed arbitrarily and independently, since $L_i$ maps each of the other kernels onto $G$. All $(k-1)$-fold differences of $v_i$ are therefore within $2^{k-1}\lambda$ of one in $L^2$. By \cref{lem:phaseD}, $v_i$ is within $O_k(\lambda)$ of a scalar times $\phi_i\in\cP_{k-2}$.
+
+The product $\prod_i\phi_i(L_i)$ belongs to $\cP_{k-2}$ on $\Gamma$ and is close to a constant. For sufficiently small $\lambda$ it is identically one by \cref{lem:phaseD}(a). This gives (ii), taking $\theta$ to be the phase of the mean, and gives every exact compatible representative when $\lambda=0$. The remaining hypotheses on $\cH$ follow at once from parts (a) and (b) of the lemma. This completes \cref{th:td}.
+
+\subsection{Cyclic enumeration}
+
+Take $G=\Z/n\Z$, $d=k-2$. Every prime dividing $n$ exceeds $d$. With $e_n(x)=\exp(2\pi\ii x/n)$ the elements of $\cP_d$ are exactly the phases
+\begin{equation}\label{eq:poly}
+ \phi(x)=e_n\left(\sum_{j=1}^d t_j x^j\right),\qquad t_j\in\Z/n\Z.
+\end{equation}
+Indeed the assertion holds for $d=0$. The derivative $\Delta_1\phi$ is a scalar times a normalized phase of degree at most $d-1$. Integrate its nonconstant terms as a polynomial modulo $n$ by descending coefficients, since the leading coefficient in $(x+1)^j-x^j$ is $j$, a unit for $j\le d$. The residual normalized phase has constant derivative and is a character. Conversely the displayed polynomials have the required vanishing differences. The coefficients are unique by taking successive highest-order differences at step one, using invertibility of $j!$.
+
+For every $j$ the compatible tuples must satisfy
+\[
+ \sum_i t_{i,j}(a_i X+b_i Y)^j=0
+\]
+coefficientwise in $(\Z/n\Z)[X,Y]$. In fact compatibility means that the sum over $j$ vanishes as a function on $G^2$, and univariate uniqueness applied twice gives the equations. Conversely the equations are sufficient. The matrix at degree $j$ has $j+1$ rows and any $j+1$ columns are a basis over $\Z/n\Z$. Its determinant on those columns is up to sign
+\[
+ \prod_{\ell=0}^j\binom j\ell
+ \prod_{u<v}(a_u b_v-a_v b_u)
+\]
+over the selected indices. This is the homogeneous Vandermonde identity, obtained first with the $a_i$ invertible as indeterminates and then by polynomial identity. All factors are units. Hence there are $n^{k-j-1}$ choices at degree $j$, independently, giving $|\cH|=n^{r_k}$.
+
+For a prime $p\mid n$ and $j<p-1$, $j\ge1$, the sum of $x^j$ over $x\in G$ vanishes modulo the full $p$-part of $n$. Indeed multiply all residues by a unit whose $j$th power is different from one modulo $p$, which exists by reducing to $\mathbb F_p^\times$ and lifting by the Chinese remainder theorem. Thus the products of all phases are one if every prime dividing $n$ exceeds $k-1$.
+
+Finally suppose $p=k-1$ divides $n$ and $p^a$ is its exact power in $n$. At degree $j=p-1$ the reduction of the kernel modulo $p$ contains the vector of all ones. Each nonzero point in $\mathbb F_p^2$ lies in the kernel of exactly one of the $p+1$ directions, so the sum of the powers is zero modulo $p$ everywhere, and hence coefficientwise. By the unit minor above this vector lifts to a relation modulo $n$ by setting the one free coordinate to one. Its coordinate sum is nonzero modulo $p$. But
+\[
+ \sum_{x=0}^{p^a-1} x^{p-1}\equiv -p^{a-1}\pmod{p^a}.
+\]
+For odd $p$ this follows from the field sum by induction, grouping the $p$ lifts of each residue modulo $p^{a-1}$ and expanding by the binomial theorem. For $a\ge2$ the linear term sums to a multiple of $p^a$ since $\sum_{t=0}^{p-1}t\equiv0\bmod p$, and higher terms vanish modulo $p^a$. For $p=2$ use the ordinary sum of integers. Passing to $n$ multiplies this residue by $n/p^a$, prime to $p$. The tuple formed from this relation at degree $j$ alone has nontrivial global phase product. This proves the obstruction and completes \cref{th:dir}.\hfill$\square$
+
+\input{directions-first}
+
+\section{An exponential approximation for mixed averages}\label{sec:dmix}
+
+Let $\Gamma,G$ be finite abelian groups, $|G|=n$, and $L_i:\Gamma\to G$ homomorphisms forming surjective pairs, with $\nu$ the corresponding joint law. As before $X^{(i)}$ denotes the column of labels from $n$ independent samples, and $F$ is the normalized permutation indicator on $G^n$. For each slot choose a group $\mathcal R_i$ of normalized phases lying in $\cP_j(G)$ for some fixed $j$, and containing every possible $i$th member of a normalized compatible tuple. One may always take $\cP_{k-2}$. Define, for $x=(x_a)_{a=1}^n$,
+\begin{align}
+ P(\psi)&=\prod_{t\in G}\psi(t),&
+ D_i(x)&=\sum_{\psi\in\mathcal R_i}\overline{P(\psi)}\prod_{a=1}^n\psi(x_a),\label{eq:phaseproj}\\
+ F_{i,s}(x)&=D_i(x)\sum_{|A|\le s}\Pi_A F(x).&&\label{eq:dm}
+\end{align}
+By orthogonality $D_i$ is $|\mathcal R_i|$ times the indicator of the simultaneous product conditions for all these phases. This formulation includes arithmetic of small characteristic automatically. On cyclic groups when all primes dividing $n$ exceed $j$, taking $\mathcal R_i=\cP_j$ amounts by \eqref{eq:poly} to testing equality of the first $j$ power sums with those of $G$ modulo $n$.
+
+Write
+\[
+ B(\mathbf A)=\E_{\nu^{\otimes n}}\prod_{i=1}^k (\Pi_{A_i}F)(X^{(i)}),\qquad
+ \mathcal M=\sum_{\phi\in\cH}\prod_i\overline{P(\phi_i)} .
+\]
+Thus $\mathcal M=|\cH|$ if the product conditions are compatible and zero otherwise, by character orthogonality on $\cH$.
+
+\begin{theorem}\label{th:dmix}
+For sufficiently small fixed $\delta>0$ there exist $\lambda_0,b>0$ depending only on $k,j,\delta$ such that for $0\le s\le\lambda_0 n$ and every $I\subseteq[k]$,
+\begin{equation}\label{eq:mixd}
+ \E\prod_{i\in I} F(X^{(i)})\prod_{i\notin I} F_{i,s}(X^{(i)})
+ =\mathcal M
+ \sum_{\substack{|\cup_i A_i|\le\delta n\\ |A_i|\le s\ (i\notin I)}}B(\mathbf A)
+ +O(\e^{-bn}).
+\end{equation}
+In particular for $s=\floor{\lambda n}$ with $0<\lambda\le\lambda_0$ fixed, any average in these slots using $F,F_{i,s},F-F_{i,s}$ with at least one difference is $O(\exp(-b_\lambda n))$ for some $b_\lambda>0$.
+\end{theorem}
+
+\begin{proof}
+Fix a choice of phases $\phi_i\in\mathcal R_i$ and sets $A_i$ with $|A_i|\le s$ for $i\notin I$ in the expansion of the left side. Write $E=\cup_{i\notin I} A_i$, $l=|E|$, and $a=|I|$. Prescribe $z_i=\phi_i$ in those slots in $X(z)$, obtaining an $a$-linear form $X_*(z)$. Set
+\[
+ Y(z)=\E\left(\prod_{i\notin I}(\Pi_{A_i}F)(X^{(i)})
+        \prod_{t\in E}\prod_{i=1}^k z_i(X_t^{(i)})\right)
+\]
+with the same prescriptions. The projections only depend on positions in $E$. By inclusion-exclusion on the sites, $\|\Pi_A F\|_\infty\le 2^{|A|}n^{|A|}/(n)_{|A|}\le4^{|A|}$ for $|A|\le n/2$. By \eqref{eq:pairHolder} on absolute values with all slots present,
+\[
+ |Y(z)|\le 4^{kl}\prod_{i\in I}\|z_i\|_p^l.
+\]
+The fixed term is $\pi_n^{-a}[Y X_*^{n-l}]\prod_{i\notin I}\overline{P(\phi_i)}$, using the coefficient in the remaining $a$ blocks only.
+
+For $a>0$ we apply \eqref{eq:locd} in the following form. Let $\cH_*$ consist of the completions of the prescribed phases to a compatible tuple. Then, when $l\le\alpha n$ for a sufficiently small fixed $\alpha>0$,
+\begin{equation}\label{eq:mixedcont}
+ [YX_*^{n-l}]=
+ \sum_{\phi\in\cH_*}\left[Y\sum_{0\le m\le\delta n-l}
+ \binom{n-l}m A_{\phi,*}^{n-l-m}(X_*-A_{\phi,*})^m\right]
+ +O(\e^{-(a+c)n}),
+\end{equation}
+where $A_{\phi,*}=\prod_{i\in I}\ang{z_i}{\phi_i}$ and $c>0$ depends only on $k,j,\delta$. This includes the case of no completions.
+
+Here are the details of the changes in the contour proof. Use the same power $p$ in the $a$ variable slots. The derivative nets remain valid, since the fixed slots have $L^p$ norm one. Each completing phase in a variable slot is a derivative representer, and \eqref{eq:vanish} holds because it just specializes the other deviations to zero. Stability holds with these completions because the full tuple is close up to scalars to a compatible tuple when the tensor value is near one. Each prescribed phase must then agree exactly with its normalized compatible approximant, by \cref{lem:phaseD}(a) at degree $\max(j,k-2)$. When $a\le2$, the pair Hölder inequality is still applied on the original $k$ slots with the prescribed phases inserted. The Gaussian argument is identical with $a$ variable blocks, replacing the radial factor $\e^{-k}$ by $\e^{-a}$. For the exterior bound the factor $4^{kl}$ costs at most $4^{kn}$ and the total degree per variable block stays $n$.
+
+On the inner region first take $l\le\delta n/2$. Before inserting $Y$, normalize the powers by $V^{n-l}$ with $V$ now on variable blocks. The far bound still uses at least $(1-\delta)n$ factors of $A_{\phi,*}$ and a binomial sum at most $\e^{nH(\delta)}$. The near bound uses $2^{-\delta n/2}$ in place of $2^{-\delta n}$ as the first factor, still giving exponential decay since $\eta^3=o(\delta)$. Away from all neighborhoods the loss from $|X_*|$ uses at least $n/2$ factors. Fix the contour parameters to retain these gains. Finally $|Y|/V^l\le (4^k(R/\gamma)^a)^l$ on this region, so choosing $\alpha$ small enough proves \eqref{eq:mixedcont}. For $a=0$, a compatible tuple gives $X_*=1$. Otherwise the mean of the phase product has modulus bounded away from one by \cref{lem:phaseD}(a) on $\Gamma$. The same assertion follows directly.
+
+Rotate the remaining variables by the completing phases as in \cref{sec:dsparse}. This introduces $\prod_{i\in I}\overline{P(\phi_i)}$ when recovering the original coefficient from the rotated one. All phases cancel on the sampled cells in $Y$ and $X_*$, and $A_{\phi,*}$ becomes the product of the independent means. On the positions outside $E$, the difference $X_*-A_{\phi,*}$ therefore uses the difference between the variable-label law and independent labels. Expand the $F$ in variable slots in the projections $\Pi_{A_i}$. A position outside $E$ with any active slot must use the difference, and a position with no active slot cannot use it. On the resulting terms the difference can be replaced by the joint law. Hence $m$ counts exactly the positions in the union outside $E$. This gives precisely the sum in \eqref{eq:mixd}, since summing over the prescribed phases and their completions counts each compatible tuple once.
+
+It remains to control the errors after expanding. The normalizing factor $\pi_n^{-a}$ costs at most $\e^{an}$. The number of phase choices is $\exp(o(n))$ by \cref{lem:phaseD}, and the number of support choices is at most $\exp(knH(\lambda_0))$. Choose $k\lambda_0\le\alpha$ and $kH(\lambda_0)<c/2$. This proves \eqref{eq:mixd}. Expanding a difference imposes the complementary condition $|A_i|>s$ for that slot. Now \eqref{eq:sparsed} and the exponential bound following it, with $|\mathcal M|\le\exp(o(n))$, give the final assertion.
+\end{proof}
+
+\section{All higher Gowers norms of the permutation indicator}\label{sec:dcube}
+
+Let $D\ge2$ be fixed, $G$ any finite abelian group of order $n$ and $H=G^n$. For $V=\{0,1\}^D$ write
+\[
+ \|f\|_{U^D}^{2^D}
+ =\E_{x,h_1,\ldots,h_D\in H}
+  \prod_{\omega\in V}\mathsf K^{|\omega|}f(x+\omega\cdot h)
+\]
+where $\mathsf K$ denotes complex conjugation. Take $F=\one_S/\pi_n$ as before and let $F_s$ be \eqref{eq:dm} with $\mathcal R_i=\cP_{D-1}(G)$. It is real. Define
+\[
+ N_D=\prod_{j=2}^D|\cP_{j-1}(G)|^{\binom Dj},\qquad
+ P_D=\frac{2^D(3^D-2^{D+1}+1)}{8},\qquad
+ B_D=\frac{2^D(2^D-1)(2^D-2)}{24}.
+\]
+Write $h=|2G|$ in the formulas below. This $h$ is a cardinality, separate from the increments in the norm.
+
+\begin{theorem}\label{th:dcube}
+Uniformly over $G$ as $n\to\infty$,
+\begin{equation}\label{eq:dmain}
+ \|F\|_{U^D}^{2^D}
+ =N_D\left(1+\frac{P_D+(B_D-P_D)/h}{2n}+O_D(n^{-2})\right).
+\end{equation}
+For cyclic $G$ of any order, $N_D=n^{1+(D-2)2^{D-1}}$. For each sufficiently small fixed $\lambda>0$ there exists $c_{D,\lambda}>0$ such that
+\begin{equation}\label{eq:dexp}
+ \|F-F_{\floor{\lambda n}}\|_{U^D}\le\exp(-c_{D,\lambda}n).
+\end{equation}
+For fixed integer $s\ge0$, with $r=\floor{s/2}+1$,
+\begin{equation}\label{eq:dKs}
+ \|F-F_s\|_{U^D}^{2^D}
+   =N_D\,n^{-(D-1)r}\left(K_{D,r,h}+O_{D,s}(n^{-1})\right).
+\end{equation}
+Here $K_{D,r,h}=1/(2^r r!)$ for $D=2$ or $D\ge4$. At $D=3$ put $I(z)=\sum_{j\ge0}z^j/(4^j(j!)^2)$. Then
+\[
+ K_{3,r,h}=[z^r]\e^{z/2} I(z)^6 I(z/h^2).
+\]
+\end{theorem}
+
+The approximation \eqref{eq:dexp} has exponentially small absolute error despite $\|F\|_\infty=\exp(n+O(\log n))$. Moreover
+\[
+ \|F_{\floor{\lambda n}}\|_\infty\le
+ \exp\!\big(n[H(\lambda)+\lambda\log4]+o(n)\big)
+\]
+by \cref{lem:phaseD} and the projection bound in the proof of \cref{th:dmix}. The coefficient of $n$ in this upper bound can be made as small as desired. The proof uses more than the usual fact that large uniformity norms detect phase correlations. It identifies the entire family of simultaneous phase relations, then counts which support patterns can contribute on their scale. Compare Pei's use of additional equations for the multilinear structures arising in the study of the primes \cite{Pei}. Here the extra equations come from the common coordinate action and from translating several labels while fixing the others.
+
+\subsection{Exact relations on a cube}
+
+Identify a vertex with a subset of $[D]$. The label at $\omega$ is $x+\sum_{a\in\omega}h_a$ on $G^{D+1}$, with every pair surjective. For a tuple of normalized phases $\phi_\omega$ set
+$\psi_S=\prod_{\omega\supseteq S}\phi_\omega$. By inversion on subsets,
+\[
+ \phi_\omega=\prod_{S\supseteq\omega}\psi_S^{(-1)^{|S|-|\omega|}},\qquad
+ \prod_\omega\phi_\omega\left(x+\sum_{a\in\omega} h_a\right)
+   =\prod_{S\subseteq[D]}\Delta_{h_S}\psi_S(x),
+\]
+where $\Delta_{h_S}$ uses all increments indexed by $S$ and the empty operator is the identity. Setting all increments to zero first gives $\psi_\varnothing=1$ for compatibility. Setting increments outside $S$ to zero and proceeding by increasing size gives $\psi_S\in\cP_{|S|-1}$ for $S\ne\varnothing$. Conversely these conditions suffice. This proves the factor $N_D$ and shows that $\cP_{D-1}$ contains all component phases. Evaluating on the diagonal shows the product of all phase entries is always one.
+
+For cyclic groups $|\cP_j|=n^j$ even when $n$ has prime factors at most $j$. Indeed for a normalized phase $\psi\in\cP_{j-1}$ there are exactly $n$ scalars $a$ for which $a\psi$ has product one. Each such function is the first difference at step 1 of a unique normalized phase. Its differences at every other step are products of translates of this one, so the phase has degree at most $j$. Conversely the step-one difference of any phase of degree at most $j$ is of this form. Induction and $\sum_{j=2}^D(j-1)\binom Dj=1+(D-2)2^{D-1}$ prove the claim.
+
+Applying \cref{th:dmix} with $k=2^D$ proves \eqref{eq:dexp}. It also reduces the other two claims to sparse sums. After division by $N_D$, use the sum of $B(\mathbf A)$ over unions of size $m\le\delta n$ for the first, and impose $|A_\omega|>s$ at every slot for the second, by expanding the product of differences. Errors are exponentially small. A row with any active sites has at least four for a nonzero $B(\mathbf A)$, since any three cube labels are independent uniform. Indeed flipping coordinates to move one vertex to zero, the other two nonzero distinct binary vectors have a minor of size two equal to $\pm1$.
+
+\subsection{Large unions and the first correction}
+
+In an active row $i$ let $J_i$ be its set of active vertices, $d_i$ the number of its active labels which are singletons in their columns, and $P_i,Q_i$ the subsets of $J_i$ with a matching active label at some earlier, respectively later, row in a given order. Put
+\[
+ S_0=\sum_i\min(3,|P_i|),\quad
+ a_0=\sum_{\omega}\ceil{s_\omega/2},\qquad
+ s_\omega=\#\{\text{singleton fibers in column }\omega\}.
+\]
+By \eqref{eq:projdir}, the absolute weight is at most $C_D^m(m/n)^{a_0}$. The sum of the two capped counts at $i$ in an order and its reverse, plus $d_i$, is at least three, since $P_i\cup Q_i$ covers the nonsingletons. Hence at least half of the orders have $S_0+a_0-m\ge m/2$. For a given order and specification of the $P_i$ the probability of the required matches is at most $(m/n)^{S_0}$ by independence of up to three labels in a new row. Summing over the $\binom nm$ choices of rows, the supports, the $P_i$ and the $O_D(m+1)$ possible values of $a_0$ gives
+\begin{equation}\label{eq:dcubesparse}
+ \sum_{|\cup A_\omega|=m}|B(\mathbf A)|
+ \le C_D^m(m/n)^{\ceil{m/2}}\qquad(1\le m\le\delta n).
+\end{equation}
+As in \cref{sec:dsparse}, one counts assignments together with good orders and uses $m!\ge(m/\e)^m$. Thus for any fixed $b\ge1$ the sum over $m\ge2b-1$ is $O_{D,b}(n^{-b})$, by taking out $b$ powers of $m/n$ and summing geometrically for small enough $\delta$.
+
+For \eqref{eq:dmain} only $m=2$ requires attention, since a singleton support gives the zero projection. All used slots are active at both rows. Their projection factors are $-1$ for matching labels, $1/(n-1)$ otherwise. For $J\subseteq V$ let $\rho_p(J)$ be the rank over $\mathbb F_p$ of $(1,\omega)$, $\omega\in J$. By projection of the affine span onto $\rho_p(J)-1$ coordinates injectively,
+\begin{equation}\label{eq:binary}
+ |J|\le 2^{\rho_p(J)-1}\qquad(J\ne\varnothing).
+\end{equation}
+Indeed the coordinate functionals span the dual of the translation space, so one can choose a basis among them. If $G_p$ is the Sylow $p$-subgroup of $G$, specifying the labels on $J$ costs probability at most $\prod_{p\mid n}|G_p|^{-\rho_p(J)}$. For each $p$ a full-rank minor at that prime gives the corresponding surjection onto the selected labels of $G_p$. Hence five or more matched labels have probability at most $n^{-4}$. With fewer matches use independence up to three, the same bound for five or more, and the factor $1/(n-1)$ for each unmatched used slot. After choosing the two rows, all terms except exactly four used slots all matching contribute $O_D(n^{-2})$.
+
+Four binary vertices have binary rank three exactly when their bitwise sum is zero modulo two, giving $B_D$ sets by choosing three distinct vertices and dividing by $24$. If binary rank is four, the probability is $n^{-4}$. Indeed a determinant of four augmented vertices on the constant and three other coordinates reduces up to sign to a three by three zero-one determinant by flips and subtraction. Its absolute value is at most two, since three nonzero positive terms or three nonzero negative terms in the expansion force all nine entries to be one. Thus an odd such determinant is a unit over every $G$.
+
+Among binary rank-three sets, those of rational rank three have probability $n^{-3}$. Three independent rows give a unit minor and the last label is determined. These sets are precisely the parallelograms obtained from a base vertex by flipping two disjoint nonempty coordinate sets and both sets together. To verify this, project the plane injectively onto two coordinates. Their four binary pairs occur. The remaining coordinates are affine functions with binary values on the entire square, hence constant, one coordinate or its complement, by comparing the four values. This proves the description and gives $P_D$ by choosing the base and ordered flip sets and dividing by eight. All other binary rank-three sets have first three Smith factors one and fourth factor two, since some four-row minor is nonzero and all are even of absolute value at most two. Their probability is $n^{-3}/h$. Consequently the total at $m=2$ is
+\[
+ \binom n2 n^{-3}\big(P_D+(B_D-P_D)/h\big)+O_D(n^{-2}),
+\]
+which proves \eqref{eq:dmain}.
+
+\subsection{Which supports attain the leading residual?}
+
+To prove \eqref{eq:dKs} retain the restriction $|A_\omega|>s$ for every $\omega$. Write
+\[
+ M=(D-1)r,\quad \alpha=\frac{D-1}{2^D},\qquad \beta=\frac{D+1}{2^D}.
+\]
+By \eqref{eq:dcubesparse}, $m\ge2M+1$ contributes $O_{D,s}(n^{-M-1})$. For smaller $m$ there are only boundedly many patterns of supports and fiber partitions up to the choice of the $m$ positions. In bounding one of them, ignore inequalities between distinct fibers and keep only the required equalities. These factor over the Sylow subgroups, so in selecting a good order we may use different orders for different primes.
+
+For a fixed prime $p\mid n$ put $\rho=\rho_p$. For $b=|J|$ we have
+\begin{equation}\label{eq:rho}
+ \rho(J)\ge\beta b,\qquad
+ \rho(J)\ge 2+\alpha b\quad(b\ge4).
+\end{equation}
+For the first, minimize $(j+1)/2^j$ over $0\le j\le D$ using \eqref{eq:binary}. For the second, use $(j-1)/2^j$ for $2\le j\le D$, which has equal values at $2,3$ and decreases strictly thereafter. Thus if $D\ge4$, equality in the second inequality requires the full cube. For $D=3$ equality requires the full cube or four vertices of rank three. For $D=2$ only the full cube is possible.
+
+At the given prime, in a fixed order, the probability of the equalities on its Sylow subgroup is bounded by $|G_p|^{-S}$ with $S=\sum_i \rho(P_i)$, by independent exposure. Write $T=\sum_i|J_i|=\sum_\omega |A_\omega|$, $o=\#\{\omega:|A_\omega|\ \text{odd}\}$,
+\[
+ e_*=\sum_{\text{nonsingleton fibers }B}(|B|-2),\qquad
+ o_*=\#\{\omega:s_\omega\ \text{odd}\}.
+\]
+Then $\sum_i|P_i\cap Q_i|=e_*$ and $2a_0=\sum_i d_i+o_*$. Also $o_*+e_*\ge o$, since an odd support with an even number of singleton fibers has an odd nonsingleton fiber. Rank submodularity gives
+\[
+ \rho(P_i)+\rho(Q_i)+d_i\ge\rho(J_i)+\rho(P_i\cap Q_i).
+\]
+Choosing the better of the order and its reverse shows
+\begin{equation}\label{eq:dstrict}
+ S+a_0-m\ge\frac{\alpha T+\beta e_*+o_*}{2}
+ \ge\frac12\sum_\omega
+ \left(\alpha |A_\omega|+\beta\one_{|A_\omega|\text{ odd}}\right)
+ \ge M .
+\end{equation}
+The last step uses $|A_\omega|\ge2r-1$ and $\beta>\alpha$. If any size differs from $2r$, the last bound is strict. If any vertex set $J_i$ fails equality in the second part of \eqref{eq:rho}, the first bound is strict. Whenever one obtains strictness at every prime, the integer $S+a_0-m$ is at least $M+1$ at each prime with a suitable order. Upon multiplication, the factor $O_{D,s}(n^{-a_0})$ from the projections and $O_{D,s}(n^m)$ choices of positions give $O_{D,s}(n^{-M-1})$. This argument needs no uniformity of the optimizing orders across primes.
+
+For $D\ge4$ or $D=2$, we may thus assume all $J_i$ are full. For $D=3$ use binary rank throughout, even at odd primes. This is a valid lower bound for every subset, by the unit minors in the preceding argument. We may assume the $J_i$ are full or one of the fourteen binary planes. In every case deleting one vertex from any such $J_i$ preserves its rank. For a full cube this follows, for instance, from \eqref{eq:binary}. Thus $d_i>0$ makes the submodularity estimate with $d_i$ strict.
+
+If a row has two distinct witnesses for repeats, put one before and the other after it. Then both $P_i,Q_i$ are nonempty and their union is $J_i$. The sum of their ranks strictly exceeds the rank of $J_i$. For a plane this follows from independence of every triple. For a full cube with a singleton on one side the other side already has full rank. Otherwise, writing $a,b\ge2$ for the two sizes, $ab\ge a+b\ge2^D$, so \eqref{eq:binary} gives a rank sum at least $D+2$. This proves strictness in \eqref{eq:dstrict} by using this order and its reverse. The argument works at every required prime.
+
+Consequently all remaining assignments consist of matched pairs of rows, each pair with its common active set and all its active labels equal. Each row has just one witness, so its partner repeats exactly the same active labels, and there are no coincidences across pairs in the same active column. Each cube vertex must be covered exactly $r$ times by the sets assigned to the pairs.
+
+\subsection{Evaluating the matched pairs}
+
+Write $\mathcal L$ for the permitted sets, the full cube and, only for $D=3$, the fourteen binary planes. For $J\in\mathcal L$ write $\rho(J)$ for binary rank and $w(J)=1$ except for the two planes of rational rank four, which have $w(J)=1/h$. The probability of the coincidence within a pair on $J$ is $w(J)n^{-\rho(J)}$. Different pairs are independent and their single labels remain uniform given these coincidences, by translation. Hence forbidding extra coincidences costs a relative $O_{D,s}(1/n)$. By \eqref{eq:projdir} the product of projection values is $1+O_{D,s}(1/n)$ since each column contributes $(-1)^r\U((2z-1)^r)$ and the number of columns is even.
+
+For a sequence of sets $J_1,\ldots,J_a$ on the pairs we have $\sum_i(\rho(J_i)-2)=\alpha\sum_i |J_i|=M$. Choosing the unordered set of pairs of positions in $(n)_{2a}/(2^a a!)$ ways, then assigning the sequence in a fixed order of the pairs, gives
+\[
+ K_{D,r,h}=
+ \left[\prod_{\omega\in V}x_\omega^r\right]
+ \exp\left(\frac12\sum_{J\in\mathcal L}w(J)\prod_{\omega\in J}x_\omega\right).
+\]
+This is the stated constant when only full cubes are allowed. For $D=3$ the planes occur in seven complementary pairs, with indicators $(1\pm\chi)/2$ for the seven nontrivial Walsh characters of $\mathbb F_2^3$. Constant coverage is equivalent to equal multiplicities on the two sides of every pair by orthogonality. The exceptional pair of weight $1/h$ uses the character involving all three coordinates, since the other six pairs come from fixing a coordinate or fixing equality or inequality of two coordinates. A multiplicity $j$ on both sides contributes $j$ units of coverage and coefficient $w(J)^{2j}/(4^j(j!)^2)$. Full cubes give the factor $\exp(z/2)$. This proves \eqref{eq:dKs} and completes \cref{th:dcube}.\hfill$\square$
+
+\section{Lifting a polynomial bias from permutations}\label{sec:dpoly}
+
+On a finite abelian group $G$ write $H=G^n$ and for a phase $\psi$ on $G$ put $\Psi(x)=\prod_{i=1}^n\psi(x_i)$. For a character $\chi$ on $H$ its support consists of the coordinates at which its component character is nontrivial. A polynomial phase $\varphi$ of degree at most $d$ on $H$ has a top derivative
+\[
+ B_\varphi(h_1,\ldots,h_d)=\Delta_{h_1}\cdots\Delta_{h_d}\varphi(x).
+\]
+This is independent of $x$ and is a character in each argument by the derivative composition law. Its bias is $\operatorname{bias}B_\varphi=\E B_\varphi\ge0$ by averaging a single argument. In particular this bias equals $\|\varphi\|_{U^d}^{2^d}$, with the convention $\|f\|_{U^1}=|\E f|$.
+
+\begin{corollary}\label[corollary]{cor:lift}
+Fix $d\ge2$, $a\ge0$ and take $G=\Z/n\Z$ of any order. Choose a positive integer $r$ such that
+\[
+ d r>1+(d-1)2^d+2^{d+1}a,\qquad s=2r-2.
+\]
+Suppose $n$ is sufficiently large and a degree at most $d$ phase $\varphi$ on $H$ satisfies
+$|\E_{x\in S}\varphi(x)|\ge n^{-a}$. Then for some $\psi\in\cP_d(G)$ and some character $\chi$ on $H$ of support at most $s$,
+\begin{equation}\label{eq:lift}
+ \left|\E_{x\in H}\varphi(x)\overline{\Psi(x)\chi(x)}\right|
+ \ge \frac{n^{-a-d-s}}{2(s+1)}.
+\end{equation}
+The top derivative of such a $\psi$ is unique. For $n$ prime, after dividing by $\varphi(0)$, write $\varphi=e_n(P)$ with $P$ a polynomial of degree at most $d$. Its homogeneous degree-$d$ term satisfies
+\begin{equation}\label{eq:decompD}
+ P_d=q\sum_{i=1}^n x_i^d+\sum_{j=1}^{L} R_j S_j,\qquad
+ L=O_d(1+a),
+\end{equation}
+where $q\in G$ and $R_j,S_j$ are homogeneous polynomials of positive degrees adding to $d$.
+\end{corollary}
+
+\begin{proof}
+Use \cref{th:dcube} at $D=d+1$. The usual Cauchy--Schwarz inequality on successive differences gives $|\E f|\le\|f\|_{U^{d+1}}$. Multiplication by $\varphi$ preserves this norm since its $(d+1)$-fold differences are one. Thus
+\[
+ |\E_H (F-F_s)\varphi|\le\|F-F_s\|_{U^{d+1}}=o(n^{-a})
+\]
+by the choice of $r$. We bound the sum of the absolute Fourier coefficients of $\sum_{|A|\le s}\Pi_A F$. For $|A|=m$, its conditional expectation before centering is $n^m/(n)_m$ times injectivity on $A$. The injectivity indicator equals
+\[
+ \sum_{\sigma\in S_m}\operatorname{sgn}(\sigma)
+ \one_{\{x_i=x_{\sigma(i)}\ \forall i\in A\}}
+\]
+by summing over permutations preserving the fibers. Each equality system defines a subgroup and has Fourier coefficients of absolute sum one by orthogonality. Centering only discards frequencies. Hence the absolute sum is at most $\sum_{m\le s}\binom nm n^m m!/(n)_m\le(s+1)n^s$, with all frequencies supported on at most $s$ slots. Expanding $D_i$ in \eqref{eq:phaseproj} costs $|\cP_d(G)|=n^d$. The triangle inequality gives \eqref{eq:lift} after conjugating the selected characters and phases if necessary.
+
+For a choice satisfying \eqref{eq:lift}, the bias of $B_\varphi\overline{B_\Psi}$ is at least the right side of \eqref{eq:lift} to the power $2^d$, by the same norm inequality at order $d$ and $d\ge2$. Recall that for two multilinear phases the bias of their product is at least the product of their biases, equivalently subadditivity of analytic rank \cite{Lovett}. Indeed restriction of one argument to a subgroup can only increase bias, by averaging that argument first. Take the product phase on independent arguments and restrict each pair of arguments to its diagonal. Consequently if two choices satisfy \eqref{eq:lift}, the bias of the quotient of their top derivatives on $H$ is at least a fixed inverse power of $n$. But if their single-coordinate top derivatives differ, this bias is at most $(1-2^{1-d})^n$. A nontrivial multilinear phase on $d$ variables has a nontrivial character in the last variable with probability at least $2^{1-d}$ over the others, since each successive choice must avoid the kernel of a nontrivial homomorphism, of index at least two. Now use independence across coordinates. This proves uniqueness.
+
+When $n$ is prime and large, $\psi$ has form \eqref{eq:poly}. Thus $B_\varphi\overline{B_\Psi}$ is the phase of the $d$-linear tensor polarizing $P_d-q\sum x_i^d$, with $q$ the degree-$d$ coefficient of $\psi$. Its analytic rank, the negative base-$n$ logarithm of its bias, is at most $2^d(a+d+s+o(1))$. Choose the smallest permissible $r$ in this step. By Cohen and Moshkovitz \cite[Theorem 1]{CM}, over fields sufficiently large in terms of $d$ and an analytic rank bound $b$, the partition rank is at most $(2^{d-1}-1)b+1$. Thus our polarized tensor is a sum of $O_d(1+a)$ terms, each a product of two multilinear forms on disjoint nonempty sets of arguments covering $[d]$. Evaluating on the diagonal and dividing by $d!$ proves \eqref{eq:decompD}.
+\end{proof}
+
+The linear dependence on $a$ in the number of products is useful even for higher-degree tests. The proof of the correlation bound and of uniqueness applies at composite orders too. For quadratic tests a sharper rank threshold and a more precise treatment of the linear part are given in \cite{TQ}.
+
+\input{primebias}
+
+\section*{Status}
+This is an AI-generated research manuscript. The arguments have not been formally verified or reviewed by human referees.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{CM} A. Cohen and G. Moshkovitz.
+\emph{Partition and analytic rank are equivalent over large fields}.
+\arxiv{2102.10509}.
+
+\bibitem{TQ} OpenAI Codex.
+\emph{Sharp enumeration of toroidal queens by quadratic localization}.
+Companion research draft in the same repository.
+
+\bibitem{EMM} S. Eberhard, F. Manners and R. Mrazović.
+\emph{Additive triples of bijections, or the toroidal semiqueens problem}.
+\arxiv{1510.05987}.
+
+\bibitem{HP} S. Eberhard, F. Manners and R. Mrazović.
+\emph{An asymptotic for the Hall--Paige conjecture}.
+\arxiv{2003.01798}.
+
+\bibitem{Latin} S. Eberhard, F. Manners and R. Mrazović.
+\emph{Transversals in quasirandom Latin squares}.
+\arxiv{2209.02180}.
+
+\bibitem{KLMZ} G. Kalai, N. Lifshitz, D. Minzer and T. Ziegler.
+\emph{A dense model theorem for the Boolean slice}.
+\arxiv{2402.05217}.
+
+\bibitem{Lovett} S. Lovett.
+\emph{The analytic rank of tensors and its applications}.
+\arxiv{1806.09179}.
+
+\bibitem{Pei} Z. Pei.
+\emph{Higher Gowers uniformity of the primes with power savings}.
+\hexagon{2612.08435v1}.
+\end{thebibliography}
+\end{document}

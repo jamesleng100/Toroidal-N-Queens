@@ -1,0 +1,30 @@
+For $m\ge1$ use the sum of absolute coefficients weighted by $m^{-j}$ in degree $j$, a submultiplicative norm denoted by $\|\cdot\|_{(m)}$. By \eqref{eq:Hcoef} we have
+\[
+ \|H_a(z;n)\|_{(m)}
+ \le (1+2/m)^{4\binom a2}\le\e^{4m}
+ \qquad (a\le m).
+\]
+The product of fourth powers in \eqref{eq:W} has norm at most $16^m$. The division by $z^m$ costs $m^m$, and $m^m/m!\le\e^m$. Hence for some absolute $B_0$,
+\[
+ \|W_m(z;n)/m!\|_{(m)}\le B_0^m,\qquad
+ \|C_m(z;n)/m!\|_{(m)}\le(2B_0)^m.
+\]
+The second inequality follows by expanding the formal logarithm over ordered compositions of $m$, using $\|f\|_{(m)}\le\|f\|_{(a)}$ for $a\le m$ and the $2^{m-1}$ possible compositions.
+
+
+Choose a small absolute $\rho\in(0,1/10)$. For $|z|\le\rho/m$ and $2\le a\le m$, divisibility gives
+\[
+ |C_a(z;n)/a!|\le (2B_0)^a \rho^{\ceil{a/2-1}} .
+\]
+Taking $\rho$ sufficiently small, the sum of these bounds multiplied by $8^a$ is finite uniformly in $m,n$. Indeed
+\[
+ \frac{|W_m(z;n)|}{m!}\le 8^{-m}
+ \exp\left(\sum_{a=2}^{m}\frac{8^a|C_a(z;n)|}{a!}\right)
+ \ll 8^{-m}
+\]
+by Cauchy's estimate at $|t|=8$ for the exponential with its exponent truncated at $a=m$. The disk in $z$ is unchanged. Since $(1-\rho)^{-3}<2$, the functions
+\[
+ b_m(z;n)=\frac{W_m(z;n)}{m!}\prod_{i=0}^{m-1}(1-iz)^{-3}
+\]
+are analytic there and satisfy $|b_m(z;n)|\ll4^{-m}$.
+

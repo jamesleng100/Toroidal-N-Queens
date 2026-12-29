@@ -1,0 +1,165 @@
+\section{Prescribed lines, weights and completion}\label{sec:completion}
+
+The method also counts completions with a positive fraction of the queens prescribed. The extra local contributions come from cycles of two-label correlations. We give the details, since this provides a way to treat dense perturbations of the matching problem.
+
+In this section $G$ may be \emph{any} finite abelian group of odd order $n$. Let $E_i\subseteq G$ have a common cardinality $m$ and put
+\[
+ \Omega=\{e=(x,y)\in G^2:L_i(e)\in E_i\ \text{for all }i\}.
+\]
+An exact cover of these four sets consists of $m$ cells of $\Omega$ taking each value of each $E_i$ once. Let $\calH$ denote the full phase list \eqref{eq:hs} on $G$. We call the sets compatible if for every tuple in that list
+\begin{equation}\label{eq:Ecompat}
+ \prod_i\prod_{x\in E_i}\phi_i(x)=1.
+\end{equation}
+This is necessary for an exact cover, since the product of the four phases on each cell is one. For cyclic groups the tests are just the two sum relations and the one sum-of-squares relation from the four forms.
+
+\begin{theorem}\label{th:completion}
+There exists an absolute $\alpha>0$ for which the following holds uniformly as $n\to\infty$. Suppose $m\ge(1-\alpha)n$ and the $E_i$ are compatible. Give each $e\in\Omega$ a real weight $0\le c_e\le1+\alpha$ and suppose
+\[
+ \sum_{e\in\Omega:L_i(e)=x}c_e\ge(1-\alpha)m
+ \qquad (1\le i\le4,\ x\in E_i).
+\]
+There exist real functions $f_i$ on $E_i$ of mean zero, bounded by $O(\alpha)$, such that the probability law
+\begin{equation}\label{eq:scaled}
+ w_e=\frac{c_e\exp(\sum_i f_i(L_i(e)))}{m^2 Z},\qquad
+ Z=\frac1{m^2}\sum_{e\in\Omega} c_e\exp\left(\sum_i f_i(L_i(e))\right)
+\end{equation}
+has uniform one-label marginals. Write $w_{ij}$ for the law of labels $i,j$. Set
+\[
+ D_2=m^2\sum_e w_e^2,\qquad
+ K_{ij}(x,y)=m^2w_{ij}(x,y)-1\quad(i\ne j).
+\]
+Define the real symmetric $4m$ by $4m$ matrix $\mathsf K$ with off-diagonal blocks $K_{ij}/m$ and diagonal blocks zero. Then $\id+\mathsf K$ is positive definite. The weighted number of unordered exact covers is
+\begin{equation}\label{eq:weightedcount}
+ \sum_{\text{covers }M}\prod_{e\in M} c_e=
+ |\calH|\,\frac{(m!)^3}{m^{2m}}\, Z^m\,
+ \frac{\exp(-3D_2/2)}{\sqrt{\det(\id+\mathsf K)}}\,
+ \big(1+O(1/m)\big).
+\end{equation}
+Here $|\calH|=n^2|\calB(G)|$, calculated in the original group.
+\end{theorem}
+
+\begin{corollary}\label[corollary]{cor:robust}
+There is an absolute $c>0$ such that on any sufficiently large abelian board of admissible order $n$, every nonattacking placement of at most $cn$ queens extends to a full board. One may additionally forbid any set of cells meeting each line in at most $cn$ cells, provided the prescribed queens are allowed. The number of extensions is given by \eqref{eq:weightedcount} on the unoccupied lines with the remaining allowed cells given weight one and forbidden cells weight zero.
+\end{corollary}
+\begin{proof}
+Compatibility holds for the full group by the proof of \eqref{eq:reduction}. Deleting the labels of a cell preserves it. At a remaining line, each removed label of another direction rules out only one cell. Thus at least $n-4cn$ cells remain on the line after the extra exclusions. Choose $4c\le\alpha$. The right side of \eqref{eq:weightedcount} is strictly positive for large $n$.
+\end{proof}
+
+
+\subsection{Balancing the labels}
+For tuples $f$ of mean-zero functions use the maximum of the four supremum norms. On the closed ball of radius $10\alpha$ put
+\[
+ T_i(f)(x)=\log\left(\frac1m\sum_{e:L_i(e)=x} c_e
+                 \exp\left(\sum_{j\ne i}f_j(L_j(e))\right)\right).
+\]
+We sum only over $\Omega$. Each row contains at most $m$ cells by injectivity of the pair labels, so $\|T(0)\|_\infty\le2\alpha$. The derivative in another slot $j$ averages against a probability on $E_j$ with maximum at most
+\[
+ \frac{(1+\alpha)\exp(60\alpha)}{(1-\alpha)m}.
+\]
+Its distance in $\ell^1$ from the uniform probability is $O(\alpha)$, by summing the positive deviations and doubling. On mean-zero inputs this gives operator norm $O(\alpha)$. Thus subtracting the mean in each slot of $-T$ gives a contraction of constant at most $1/2$ mapping the ball into itself, for $\alpha$ small enough. Its fixed point has $f_i+T_i(f)$ constant on $E_i$, proving \eqref{eq:scaled}. These constants are all $\log Z$ by summing the marginals.
+
+In what follows we may require, for any sufficiently small fixed $\sigma>0$, that
+\begin{equation}\label{eq:cap}
+ 0\le m^2w_e\le 1+\sigma,\qquad
+ |K_{ij}(x,y)|\le1,\qquad
+ \frac1m\sum_{y\in E_j}|K_{ij}(x,y)|\le 2\sigma=:\theta .
+\end{equation}
+Indeed $Z=1+O(\alpha)$ and every pair of labels specifies at most one cell. The last assertion follows from the zero row sums of $K_{ij}$ and the upper bound $\sigma$ on its positive entries. These estimates hold by fixing $\alpha$ sufficiently small after $\sigma$. In particular
+\[
+ 1\le D_2\le1+\sigma,\qquad
+ \|\mathsf K\|_{\rm op}\le 3\theta,\qquad
+ \operatorname{tr}(\mathsf K^2)=12(D_2-1).
+\]
+The first uses $|\Omega|\le m^2$, the second the row sums of absolute values and symmetry, and the third follows by expanding the square and using pair injectivity. In particular $\det(\id+\mathsf K)$ is bounded above and below by positive constants, by expanding its logarithm and using $\operatorname{tr}\mathsf K=0$.
+
+
+\subsection{Stability of the localization}
+Use blocks of dimension $m$ and the form
+\[
+ X_w(z)=m^2\sum_{e\in\Omega} w_e\prod_i z_i(L_i(e)).
+\]
+Its norm is at most $1+\sigma$ by \eqref{eq:cap}, pair injectivity and Cauchy--Schwarz. Use as flat tuples the restrictions of \eqref{eq:hs} with normalization $m^{-1/2}$ in place of $n^{-1/2}$. The phase classification and separation for the full board extend to all odd orders, replacing the gap $1/\sqrt5$ by $1/\sqrt3$ in \eqref{eq:gap} and using at most $\log_3 n$ cyclic factors. Only the conclusion about the squarefree monomial required excluding multiples of three. Here that conclusion holds by \eqref{eq:Ecompat}. Distinct restricted tuples are still uniformly separated, since restricting the mean of a phase to $E_i$ changes it by at most $2\alpha$.
+
+We spell out small perturbations in the proof of \cref{th:loc}. For every sufficiently small fixed cutoff $\delta$ the conclusion \eqref{eq:local} holds for this form with $m$ replacing $n$, provided $\sigma$ and $\alpha$ are small enough in terms of $\delta$. The derivative covering argument of \cref{lem:entropy} works unchanged up to constants. Each pair label occurs at most once, and the weights in $X_w$ are at most two. Thus the variance bound is multiplied by at most four, and the mesh can be halved. The active normals in the polytope construction have norm at most two, so the squared sampling error is at most $4/a$ for $a$ samples. Each $h_i$ itself occurs as a derivative, by the uniform marginal and phase identity. Consequently \eqref{eq:weak} through \eqref{eq:compare} hold as before.
+
+At any listed tuple $X_w(h)=1$, and one perpendicular replacement gives zero by the uniform marginal. Two unit perpendicular replacements give modulus at most $\theta$, by \eqref{eq:cap} applied to the block $K_{ij}/m$ and its transpose. Thus with $\eta=\delta^{2/5}$, for $d_h(u)<\eta$ we have
+\[
+ |X_w(u)-A_h(u)|\le 6\theta\eta^2+32\eta^3 .
+\]
+Take $\delta$ small and then $\theta$ small, so that the right side is less than $\delta(\log 2)/10$. This suffices for \eqref{eq:near}. For the far contributions \eqref{eq:far} continues to hold with the bound 3 for the ratio involving $B_h$, since $|B_h(u)|\le2+\sigma$. The outer tail estimate works with $5\rho^{2k}$ in place of $3\rho^{2k}$ for $k=4$.
+
+
+For the remaining stability condition, suppose $|X_w(u)|\ge1-\kappa$ and $M(u)\le\kappa$. Replacing each input by its flat phase costs at most $2(1+\sigma)\sqrt\kappa$ in the form, by telescoping. Extend the phases arbitrarily to the full group. The probability $w$ padded by zeros differs in $\ell^1$ from uniform on $G^2$ by $O(\sigma+\alpha)$, since its maximum is at most $(1+\sigma)/m^2$. The full unweighted tensor on the flat extensions thus has modulus at least $1-O(\sqrt\kappa+\sigma+\alpha)$. Apply \cref{prop:rigid} on $G$ and restrict the resulting phase approximation to $E_i$. In probability $L^2$ the restriction increases the error by at most $\sqrt{n/m}$. It follows that $d_h(u)<\eta$ for some restricted tuple, by fixing $\kappa$ small in terms of $\eta$ and then taking $\sigma,\alpha$ small in terms of $\kappa$. When using \eqref{eq:radial} in the nonflat case or when some $\rho_i<1/2$, the extra factor in the bound on $|X_w(z)|/V$ is harmless by requiring $\sigma<\kappa/100$ before choosing $\gamma$. The same arguments give a fixed exponential gain in every case.
+
+Put $p_m=m!/m^m$. For $m$ ordered independent draws of law $w$ write $I_m$ for the event of distinct labels in every column. Then
+\begin{equation}\label{eq:wreduce}
+ \frac{\Prob_w(I_m)}{p_m^4|\calH|}
+ =
+ \sum_{\mathbf A:\,|\cup_i A_i|\le\delta m}
+     \E_{w^{\otimes m}}\prod_{i=1}^4\Pi_{A_i}F_i
+       +O(\e^{-b m}).
+\end{equation}
+Here $F_i$ is the normalized permutation indicator on $E_i^m$. Indeed the squarefree extraction gives $\Prob_w(I_m)$, all localized terms coincide by \eqref{eq:Ecompat}, and the trivial term is the small-union interpolation in \eqref{eq:bm} on these alphabets. The only marginal assumption used in discarding active sets is now one-label uniformity, so every contributing position uses at least two active labels.
+
+
+\subsection{Controlling the new two-label terms}
+Call a position ordinary if at least three labels are active, and binary if two are active. At each binary position with active columns $i,j$ replace its marginal by the signed law $K_{ij}(x,y)/m^2$. This is exact since the uniform product part integrates to zero by centering. We take absolute values only after this replacement.
+
+Fix a union of $q$ positions. Form the graph of shared active labels as in \cref{lem:sparse}. Remove its isolated fully matched pairs of ordinary positions, say $a$ pairs. Write $r=q-2a$ for the remaining size, $g$ for the number of remaining ordinary positions and $b'=r-g$ for the number of binary ones. Write $j$ for the number of binary positions involved in some active fiber of size at least three. Let $s_i$ count singleton active fibers in column $i$, $s=\sum_i s_i$ and $h=\sum_i\ceil{s_i/2}$. The bound in \eqref{eq:singles}, keeping the rounding separately in each column, is $C^q(q/m)^h$.
+
+As before, expose the $r$ residual positions in random order, defining $k_v,t_v,R_v,z_v$ and $Z_*=\sum_v z_v$ as in \cref{lem:sparse}. For a fixed assignment of labels put
+\[
+ W_*=r+s/2-Z_*,\qquad U_*=\#\{\text{binary positions with }R_v<2\}.
+\]
+The proof of \eqref{eq:order} gives $\E W_*\ge(g+j)/12$. Indeed the exceptional ordinary vertices there have an ordinary neighbor, so the same injection applies. For a binary vertex the deficit is $\E R_v-t_v/2\ge0$, and a repeated label of multiplicity at least three contributes at least $2/3-1/2=1/6$.
+For a deterministic order,
+\begin{align*}
+ W_*&=\sum_v(k_v/2-1)+\sum_{B:\,|B|\ge3}(|B|/2-1)
+                    -\sum_v(R_v-2)_+\\
+ &\le 3(g+j).
+\end{align*}
+Here $B$ ranges over the residual active fibers in all columns. The identity follows since each fiber contributes $|B|-1$ to $\sum R_v$. Only ordinary vertices and the $j$ indicated binary vertices meet large fibers. Consequently a fixed positive fraction of orders give
+\[
+ r+h-Z_*\ge\ceil{(g+j)/24}.
+\]
+For $g+j=0$ we have $W_*=0$ identically, so if some $s_i$ is odd then $r+h-Z_*\ge1$. Finally $\sum_v R_v\le r+3(g+j)$ by the same fiber count. Hence whenever $g+j\le r/10$, every order has $U_*\ge b'-(r+3(g+j))/2\ge r/4$.
+
+
+Consider first configurations with $g+j>0$ or some $s_i$ odd. Set $d=\max(1,\ceil{(g+j)/24})$. Each of the indicated good orders has $r+h-Z_*\ge d$. Given the pattern of old labels at a step, the sum of the absolute masses there is at most $2(r/m)^{2-z_v}$, with an additional factor $\theta$ allowed for a binary position with $R_v<2$. For an ordinary position this follows by the marginal and pointwise bounds, since two specified labels determine the cell. At a binary position with no old label or one old label use the last bound in \eqref{eq:cap}. For two old labels use the supremum bound.
+
+For the removed pairs the mass is at most $(2/m^2)^a$ by \eqref{eq:cap}. Choose the positions and pair decomposition in at most $m^q/(2^aa!r!)$ ways. Multiplying by the projection bound and averaging over orders gives the following total upper bound at fixed $q,a,g,j,(s_i)$, with $u_*=r/4$ for $g+j\le r/10$ and zero otherwise. We obtain
+\begin{equation}\label{eq:wsparse}
+ \frac{C^q}{a!}
+ \max_{Z_*}\frac{m^r}{r!}(r/m)^{2r-Z_*}(q/m)^h\theta^{u_*}
+ \le \frac{C^q}{a!}(q/m)^d\theta^{u_*}.
+\end{equation}
+The maximum is over the good values. Indeed, for each assignment a fixed fraction of orders is good, and for each fixed order there are at most $16^r$ choices of old-column patterns. In the inequality use $r!\ge(r/\e)^r$ and $(q/r)^r\le\e^{q/\e}$ as in \cref{lem:sparse}. The number of choices of the discrete parameters other than $q,a$ is polynomial in $q$ and absorbed into $C^q$.
+
+For $g+j>r/10$ use $d\ge r/240$. Extract one factor $q/m$ in \eqref{eq:wsparse} and bound the remaining power by $\delta^{r/240-1}$. Otherwise extract the same factor and retain $\theta^{r/4}$. Choose $\delta$ sufficiently small, then $\theta$ sufficiently small, so both resulting geometric series converge even after the $C^q$ loss. Summing over $a,r$ now costs $O(1/m)$.
+
+
+\subsection{Pairs and cycles}
+It remains to sum the configurations with $g=j=0$ and all $s_i$ even. Besides the $a$ ordinary pairs there are $r$ binary positions whose active fibers are pairs and singletons. For each ordinary pair choose its common cell, and for each residual fiber choose one free label in its column. Temporarily allow different fibers of the same column to agree, retaining the projection value for the specified fiber pattern. With probability measures on these choices, an ordinary pair has weight $D_2/m^2$ and law proportional to $w_e^2$. The residual labels are independent uniform with a factor $m^{-r+s/2}$ for the $r-s/2$ binary fiber equalities. There is a product of $r$ signed kernels $K_{ij}$ evaluated at these labels.
+
+We justify the total error in this relaxation. A label of an ordinary pair has probability $O(1/m)$ at every value, by $D_2\ge1$, \eqref{eq:cap} and the bound $m$ on the number of cells using it. Every extra equality in a column therefore has probability $O(1/m)$ before inserting the kernels, by independence of different choices. At most $O(q^2)$ such comparisons are needed. To keep a geometric bound after taking absolute values, view the $r$ kernels as edges on their free label variables. Each variable has degree at most two. Discard kernels incident with either variable of an extra equality, at most four, using their supremum bound. A greedy matching in the remaining edges has size at least $(r-4)/3$, since choosing an edge removes at most three edges. These kernels have disjoint uniform inputs, independent of the extra equality. Each gives a factor at most $\theta$ by \eqref{eq:cap}. Thus the error inside this expectation is at most
+\[
+ Cq^2 m^{-1}\theta^{(r-4)/3}.
+\]
+
+The number of residual fiber patterns for fixed active columns and $s$ is at most $C^r r^{r-s/2}$ by choosing $s$ singleton incidences and pairing the others. Multiplying by the position count, the projection estimate, and the pair and fiber weights above costs at most
+\[
+ \frac{C^q}{a!}\frac{r^{r-s/2}q^{s/2}}{r!}\le\frac{C^q}{a!},
+\]
+with the fraction taken as one at $r=0$. Consequently these errors sum to $O(1/m)$ by taking $\theta$ small enough. This use of a fixed upper bound $\theta=2\sigma$ is uniform even if the actual kernels are zero.
+
+
+In the relaxed sum any singleton gives zero by the zero marginal of its kernel. Thus $s=0$. The projection product in \eqref{eq:fiber} is now $(-1)^{\#\text{pair fibers}}$ up to $O(C^q q^2/m)$. To see this, replace each $U_i$ with $i\le q$ by one, using $U_i-1\le C^q q^2/m$ by taking logarithms and expanding the product of the linear factors. Likewise replacing $(m)_q/m^q$ by one in choosing the positions costs at most $q^2/(2m)$. These errors sum to $O(1/m)$ by the same bound, now with a matching of size at least $r/3$. Extending the resulting leading sum to all $q$ costs exponentially little by this geometric bound and the factorial $a!$.
+
+After cancellation of the powers of $m$, the remaining sum has exponential generating weights on labelled positions. Each ordinary pair carries weight $D_2$ and a sign $(-1)^k$ according to its $k$ active columns. Summing over $k=3,4$ and dividing by $2!$ gives $-3D_2/2$ in the exponent. Each binary position is incident to two pairs of different colors. They form cycles, including a cycle of length two for a double edge. In a cycle of length $l$ the sign from the pair fibers is $(-1)^l$. Summing the products of the kernels averaged over the free labels around the cycle gives $\operatorname{tr}(\mathsf K^l)$. Each cycle has $2l$ choices of starting position and direction. This includes $l=2$ since the two edges have different colors. Equivalently, for $l=2$ the two orders of the colors in the trace and the factor $2!$ for the two positions give the divisor four. Exponentiating the sum over connected components therefore gives
+\[
+ \exp\left(-\frac32D_2+
+       \frac12\sum_{l\ge2}\frac{(-1)^l}{l}\operatorname{tr}(\mathsf K^l)\right)
+ =\frac{\exp(-3D_2/2)}{\sqrt{\det(\id+\mathsf K)}}.
+\]
+The absolute error $O(1/m)$ in \eqref{eq:wreduce} is also a relative error of that size, since this expression is bounded away from zero. In a cover the sum of the $f_i$ over the cells vanishes. Hence $\Prob_w(I_m)$ is the weighted count times $m!\,(m^2Z)^{-m}$. Substitution in \eqref{eq:wreduce} proves \cref{th:completion}. \hfill$\square$
+

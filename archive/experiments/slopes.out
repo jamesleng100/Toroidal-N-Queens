@@ -1,0 +1,21 @@
+cyclic 3 counts by (J,Q4,T) {(10, 0, 0): 1}
+cyclic 5 counts by (J,Q4,T) {(8, 48, 10): 3}
+cyclic 7 counts by (J,Q4,T) {(10, 1200, 28): 3, (4, 1056, 28): 2}
+cyclic 9 counts by (J,Q4,T) {(16, 18432, 0): 3}
+cyclic 11 counts by (J,Q4,T) {(14, 126720, 88): 3, (4, 126480, 1782): 6}
+cyclic 13 counts by (J,Q4,T) {(16, 554064, 4524): 3, (4, 553776, 1820): 6, (4, 553776, 4186): 2}
+cyclic 15 counts by (J,Q4,T) {(22, 1818864, None): 3}
+cyclic 17 counts by (J,Q4,T) {(20, 4914240, None): 3, (4, 4913856, None): 12}
+cyclic 19 counts by (J,Q4,T) {(22, 11539296, None): 3, (4, 11538864, None): 14}
+cyclic 21 counts by (J,Q4,T) {(28, 24374736, None): 3, (10, 24374304, None): 2}
+group [2, 2] counts by (J,|B|,Q4,T) {(7, 4, 6, 4): 2}
+group [3, 3] counts by (J,|B|,Q4,T) {(4, 9, 18144, 126): 18, (10, 9, 18288, 135): 8, (28, 27, 18720, 648): 1}
+group [2, 2, 2] counts by (J,|B|,Q4,T) {(11, 8, 5334, 96): 48}
+group [4, 4] counts by (J,|B|,Q4,T) {(7, 16, 3050742, None): 32}
+group [2, 2, 3] map [[0, 1, 0], [1, 1, 0], [0, 0, 2]] (sizes, |B|, Q4, T) ((4, 3, 3, 3), 12, 276822, 0)
+group [3, 9] map [[2, 0], [0, 8]] (sizes, |B|, Q4, T) ((1, 27, 9, 9), 81, 148774464, None)
+group [3, 9] map [[2, 3], [1, 8]] (sizes, |B|, Q4, T) ((1, 3, 3, 3), 27, 148773600, None)
+group [3, 9] map [[2, 0], [0, 2]] (sizes, |B|, Q4, T) ((1, 9, 27, 9), 81, 148774464, None)
+group [5, 5] map [[2, 1], [0, 2]] (sizes, |B|, Q4, T) ((1, 1, 5, 1), 25, 86289408, None)
+group [5, 5] map [[2, 0], [0, 4]] (sizes, |B|, Q4, T) ((1, 5, 5, 1), 25, 86289504, None)
+Verified 187 group and direction choices.

@@ -1,0 +1,324 @@
+% Self-contained proof on cyclic groups. Compile twice with pdflatex.
+\input{preamble}
+\hypersetup{pdftitle={A sharp asymptotic for toroidal n-queens}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\small\sffamily\color{teal} RESEARCH DRAFT \quad $\cdot$ \quad 29 DECEMBER 2026\par}
+\vspace{9pt}
+{\LARGE\bfseries\color{ink} A sharp asymptotic for toroidal $n$-queens\par}
+\vspace{7pt}
+{\small OpenAI Codex\par}
+\end{center}
+
+\section{The result}
+
+Let $T(n)$ count the permutations $f$ of $G=\Z/n\Z$ such that $f(x)+x$ and $f(x)-x$ are also permutations of $G$. Pólya's criterion is $T(n)>0$ exactly for $(n,6)=1$. Indeed summing $f(x)+x$ forces $\sum_x x=0$ in $G$, hence odd order. Adding the sums of squares of both diagonal permutations then forces $\sum_x x^2=0$, ruling out multiples of three. Conversely $f(x)=2x$ works for the remaining orders.
+
+\begin{theorem}\label{th:main}
+As $n\to\infty$ through all integers coprime to six,
+\[
+ T(n)=\e^{-3/2}n^3\frac{(n!)^3}{n^{2n}}
+          \left(1+\frac2n+O(n^{-2})\right).
+\]
+\end{theorem}
+
+This addresses the toroidal question in Green's comments on Problem 97 \cite{Green}. Bowtell and Keevash \cite[Theorem 1.2]{BK} proved $\log T(n)=n\log n-3n+o(n)$. In the one-diagonal problem Eberhard, Manners and Mrazović \cite{EMM} found a linear symmetry factor and a correction $\e^{-1/2}$. A quadratic symmetry is essential for the two diagonals. We prove the theorem without computational input.
+
+Throughout, $(n,6)=1$. Write $p=n!/n^n$ and
+\[
+ L(x,y)=(x,y,x+y,x-y),\qquad X(z)=\sum_{x,y\in G}\prod_{i=1}^4 z_i(L_i(x,y))
+\]
+for four blocks $z_i\in\C^G$. Define the functional $\calC(P)=n^{-2n}[\prod_{i,x}z_i(x)]P$. The squarefree coefficient counts all orderings of all boards, so
+\begin{equation}\label{eq:start}
+ \calC(X^n)=n!\,T(n)/n^{2n}.
+\end{equation}
+Use Euclidean norms and $\ang zw=\sum z_j\bar w_j$. For $L^2$ use probability measure. Each pair of labels gives bijective coordinates on $G^2$, so Cauchy--Schwarz on two pairs gives $|X(z)|\le\prod_i\norm{z_i}$.
+
+Here is the strategy. A Gaussian integral extracts \eqref{eq:start}. We move its contour using a small net for the derivatives of $X$. After the deformation, significant contributions require near equality in both Cauchy--Schwarz and a geometric mean bound. These two conditions give exactly $n^3$ neighborhoods, each accounted for by a truncated polynomial. We compute their common contribution by inclusion-exclusion. An error exponentially smaller than $p^4$ survives all normalizations.
+
+\section{The relevant directions}
+
+\subsection{Small derivative nets}
+For fixed inputs of norm at most one in the other slots, the dependence on $z_i$ is $\ang{z_i}g$ for some $\norm g\le1$. The set $\calD_i$ of these vectors is closed under phase rotations. For any fixed $\alpha>0$ it has an $\alpha$-net of size $\exp(O_\alpha(n^{2/3}\log n))$ in Euclidean norm.
+
+To see this, the conjugate of $g(t)$ is the sum, over cells with $L_i=t$, of products of three entries of the other inputs. In all three inputs independently sample each nonzero entry $a$ with probability $s=\min(1,m|a|^2)$, where $m=B n^{2/3}$. Replace it by $a/s$ on retention and zero otherwise. Its mean is unchanged and its second moment is at most $|a|^2+1/m$. In a fixed output coordinate different summands use disjoint samples by pairwise invertibility. Thus the expected squared Euclidean error of the output is at most
+\[
+ 3/m+3n/m^2+n^2/m^3.
+\]
+Indeed the terms with one replacement of $|a|^2$ by $1/m$ use that the other two labels run over $G^2$, and those with two use that each label occurs $n$ times. Each sampled input has expected support size at most $m$ and expected squared norm at most $1+n/m$. By Markov's inequality, for $B$ sufficiently large depending on $\alpha$ we can achieve error at most $\alpha/4$ with all supports of size at most $20m$ and norms at most $R_0=\sqrt{20(1+n/m)}$. Net these support balls at mesh $\alpha/(12R_0^2)$, incurring at most $\alpha/4$ more error by telescoping the multilinear bound. Per input the support count is at most $(n+1)^{20m+1}$, and volume comparison gives at most $(1+24R_0^3/\alpha)^{40m}$ points per support. Recenter each occupied output ball at an actual derivative to obtain the claim.
+
+\subsection{Rigidity at flat points}
+Put $e_n(x)=\exp(2\pi\ii x/n)$. Let $\calH$ consist of the $n^3$ tuples $h$ given by
+\begin{align}
+ h_i(x)&=n^{-1/2}\phi_i(x),\qquad \phi_i(x)=e_n(q_ix^2+r_i x),\notag\\
+ (q_i)&=(-2q,-2q,q,q),\qquad (r_i)=(-r-s,-r+s,r,s),\quad q,r,s\in G.\label{eq:phases}
+\end{align}
+The product of the phases on any cell is one. Thus $X(h)=1$, and replacing one or two of the $h_i$ by vectors perpendicular to them gives zero. Indeed the ratios of the replacements to $h_i$ have mean zero and each pair of labels is uniform. For tuples of unit vectors $u_i$ put
+\[
+ d_h(u)^2=\sum_i(1-|\ang{u_i}{h_i}|^2),\qquad
+ M(u)=\sum_i\norm{|u_i|-n^{-1/2}\one}^2 .
+\]
+
+\begin{lemma}\label{lem:stable}
+For sufficiently small fixed $\eta>0$ the neighborhoods $d_h(u)<\eta$ are disjoint. There exists $\kappa>0$ independent of $n$ such that
+\[
+ |X(u)|\ge1-\kappa,\quad M(u)\le\kappa
+ \quad\Longrightarrow\quad \min_{h\in\calH}d_h(u)<\eta .
+\]
+\end{lemma}
+\begin{proof}
+A nonconstant phase $e_n(Q)$ with $Q$ of degree at most two on $G$ or $G^2$ has mean of modulus at most $1/\sqrt5$. For a nonconstant linear phase the mean is zero. For a nonzero quadratic part, square the modulus and average the first differences over shifts. The linear coefficient of the difference is a nonzero homomorphism of the shift, since two is invertible. Only shifts in its kernel contribute, a proportion at most $1/5$. In particular two distinct tuples have inner product of modulus at most $1/\sqrt5$ in some slot. This implies disjointness since $d_h(u)<\eta$ puts each $u_i$ within $\sqrt2\eta$ of a phase multiple of $h_i$.
+
+Write $V_i$ for the phases of $u_i$, choosing arbitrarily at zeros. The two products of the functions $\sqrt n\,u_i$ on slots $1,2$ and $3,4$ both have $L^2$ norm one on $G^2$. The first is within $\sqrt{2\kappa}$ of the conjugate of the second times a scalar phase $\theta$, by the inner product condition. Replacing the inputs by $V_i$ costs at most $2\sqrt\kappa$ in total by pair independence and Cauchy--Schwarz. Thus
+$\|\prod_i V_i(L_i)-\theta\|_{L^2}\le4\sqrt\kappa$.
+
+For a unit phase write $\Delta_a V(x)=V(x+a)\overline{V(x)}$. Differences increase $L^2$ distances by at most a factor of two. Fix $i$ and take one difference along each of the other three kernels $\ker L_j$. This kills the other factors, and each increment of $L_i$ is freely prescribable by pair invertibility. Therefore for $V=V_i$ we have
+\[
+ \|\Delta_a\Delta_b\Delta_c V-1\|_{L^2}\le\lambda=32\sqrt\kappa
+ \quad\text{for all }a,b,c\in G .
+\]
+With normalized Fourier coefficients, orthogonality gives
+$\E_{x,b,c}\Delta_b\Delta_c f(x)=\E_b|\E_x\Delta_b f(x)|^2=\sum_\xi|\widehat f(\xi)|^4$
+for unit phases. For $f=\Delta_a V$ this is at least $1-\lambda^2/2$. By Parseval some frequency $\omega(a)$ has squared Fourier modulus at least $1-\lambda^2/2$. Hence $\Delta_a V$ is within $\lambda$ in $L^2$ of a phase multiple of $e_n(\omega(a)x)$.
+
+Since $\Delta_{a+b}V(x)=\Delta_a V(x+b)\Delta_b V(x)$, the frequencies $\omega(a+b)$ and $\omega(a)+\omega(b)$ coincide by orthogonality when $3\lambda<\sqrt2$. Thus $\omega(a)=2q_i a$ by cyclicity. For $W(x)=V(x)e_n(-q_ix^2)$ we have $|\E_x\Delta_a W(x)|^2\ge1-\lambda^2/2$ for every $a$. The same fourth moment argument now gives $V_i$ within $\lambda$ of a phase multiple of $e_n(q_ix^2+r_i x)$.
+
+The product of these four normalized quadratic phases on a cell is within $4\sqrt\kappa+4\lambda$ in $L^2$ of a constant phase. By the mean bound, it is identically one for sufficiently small $\kappa$, since it is one at zero. Comparing coefficients gives exactly \eqref{eq:phases}, as is seen by second differences and then first differences. Thus $d_h(u)\le\sqrt\kappa+2\lambda$ for one of these tuples. Taking $\kappa$ sufficiently small proves the claim.
+\end{proof}
+
+\section{Extracting the coefficient at exponential precision}
+
+Set $A_h(z)=\prod_i\ang{z_i}{h_i}$ and $B_h=X-A_h$. For a small fixed $\delta>0$ put
+\[
+ P_h=\sum_{j\le\delta n}\binom nj A_h^{n-j}B_h^j,\qquad
+ P=X^n-\sum_{h\in\calH}P_h.
+\]
+
+\begin{proposition}\label{prop:loc}
+For every sufficiently small fixed $\delta>0$ there exists $b>0$ with
+$\abs{\calC(P)}\le\e^{-(4+b)n}$ for all sufficiently large $n$.
+\end{proposition}
+
+\subsection{The deformed Gaussian}
+Put $d=4n$, and let $(r,s)_{\R}=\Rea\ang rs$ on $\C^d=\R^{2d}$. Fix constants $0<\eps<1$, $R=\eps^{-3/4}$ and $\tau>0$. In each block use a $\tau/(2R)$-net in $\calD_i$, embedded with zeros in the other blocks. Let $E$ be the union of these nets and their negatives. Then $\log |E|=o(n)$ and $\norm s\le1$ on $E$. Define
+\[
+ L_*=\frac4\tau\log(2|E|),\quad D=\frac{4R^2}\tau,\quad
+ \Psi(r)=L_*^{-1}\log\left(\frac1{|E|}\sum_{s\in E}\e^{L_*(r,s)_{\R}}\right),
+ \qquad y=D\nabla_{\R}\Psi(r).
+\]
+Under the probability on $E$ proportional to $\e^{L_*(r,s)_{\R}}$, $y$ is $D$ times the mean of $s$. Its real derivative $H$ is $DL_*$ times the covariance matrix, so
+\[
+ \norm y\le D,\qquad H\ge0,\qquad \operatorname{tr}H\le DL_*=o(n)
+\]
+uniformly in $r$. Convexity and evenness give $0\le\Psi(r)\le(r,y)_{\R}/D$. Put
+\[
+ z=r+y,\qquad W=\eps r+y,\qquad Q(w)=\prod_{j=1}^d(\sqrt n\, w_j) .
+\]
+We have the identity
+\begin{equation}\label{eq:integral}
+ \calC(P)=\left(\frac n\pi\right)^d
+ \int_{\C^d}P(z)Q(\overline W)\e^{-n\ang zW}J(r)\,\diff^{2d}r,
+ \qquad J=\det_{\C}\frac{\partial(z,\overline W)}{\partial(r,\bar r)} .
+\end{equation}
+To verify it, integrate the closed holomorphic top form on $\C^{2d}$
+\[
+ \left(\frac n\pi\right)^d P(z)Q(w)\e^{-n z\cdot w}
+ \left(\frac{\ii}{2}\right)^d
+ \bigwedge_{j=1}^d(\diff z_j\wedge\diff w_j),
+ \qquad z\cdot w=\sum_j z_jw_j,
+\]
+on the parametrizations $z=r+t y$, $w=\overline{\eps r+t y}$ for $0\le t\le1$. At $t=0$ the Jacobian is $\eps^d$, giving independent circular Gaussians of variance $1/(n\eps)$. The moment of $r_j^a\sqrt n\,\eps\bar r_j$ is zero unless $a=1$, when it equals $n^{-1/2}$. Thus the initial integral is $\calC(P)$. At $t=1$ the pullback gives \eqref{eq:integral}, since $(\ii/2)\diff r_j\wedge\diff\bar r_j$ is ordinary area. The two agree by Stokes' theorem on a large ball crossed with $[0,1]$. For fixed $n$ the lateral integral tends to zero since $y,H$ are bounded and $\Rea(z\cdot w)\ge\eps\norm r^2$ by $(r,y)_{\R}\ge0$.
+
+The $2d$ by $2d$ complex Jacobian matrix in \eqref{eq:integral} is $B+UHU^*$, where
+\[
+ B=\operatorname{diag}(\id_d,\eps\id_d),\qquad
+ U=\tfrac{1}{\sqrt2}\begin{pmatrix}\id_d&\ii\id_d\\\id_d&-\ii\id_d\end{pmatrix}.
+\]
+Indeed the unitary matrix $U$ takes real and imaginary coordinates to $(r,\bar r)/\sqrt2$, and does the same for $y$. Factor out $B^{1/2}$ on both sides. Using $\log(1+x)\le x$ on the nonnegative eigenvalues of $B^{-1/2}UHU^*B^{-1/2}$ gives
+\begin{equation}\label{eq:jac}
+ 0<J\le\eps^d\exp(\eps^{-1}\operatorname{tr}H)=\eps^d\exp(o(n)).
+\end{equation}
+This factor $\eps^d$ cancels the Gaussian volume exactly.
+
+\subsection{A uniform gap}
+We prove Proposition~\ref{prop:loc}. Where $\norm z\le R$ we have $\norm r,\norm y\le R$ by $(r,y)_{\R}\ge0$. Thus
+\[
+ \max_{s\in E}(r,s)_{\R}\le\Psi(r)+\tau/4\le R^2/D+\tau/4=\tau/2 .
+\]
+Using the nets and phase rotations gives $|\ang{r_i}g|\le\tau$ for all $g\in\calD_i$. This includes $h_i$ since $X(h)=1$ implies equality in the norm bound for the corresponding derivative. Telescoping therefore gives
+$|X(z)-X(y)|,|A_h(z)-A_h(y)|\le4\tau R^3$.
+
+Write $y_i=\rho_i u_i$ with $\norm{u_i}=1$, arbitrarily at zero. Put $\eta=\delta^{2/5}$ and take $\kappa$ from Lemma~\ref{lem:stable}. Choose $\gamma>0$ sufficiently small in terms of $\delta,\kappa$, then $\eps$ small and finally $\tau$ small, so that $\eps R\le\gamma$ and $4\tau R^3\le\gamma^5$. With $V=\prod_i(\rho_i+\gamma)\ge\gamma^4$,
+\[
+ \frac{|X(z)|}{V}\le |X(u)|+\gamma,\quad
+ \frac{|A_h(z)|}{V}\le |A_h(u)|+\gamma,\quad
+ \frac{|B_h(z)|}{V}\le |B_h(u)|+2\gamma .
+\]
+If $d_h(u)\ge\eta$, then $|A_h(u)|\le\e^{-\eta^2/2}$ and $|B_h(u)|\le2$. Hence
+\[
+ |P_h(z)|/V^n\le
+ \exp\big(n[\mathsf{h}(\delta)+\delta\log 3-(1-\delta)\eta^2/3]\big)
+ \le\e^{-n\eta^2/5},
+\]
+using $\sum_{j\le\delta n}\binom nj\le \e^{n \mathsf{h}(\delta)}$ with
+$\mathsf{h}(a)=-a\log a-(1-a)\log(1-a)$ and $\mathsf{h}(\delta)=o(\eta^2)$.
+
+If $d_h(u)<\eta$, expand each input into its projection on $h_i$ and a perpendicular vector of norm at most $\eta$. Terms with one or two perpendicular factors vanish, so $|B_h(u)|\le 16\eta^3$. Weight the omitted terms by $2^{j-\delta n}\ge1$. Since $\eta^3=o(\delta)$ this gives
+\[
+ |X(z)^n-P_h(z)|/V^n
+ \le 2^{-\delta n}(1+5\gamma+32\eta^3)^n\le 2^{-\delta n/2}.
+\]
+At most one such $h$ occurs.
+
+For the other half of the pairing use $\norm{W-y}\le\gamma$ and the geometric mean inequality to give $|Q(\bar W)|^{1/n}\le\prod_i\norm{W_i}\le V$. Moreover
+\begin{equation}\label{eq:rad}
+ \e^{-\norm y^2}V^2\le
+ \exp\left(-4+8\gamma-\sum_i(\rho_i-1)^2\right)
+\end{equation}
+by $\log x\le x-1$. When all $d_h(u)\ge\eta$ we still need a gain for $X(z)^n$. This follows immediately if $|X(u)|<1-\kappa$ or some $\rho_i<1/2$. Otherwise $M(u)>\kappa$, and $w_i^*=W_i/\norm{W_i}$ satisfy $\norm{w_i^*-u_i}\le 2\norm{W_i-y_i}/\rho_i$. Thus $M(w^*)\ge\kappa/2$ for small enough $\gamma$. For any unit $a\in\C^n$, again by $\log x\le x-1$,
+\[
+ \left(\prod_x\sqrt n |a(x)|\right)^{1/n}
+ \le\exp\left(-\tfrac12\norm{|a|-n^{-1/2}\one}^2\right).
+\]
+This improves the bound on $|Q(\bar W)|^{1/n}$ to $V\e^{-\kappa/4}$.
+
+Taking $\gamma$ small enough to absorb $8\gamma$ in \eqref{eq:rad} and the errors in the ratios above, and summing over at most $n^3$ neighborhoods, gives some $b_0>0$ such that
+\[
+ |P(z)Q(\bar W)|\e^{-n\norm y^2}\le \e^{-(4+b_0)n}
+ \qquad(\norm z\le R).
+\]
+Since $\Rea\ang zW\ge\norm y^2+\eps\norm r^2$, the integral over this region is at most $\e^{-(4+b_0)n+o(n)}$ in modulus by \eqref{eq:jac}.
+
+For $\rho=\norm z>R$ we have $\norm W\le\rho$, $\Rea\ang zW\ge\eps\rho^2\ge\eps(\rho^2+\norm r^2)/2$ and
+$|P(z)Q(\bar W)|\le(1+n^3)(3\rho^8)^n$. Integrating the half Gaussian in $r$ and using \eqref{eq:jac} bounds this part of \eqref{eq:integral} by
+\[
+ (1+n^3)\exp(o(n))\left[2^4\sup_{\rho>R}3\rho^8\e^{-\eps\rho^2/2}\right]^n.
+\]
+The bracket tends to zero with $\eps$ since $R=\eps^{-3/4}$. Taking $\eps$ sufficiently small before fixing $\tau$ completes the proof of Proposition~\ref{prop:loc}.\hfill$\square$
+
+\section{Evaluation by signed collisions}
+
+The substitution $z_i(x)\mapsto\phi_i(x)z_i(x)$ for \eqref{eq:phases} preserves $X$ and takes $A_h$ to $A_0$ for the all-constant tuple. It preserves the squarefree coefficient since $\sum_x x=\sum_x x^2=0$ in $G$. Thus Proposition~\ref{prop:loc} and $p\ge\e^{-n}$ give
+\begin{equation}\label{eq:one}
+ \frac{\calC(X^n)}{n^3 p^4}=\frac{\calC(P_0)}{p^4}+O(\e^{-bn}).
+\end{equation}
+
+Let $\nu$ be the law of $L(x,y)$ for a uniform cell, $\nu_0$ the law of four independent uniform labels and $\mu=\nu-\nu_0$. Write $I_m$ for the test of no repeated label in any column on $m$ rows of labels. Put $u=1/n$ and
+\[
+ H_m=\int I_m\,\diff\nu^{\otimes m},\qquad W_m=n^m\int I_m\,\diff\mu^{\otimes m},
+ \qquad U_m=n^m/(n)_m
+\]
+where $(n)_m=n(n-1)\cdots(n-m+1)$. All three are one at zero. Then
+\begin{equation}\label{eq:W}
+ \frac{\calC(P_0)}{p^4}=\sum_{m\le\delta n} U_m^3\frac{W_m}{m!},
+ \qquad W_m=u^{-m}\sum_{j=0}^m(-1)^{m-j}\binom mj
+       H_j\prod_{i=j}^{m-1}(1-iu)^4 .
+\end{equation}
+Indeed $X,A_0$ are $n^2$ times the expectations of the product of the four entries under $\nu,\nu_0$, respectively. A term with $m$ factors $B_0$ uses $\mu$ on $m$ rows and $\nu_0$ elsewhere. Filling the other rows, conditional on injectivity so far, has probability $(pU_m)^4$. Including the binomial factor gives the first identity. For the second expand the $m$ signed measures, using the analogous probability $(U_j/U_m)^4$ to extend $j$ rows to $m$.
+
+\subsection{Connected equalities}
+Call the equality of the labels in one column of two different rows an attack of the corresponding color. It has a comparison vector in $\Z^{2m}$, the coefficients of $L_i(x_a,y_a)-L_i(x_b,y_b)$ for the rows $a,b$. For a set $S$ of attacks write $r(S)$ for the rational rank of these vectors and $D(S)$ for the integral of the test of all these equalities against $\mu^{\otimes m}$. Join rows by their attacks. Inclusion-exclusion followed by decomposition into connected components gives
+\begin{equation}\label{eq:dec}
+ \sum_{m\ge0}\frac{W_m}{m!}t^m
+  =\exp\left(\sum_{m\ge1}\frac{C_m}{m!}t^m\right),
+ \qquad C_m=n^m\sum_{S\text{ connected}}(-1)^{|S|}D(S).
+\end{equation}
+This is a formal identity. Indeed the signs, integrals and powers of $n$ multiply on components, and expanding the exponential assigns their disjoint sets of labels in all ways. In particular $C_1=0$.
+
+\begin{lemma}\label{lem:rank}
+If $S$ is connected on $m\ge2$ rows and $D(S)\ne0$, then
+$r(S)\ge q_m:=\ceil{3m/2-1}$.
+\end{lemma}
+\begin{proof}
+Complete each equality class in a color to a clique. This changes neither the integral nor the rational rank since differences along paths telescope. Every vertex belongs to at least three colors of attacks, since every marginal of $\mu$ in at most two labels vanishes.
+
+Suppose first there is no cut vertex. Order the vertices so that each internal vertex has both an earlier and a later neighbor. For $m=2$ use either order. For $m\ge3$ begin with two adjacent vertices. Each component outside the ordered set has at least two distinct attachments since there is no cut vertex. Insert the interior vertices of a path through that component between two attachments in path order, and repeat.
+
+At a vertex seeing earlier neighbors in $a$ distinct colors, retain one such comparison in each of $\min(2,a)$ of those colors. All retained comparisons are independent, by looking at the last vertex occurring in any putative relation and using independence of any two directions. In the reverse order let $b$ count the colors with earlier neighbors there. For an internal vertex $a,b\ge1$ and $a+b\ge3$, so $\min(2,a)+\min(2,b)\ge3$. Each endpoint gives two. The better order thus retains at least $q_m$ comparisons.
+
+If $v$ is a cut vertex, each incident color joins it to just one component of the graph with $v$ removed, by clique completion. Some such component $A$ attaches in $d'=1$ or $2$ colors since there are only four. Let $B$ be the rest including $v$. Both induced graphs are connected. We claim
+\[
+ D(S)=n^{-d'}D(S_A)D(S_B),\qquad
+ r(S)=r(S_A)+r(S_B)+d',
+\]
+where subscripts mean restriction to the indicated vertices. Indeed the integral over $A$ including its attachments, with the labels at $v$ fixed, depends only on the $d'$ boundary labels. It is constant in these labels since adding $L(x,y)$ simultaneously to all rows of $A$ preserves $\mu$ and translates the boundary labels arbitrarily. Average those labels independently to evaluate the constant. In each attaching color the neighbors in $A$ have already been equated, giving exactly a factor $1/n$. For rank, one crossing comparison in each attaching color likewise suffices modulo internal comparisons. They are independent modulo those comparisons by translating the cell variables of $A$ over $\Q^2$. This proves the claim. Both internal integrals are nonzero, so neither part is a singleton. Induction gives rank at least $3m/2-2+d'\ge3m/2-1$.
+\end{proof}
+
+\subsection{Cancellation with the labels fixed}
+For an absolute $C$ we have
+\begin{equation}\label{eq:CB}
+ \frac{|C_m|}{m!}\le C^m (m/n)^{\ceil{m/2-1}}
+ \qquad(2\le m\le n/(8\e)).
+\end{equation}
+First restrict the sum of integrals in \eqref{eq:dec} to $r(S)\ge q_m$ by Lemma~\ref{lem:rank}. Next, for fixed labels, let $E_*$ be all attacks actually present. The integrand is now the alternating sum over connected subsets of $E_*$ of rank at least $q_m$.
+
+Scan each subset in a fixed order and keep a vector if independent of the previously kept ones. The resulting basis has the same connected components as the subset, since a vector crossing two components of the basis cannot lie in its span. Indeed summing its two-dimensional blocks over one component would give a nonzero vector. Thus connectivity and the rank restriction depend only on the basis. For a given basis, the subsets yielding it contain it and may freely include exactly those other present attacks in the span of earlier basis members. The signs sum to zero or to the sign of the basis. Hence the integrand is bounded in modulus by the number of independent subsets of $E_*$ of size at least $q_m$.
+
+To integrate this last bound, represent one signed row by
+\[
+ (x,y,x+y+s,x-y+t),\qquad (x,y)\sim U_{G^2},\quad
+ (s,t)\sim \delta_{(0,0)}-U_{G^2},
+\]
+with $U_{G^2}$ uniform probability measure. Indeed uniform offsets give four independent uniform labels. Take total variation in the offsets at cost at most $2^m$. For fixed offsets, an independent set of $r$ comparisons gives $r$ affine congruences. Fix all variables outside a nonsingular $r$-column minor. The number of solutions in the remaining variables is at most the absolute determinant of the minor. In fact unimodular integer row operations put it in triangular form, and a diagonal entry $a\ne0$ permits at most $\gcd(n,a)\le |a|$ choices in back substitution. By the row norms the determinant is at most $2^r$. Thus the probability is at most $(2/n)^r$ even for composite $n$.
+
+As $q_m\ge m$ and there are $2m(m-1)$ possible attacks, we get
+\[
+ \frac{|C_m|}{m!}\le
+ \frac{(2n)^m}{m!}\sum_{r\ge q_m}\binom{2m(m-1)}r(2/n)^r
+ \le 2(2\e n/m)^m(4\e m/n)^{q_m}.
+\]
+Here we used $\binom Nr\le(\e N/r)^r$ and $4\e m/n\le1/2$. This proves \eqref{eq:CB}.
+
+\subsection{Four small integrals}
+We have $W_1=0$ and $W_2=-3+4u-u^2$ by \eqref{eq:W} since $H_2=1-4u+3u^2$. For the first correction we need $H_3,H_4$. The union of the four lines through a center has size $4n-3$. For two nonattacking centers these unions intersect in 12 cells since each ordered pair of different directions gives a unique intersection. A repetition would force a center to lie on a line through the other. Thus
+\[
+ H_3=H_2(1-8u+18u^2).
+\]
+For three nonattacking centers there are $n^2-12n+45$ choices for the fourth cell before subtracting the triple intersection. Sum the triple intersection size by fixing a common point and three distinct directions from it to the ordered centers. There are $24n^2$ such choices. Translate the point to zero. The transformation $(x,y)\mapsto(x-y,x+y)$ cycles the four directions, so after applying a power and reordering the centers we can write them as
+\[
+ (a,0),\quad(0,b),\quad(c,c).
+\]
+The conditions are $a\ne0$, $b\notin\{0,a,-a\}$ and $c\notin\{0,a,a/2,b,b/2\}$. The last set has size five except at $b=2a$ and $b=a/2$, when it has size four. Both exceptions are distinct and allowed since two and three are units. This gives $(n-1)((n-3)(n-5)+2)$ choices and hence
+\[
+ H_4=H_3(1-12u+45u^2)-24u^3(1-u)(1-8u+17u^2).
+\]
+Substituting into \eqref{eq:W} gives $W_3=48u+O(u^2)$ and $W_4=27-480u+O(u^2)$. By \eqref{eq:dec},
+\[
+ C_2=W_2,\quad C_3=W_3,\quad C_4=W_4-3W_2^2=-408u+O(u^2).
+\]
+
+\subsection{Summation}
+Put $M=\floor{\delta n}$ and $F_M(t)=\exp(\sum_{a=2}^M C_a t^a/a!)$. Work in the submultiplicative norm $\sum_m8^m|[t^m]F|$. For $\delta$ small enough \eqref{eq:CB} gives
+\[
+ \sum_{a=5}^M8^a\frac{|C_a|}{a!}
+ \le n^{-2}\sum_{a\ge5}a^2(8C)^a\delta^{\ceil{a/2-1}-2}=O(n^{-2}).
+\]
+Thus by the exponential series, with $g(t)=\e^{-3t^2/2}$, in this norm
+\[
+ F_M(t)=g(t)\left(1+u(2t^2+8t^3-17t^4)\right)+O(u^2).
+\]
+In particular its norm is bounded. For $m\le M$ Taylor's theorem gives
+$U_m^3=1+\tfrac32m(m-1)u+O(2^m(1+m)^4u^2)$.
+Indeed on $[0,u]$ the product $\prod_{i<m}(1-ix)^{-3}$ is at most $2^m$ for small $\delta$, and its first two logarithmic derivatives are $O(m^2)$ and $O(m^3)$. By \eqref{eq:dec}, $[t^m]F_M=W_m/m!$ through $M$. The norm bound permits summation of the Taylor error and extension of the two main sums to infinity at exponentially small cost. Hence \eqref{eq:W} gives
+\begin{align*}
+ \frac{\calC(P_0)}{p^4}
+ &=F_M(1)+\frac{3u}{2}F_M''(1)+O(u^2)\\
+ &=g(1)\left(1+u\left[2+8-17+\frac{3g''(1)}{2g(1)}\right]+O(u^2)\right)
+ =\e^{-3/2}(1+2u+O(u^2)).
+\end{align*}
+Combining \eqref{eq:start} and \eqref{eq:one} proves \cref{th:main}.\hfill$\square$
+
+\section*{Status}
+This is an AI-generated proof draft. The repository includes verification notes, another derivation of the local term using Fourier relations and integer lattices, and computations of higher corrections. Human peer review and formal verification remain outstanding.
+
+\begin{thebibliography}{9}
+\bibitem{BK} C. Bowtell and P. Keevash.
+\emph{The $n$-queens problem}. \arxiv{2109.08083}.
+\bibitem{EMM} S. Eberhard, F. Manners and R. Mrazović.
+\emph{Additive triples of bijections, or the toroidal semiqueens problem}. \arxiv{1510.05987}.
+\bibitem{Green} B. Green.
+\emph{100 open problems}, Problem 97 and comments, pp.\ 45--46.
+\href{https://people.maths.ox.ac.uk/greenbj/papers/open-problems.pdf}{Author's PDF}.
+\end{thebibliography}
+\end{document}

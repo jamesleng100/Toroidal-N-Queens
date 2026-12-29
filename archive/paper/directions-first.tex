@@ -1,0 +1,101 @@
+\section{The first correction for transversal designs}\label{sec:dcorrection}
+
+There is a simple geometric statistic that governs the next term for an arbitrary number of directions. In a $TD(k,n)$ with $k\ge3$, call two distinct cells adjacent if they agree in a column. Call an unordered set of four distinct cells a proper clique if every pair is adjacent and no three agree in any one column. Equivalently the six common-column names give a proper edge coloring of the complete graph on these four cells. Let $R_4$ be the number of such sets. For $k=3$ these are the intercalates of the Latin square.
+
+\begin{theorem}\label{th:dnext}
+In the transversal-design case of \cref{th:td}, assuming compatibility of the global products, one has
+\begin{equation}\label{eq:dnext}
+ T_L=\e^{-c_k}|\cH|\frac{(n!)^{k-1}}{n^{(k-2)n}}
+ \left(1+\frac{(k-1)(k-2)}{6n}+\frac{R_4}{n^4}+O_k(n^{-2})\right).
+\end{equation}
+Here $R_4=O_k(n^3)$. More generally, through relative order $n^{-q}$ for any fixed positive integer $q$, only nonattack probabilities on at most $3q+1$ independent cells are needed after the phase count.
+\end{theorem}
+
+\subsection{Connected patterns with many columns}
+Write $I_m$ for the indicator that $m$ rows of labels have no repeats in any column, $\mu=\nu-\nu_0$, $H_m=\int I_m\,\diff\nu^{\otimes m}$ and $W_m=n^m\int I_m\,\diff\mu^{\otimes m}$. Set $W_0=H_0=1$ and $u=1/n$. With $U_m=n^m/(n)_m$, the sparse coefficients of \eqref{eq:bmd} are given by
+\begin{align}
+ b_m&=\frac{U_m^{k-1}W_m}{m!},&
+ W_m&=u^{-m}\sum_{j=0}^m(-1)^{m-j}\binom mj
+       H_j\prod_{i=j}^{m-1}(1-iu)^k.\label{eq:dw}
+\end{align}
+Indeed choose $m$ marked positions for the signed measure in the interpolation and fill the other $n-m$ positions independently. Conditional on the marked labels, the normalized probability of filling them is $I_m U_m^k$. Expanding the signed measures then gives the formula for $W_m$.
+
+Define $C_m$ by $\sum C_m t^m/m!=\log(\sum W_m t^m/m!)$ as formal series, including zero constant term on the left. By inclusion-exclusion on coincidences, $C_m$ is a sum over connected systems of $k$ partitions of $[m]$, of the integral of their equality conditions against $n^m\mu^{\otimes m}$ multiplied by
+\[
+ \prod_{i=1}^k\prod_{B\in\pi_i}(-1)^{|B|-1}(|B|-1)! .
+\]
+To see this, injectivity in each column is the sum of signs over permutations preserving each label fiber. Group by cycle partition. All weights and integrals factor across components of the graph joining every block by a clique. Exponentiation of the connected series then gives the original labelled series, a standard connected expansion as in \cite{HP}.
+
+\begin{lemma}\label{lem:dconnected}
+On any such design,
+\[
+ C_1=0,\qquad |C_m|\le2^m(m!)^k n^{-\ceil{(m-1)/3}}\quad(m\ge3).
+\]
+\end{lemma}
+\begin{proof}
+The mass of $\mu$ is zero. In a nonzero term every vertex belongs to nonsingleton blocks in at least three columns by pair independence. In any linear order of the vertices let $S$ sum the number of columns with an earlier neighbor at each vertex, capping each count at two. The probability of all the equalities is at most $n^{-S}$ for each of the $2^m$ product laws obtained by expanding $\mu^{\otimes m}$. Expose the rows in order, imposing up to two prescribed labels at a time.
+
+If the graph has no cut vertex, order it with both earlier and later neighbors at every internal vertex. Such an order with any prescribed endpoints is obtained by starting along a path between them. Every remaining component must have at least two distinct attachments to the ordered set. Insert the interior of a path between two attachments in the order between those vertices, and repeat. In the order and its reverse each internal vertex contributes at least three in total, since both sides have a neighbor and three columns occur. The endpoints contribute two each. The better order gives $S\ge\ceil{(3m-2)/2}\ge m+\ceil{(m-1)/3}$.
+
+Otherwise split at cut vertices into pieces without cut vertices, counting a bridge as a two-vertex piece. The incidence graph between pieces and shared cut vertices is a tree, by recursive splitting. Let $l$ be its number of leaves, which are pieces. Root at a leaf, and order the pieces away from that root. In each nonroot piece put the parent cut vertex first and some child cut vertex last if there is one, a private vertex last otherwise. In the root put a private vertex first and its unique cut vertex last. In each piece take the order just described with these endpoints. Concatenate, skipping the repeated parent vertex at every step. A cut vertex has neighbors both before and after it. Only the $l$ private endpoints in leaves need lack one of these. Using this order and its reverse gives $\max S\ge(3m-l)/2$.
+
+A second order starts at any cut vertex as root, and in every piece goes from the parent cut vertex to any other vertex, again skipping repeated parent vertices. Every vertex after the first has an earlier neighbor. The last vertex of each leaf piece sees all its neighbors earlier, hence contributes two. Therefore $\max S\ge m-1+l$. Combining the two bounds yields $\max S\ge m+\ceil{(m-1)/3}$, as desired. Summing the absolute weights costs at most $(m!)^k$ by the cycle representation.
+\end{proof}
+
+Let $D=t\,\diff/\diff t$ and define polynomials $V_j$ by
+\[
+ V_j(m)=[z^j]\prod_{i=0}^{m-1}(1-iz)^{1-k}.
+\]
+They have degree at most $2j$, as is seen by taking logarithms and using the power sums. Uniformly on $|t|\le1$,
+\begin{equation}\label{eq:dsers}
+ \sum_{m\le\delta n} b_m t^m
+   =\sum_{j=0}^q u^j V_j(D)
+       \exp\left(\sum_{a=2}^{3q+1} C_a\frac{t^a}{a!}\right)
+            +O_{k,q}(n^{-q-1}).
+\end{equation}
+Indeed discard $m>L=\ceil{A\log n}$ by \eqref{eq:sparsed} with $A$ sufficiently large. In the norm $\sum |f_j|2^j$ for series in $t$, the connected series through $L$ is bounded, and its terms from $3q+2$ to $L$ cost $O_{k,q}(n^{-q-1})$. Use \cref{lem:dconnected}, comparing its majorants three terms apart with ratio at most $4^3 L^{3(k-1)}/n$, and $C_2=O_k(1)$ below. Exponentiation preserves the order of this error and gives $W_m/m!$ through $m=L$ before truncating the connected series. Multiplication of the coefficients by any fixed polynomial in $m$ followed by summation at $|t|\le1$ is bounded in that norm. The error in Taylor expansion of $U_m^{k-1}$ through order $q$ is $O_{k,q}(u^{q+1}(1+m)^{2q+2})$ for $m\le L$ by Cauchy's estimate at radius $1/(4(1+m)^2)$, on which the product is bounded by taking logarithms. Finally the sum beyond $L$ in the displayed expression costs $O_{k,q}(2^{-L/2})$ by the same norm. This proves \eqref{eq:dsers} and the finite-size assertion.
+
+\subsection{The four-point calculation}
+
+A cross, the union of all the lines through a cell, has size $kn-(k-1)$. Two nonadjacent centers have crosses meeting in $k(k-1)$ cells, one for each ordered choice of distinct lines. Repeated intersections would be centers. Thus
+\begin{align*}
+ H_2&=(1-u)(1-(k-1)u),\\
+ H_3&=H_2\big(1-2ku+(k-1)(k+2)u^2\big).
+\end{align*}
+For $H_4$ count triple intersections of the crosses of three pairwise nonadjacent distinct centers. Fix a common point $o$ and three different columns $i,j,h$ through it, respectively leading to $a,b,c$. Each of $a,b,c$ must be different from $o$. There are $n-1$ choices for $a$ and $n-k+1$ for $b$ since $k-2$ lines through $a$ intersect the $j$-line at forbidden points different from $o$. For $c$ there are $n-2k+3$ choices before restoring double exclusions, since $a$ and $b$ each rule out $k-2$ points on the $h$-line.
+
+In an overlap the two forbidding lines from $a,b$ have different classes as the centers are nonadjacent. The number of possible ordered class pairs is
+$M=(k-2)^2-(k-3)$.
+For each $a$ and each such pair, first obtain $c$ from $a$ and then $b$ from $c$, by intersecting the indicated lines. These cells are distinct and different from $o$ by pair uniqueness. Each is on its prescribed line through $o$. They give a valid overlap unless $a,b$ are adjacent. In that exception all six pairs of the four cells are adjacent, no three in the same line since in particular the two forbidding lines are distinct. Conversely every ordered proper clique occurs exactly once among these exceptions. This shows $24R_4\le n^2(k)_3(n-1)M$. Put $R=24R_4/((k)_3 n^3)$ where $(k)_3=k(k-1)(k-2)$. Inclusion-exclusion on the three crosses now gives
+\begin{align*}
+ H_4={}&H_3(1-3ku+3(k-1)(k+1)u^2)\\
+       &-(k)_3 u^3\big((1-u)(1-(k-1)u)(1-(2k-3)u)
+                    +u^2(M(1-u)-R)\big).
+\end{align*}
+Here the count of triple intersections is summed over $n^2(k)_3$ choices of $o,i,j,h$, and the entire fourth-placement count is divided by $n^8$.
+
+Substituting into \eqref{eq:dw}, with $C_2=W_2$, $C_3=W_3$ and $C_4=W_4-3W_2^2$, gives, for $r_k=\binom{k-1}2$,
+\begin{align*}
+ C_2&=-r_k+\tbinom k3 u+O_k(u^2),\\
+ C_3&=\tfrac14(k-1)(k-2)(3k^2-5k+4)u+O_k(u^2),\\
+ C_4&=(k)_3(R-3(k-1)(k-2))u+O_k(u^2).
+\end{align*}
+With $V_1(D)=(k-1)D(D-1)/2$, formula \eqref{eq:dsers} at $q=1,t=1$, divided by $\e^{-r_k/2}$, becomes
+\[
+ 1+u\frac{(k-1)(k-2)(kR+4)}{24}+O_k(u^2).
+\]
+The coefficient localization \eqref{eq:locd} therefore proves \cref{th:dnext}.\hfill$\square$
+
+\subsection{Arithmetic test for the cyclic correction}
+
+For the cyclic direction systems of \cref{th:dir}, fix $u_i=(-b_i,a_i)$ spanning the kernel of each $L_i$. Properly color the six edges of the complete graph on $0,1,2,3$ by the $k$ columns, allowing repetitions on opposite edges only. Write $L_{ij},u_{ij}$ for the form and kernel vector of the color on edge $ij$. In $\Z/n\Z$ define
+\[
+ \Delta=
+ L_{23}(u_{02})\frac{L_{12}(u_{01})}{L_{12}(u_{02})}
+   - L_{23}(u_{03})\frac{L_{13}(u_{01})}{L_{13}(u_{03})}.
+\]
+All denominators are units by the incident colors being different. Then
+\begin{equation}\label{eq:R4arith}
+ R_4=\frac{n^2}{24}\sum_{\rm colorings}\big(\gcd(n,\Delta)-1\big).
+\end{equation}
+Indeed after translating point zero to the origin let the first point be $a u_{01}$ with $a\ne0$. The next two must be the two fractions in the display times $a u_{02},a u_{03}$ respectively. This gives distinct nonzero points since each multiplier is a unit times $a$ and the three kernel lines meet only at zero. The last requirement is $\Delta a=0$. Each actual ordered clique determines its coloring. This proves the formula including its normalization. For fixed integral directions the terms with nonzero rational $\Delta$ give only $O(1/n^2)$ in \eqref{eq:dnext}, since after clearing denominators their gcds are bounded. For directions varying with $n$, large proper divisors can also enter at first order.

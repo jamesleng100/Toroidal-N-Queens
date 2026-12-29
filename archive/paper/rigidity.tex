@@ -1,0 +1,100 @@
+\section{Derivative entropy and exact quadratic phases}\label{sec:rigid}
+
+We verify the hypotheses of \cref{th:loc} for the four-form tensor in \eqref{eq:extraction}. In this section $G$ is any finite abelian group of order $n$ coprime to six. Pairwise invertibility and Cauchy--Schwarz, grouping two factors against the other two, give
+\begin{equation}\label{eq:tensornorm}
+ |X(z)|\le \prod_{i=1}^4 \norm{z_i}.
+\end{equation}
+
+\subsection{Covering the derivatives}
+\begin{lemma}\label[lemma]{lem:entropy}
+For $0<\alpha\le1$ the Euclidean covering number of each $\calD_i$ at radius $\alpha$ has logarithm
+\[
+ O\left(n^{2/3}\alpha^{-2/3}\log(2n/\alpha)\right).
+\]
+This holds for any set of $n^2$ tuples on four alphabets of size $n$ with each pair projection bijective.
+\end{lemma}
+\begin{proof}
+Up to conjugation the derivative in slot $i$ has entries
+\[
+ D(f,g,h)(t)=\sum_{a:L_i(a)=t}f(L_j(a))g(L_k(a))h(L_\ell(a))
+\]
+with $j,k,\ell$ the other three slots and $f,g,h$ in the unit ball. Here $a$ indexes the $n^2$ tuples. Its norm is at most one by \eqref{eq:tensornorm}. If $\alpha<n^{-1/2}$, use the covering number $(1+2/\alpha)^{2n}$ of the unit ball obtained by packing disjoint balls of radius $\alpha/2$.
+
+Otherwise put $m=B n^{2/3}\alpha^{-2/3}$ for a large absolute $B$. Independently retain each nonzero coordinate $f(x)$ with probability $p_x=\min(1,m|f(x)|^2)$ and replace it on retention by $f(x)/p_x$, using zero elsewhere. Perform the same sampling independently for $g,h$. Then $\E f'=f$, $\E|f'(x)|^2\le |f(x)|^2+1/m$, $\E\norm{f'}^2\le1+n/m$ and the expected support size is at most $m$.
+
+For each fixed output entry, distinct summands use disjoint samples by pairwise invertibility. Expanding variances and summing over entries gives
+\[
+ \E\norm{D(f',g',h')-D(f,g,h)}^2
+ \le 3/m+3n/m^2+n^2/m^3.
+\]
+For example the term with $1/m$ from $f$ only uses $\sum_a|g(L_k(a))h(L_\ell(a))|^2\le1$. The terms with two factors of $1/m$ use that a single label occurs $n$ times. The displayed bound is at most $\alpha^2/100$ for $B$ large as $\alpha\ge n^{-1/2}$. By Markov's inequality there exists a realization of error at most $\alpha/3$ with all three support sizes at most $20m$ and norms at most $R_0=\sqrt{20(1+n/m)}$.
+
+Discretize the three inputs inside each such support ball with mesh $\alpha/(10R_0^2)$. Telescoping using \eqref{eq:tensornorm} bounds the additional error by $3\alpha/10$. There are at most $(n+1)^{20m+1}$ supports per input and at most $(1+20R_0^3/\alpha)^{40m}$ mesh points per support. This gives the asserted estimate, including conjugates and phase rotations since the inputs are closed under these operations.
+\end{proof}
+
+\subsection{Integrating the directional equations}
+Write $\widehat G$ for the unitary characters of $G$. In this section we write the character group multiplicatively. For $B\in\calB(G)$ put $q_B(x)=B(x,x/2)$. Unique halving gives $B(x,y/2)=B(x/2,y)$ by squaring $B(x/2,y/2)$. Hence
+\begin{equation}\label{eq:polar}
+ q_B(x+y)=q_B(x)q_B(y)B(x,y),\qquad q_B(2x)=q_B(x)^4 .
+\end{equation}
+Call $q_B\chi$ a normalized quadratic phase for $\chi\in\widehat G$. If $B$ is nontrivial, then
+\begin{equation}\label{eq:gap}
+ |\E_x q_B(x)\chi(x)|^2
+ \le \Prob_h[B(h,\cdot)=1]\le 1/5 .
+\end{equation}
+Indeed the square is the average over $h$ of the means of the multiplicative differences, and character orthogonality applies to \eqref{eq:polar}. The kernel of a nontrivial homomorphism has index at least five here. For $B=1$ a nontrivial character has mean zero. These facts apply also on $G^a$.
+
+For $|V|=1$ on $G$, let $\Delta_h V(x)=V(x+h)\overline{V(x)}$. The following elementary stability statement is useful because the error is uniform in the increments.
+\begin{lemma}\label[lemma]{lem:derivatives}
+If $\|\Delta_a\Delta_b\Delta_c V-1\|_{L^2}\le \lambda$ for all $a,b,c$ with $0\le\lambda\le1/10$, there are $B\in\calB(G)$, $\chi\in\widehat G$ and a constant $|s|=1$ such that $\|V-sq_B\chi\|_{L^2}\le\lambda$.
+\end{lemma}
+\begin{proof}
+For $|f|=1$, with $\widehat f(\chi)=\E_x f(x)\overline{\chi(x)}$, Fourier orthogonality gives
+\[
+ \E_{x,b,c}\Delta_b\Delta_c f(x)
+   =\E_b|\E_x\Delta_b f(x)|^2=\sum_\chi|\widehat f(\chi)|^4 .
+\]
+For $f=\Delta_a V$ this is at least $1-\lambda^2/2$. By Parseval some character $\omega(a)$ has $|\widehat f(\omega(a))|^2\ge1-\lambda^2/2$, so $f$ is within $\lambda$ in $L^2$ of a scalar phase times $\omega(a)$. The identity
+\[
+ \Delta_{a+b}V(x)=\Delta_a V(x+b)\Delta_b V(x)
+\]
+puts scalar multiples of $\omega(a+b)$ and $\omega(a)\omega(b)$ at distance at most $3\lambda<\sqrt2$. They have equal frequencies by orthogonality. Thus $B(a,b)=\omega(a)(b)$ is a bicharacter. Taking one further difference shows $\|\Delta_b\Delta_a V-B(a,b)\|_{L^2}\le2\lambda$. Commutation gives $|B(a,b)-B(b,a)|\le4\lambda$ for every $a,b$. For fixed $a$ the ratio is a character in $b$, so this bound, strictly less than $\sqrt2$, forces symmetry. By \eqref{eq:polar} the squared modulus of the mean of $\Delta_a(V/q_B)$ is at least $1-\lambda^2/2$ for every $a$. Applying the fourth moment identity once more proves the lemma.
+\end{proof}
+
+
+\subsection{The list of compatible phases}
+Let $\calH$ consist of the tuples
+\begin{align}
+ h_i(x)&=n^{-1/2}\phi_i(x),\qquad \phi_i=q_{B_i}\chi_i,\label{eq:hs}\\
+ (B_1,B_2,B_3,B_4)&=(B^{-2},B^{-2},B,B),\notag\\
+ (\chi_1,\chi_2,\chi_3,\chi_4)&=((\chi\psi)^{-1},\chi^{-1}\psi,\chi,\psi),\notag
+\end{align}
+with $B\in\calB(G)$ and $\chi,\psi\in\widehat G$. Then $\prod_i\phi_i(L_i)=1$ identically by \eqref{eq:polar}. Hence $X(h)=1$, and inserting one or two perpendicular vectors gives zero. Indeed the substituted entries divided by $h_i$ have mean zero, and two labels are independent. Distinct tuples differ in some slot by a nontrivial normalized quadratic phase. By \eqref{eq:gap} their inner product in that slot has modulus at most $1/\sqrt5$. This gives disjoint angular neighborhoods of small fixed radius, since the distance from a unit vector $u_i$ to a phase rotation of $h_i$ is at most $\sqrt{2(1-|\ang{u_i}{h_i}|^2)}$.
+
+\begin{proposition}\label[proposition]{prop:rigid}
+If the $u_i$ are unit vectors, $1-|X(u)|\le\kappa$ and $M(u)\le\kappa$ for sufficiently small $\kappa>0$, then some $h\in\calH$ satisfies $d_h(u)\le100\sqrt\kappa$.
+\end{proposition}
+\begin{proof}
+Let $f_i=\sqrt n\,u_i$ and write $V_i$ for their phases, assigning arbitrary unit phases at zeros. Thus $\sum_i\|f_i-V_i\|_{L^2}^2\le\kappa$. By pair independence the products $f_1(L_1)f_2(L_2)$ and $\overline{f_3(L_3)f_4(L_4)}$ both have $L^2$ norm one on $G^2$. Their inner product is $X(u)$. After multiplying the second by some $|\theta|=1$ the distance is at most $\sqrt{2\kappa}$. Replacing the $f_i$ by $V_i$ costs at most $2\sqrt\kappa$ in total by telescoping within the two pairs. Thus
+\[
+ \left\|\prod_i V_i(L_i)-\theta\right\|_{L^2(G^2)}\le4\sqrt\kappa .
+\]
+A multiplicative difference of unimodular functions increases their $L^2$ distance by at most a factor of two. For fixed $i$, difference once along each of the three kernels $\ker L_j$, $j\ne i$. These differences annihilate the other factors. Their increments under $L_i$ can be prescribed independently and arbitrarily, by pair invertibility. Hence
+$\|\Delta_a\Delta_b\Delta_c V_i-1\|_{L^2}\le32\sqrt\kappa$ for every $a,b,c$. By \cref{lem:derivatives}, $V_i$ is within $32\sqrt\kappa$ of $s_iq_{B_i}\chi_i$, with $|s_i|=1$.
+
+The product of these four normalized quadratic phases pulled back along $L$ is a normalized quadratic phase on $G^2$. It is within $132\sqrt\kappa$ in $L^2$ of a constant of modulus one. By \eqref{eq:gap} it must be identically one, since the modulus of its mean exceeds $1/\sqrt5$ for small enough $\kappa$. Its polarization evaluated on $(x,0),(0,y)$ gives $B_3(x,y)B_4(x,y)^{-1}=1$. Evaluating on pairs on each axis then gives $B_1=B_2=B_3^{-2}$. Restricting the remaining character to each axis gives the relations among the $\chi_i$ in \eqref{eq:hs}. Finally $d_h(u)^2\le\sum_i\|u_i-s_i h_i\|^2\le(1+64)^2\kappa$.
+\end{proof}
+
+For $G=\bigoplus_{i=1}^s\Z/d_i\Z$ with all $d_i>1$, the values of $B$ on generator pairs with $i\le j$ are independent choices of roots of unity of order dividing $\gcd(d_i,d_j)$. Multiplicativity and symmetry give the unique extension in each case. As $s\le\log_5 n$, we have
+\begin{equation}\label{eq:mult}
+ |\calH|=n^2|\calB(G)|=n^2\prod_{i\le j}\gcd(d_i,d_j)
+       \le\exp(O((\log n)^3)).
+\end{equation}
+In the cyclic case this gives $n^3$. Here $q_B(x)$ ranges over $e_n(tx^2)$ for $t\in\Z/n\Z$.
+
+The product of $\chi(x)$ over $x\in G$ equals one by pairing $x$ with $-x$. For $P=\prod_x q_B(x)$, doubling permutes $G$, so \eqref{eq:polar} gives $P=P^4$. Also $P^n=1$, hence $P=1$ as $3\nmid n$. Consequently the substitution $z_i(x)\mapsto\phi_i(x)z_i(x)$ preserves the squarefree coefficient of every polynomial. It leaves $X$ unchanged and takes $A_h$ to $A_0$ for the all-constant tuple $h_0$. Each $\calC(P_h)$ is therefore the same. By \cref{lem:entropy,prop:rigid,th:loc} and \eqref{eq:extraction}, for all sufficiently small fixed $\delta>0$ and some $b>0$,
+\begin{equation}\label{eq:reduction}
+ \frac{R(G)}{n^2|\calB(G)|}=\frac{\calC(P_0)}{p^4}+O(\e^{-bn}).
+\end{equation}
+Here $p\ge\e^{-n}$ and $P_0$ denotes the polynomial for $h_0$, with the truncation $\lfloor\delta n\rfloor$. The exponential error holds uniformly in $G$.
+
