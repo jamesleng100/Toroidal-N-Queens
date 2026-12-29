@@ -1,0 +1,65 @@
+\subsection{Relations between the local coefficients and partial counts}
+Let $I_m$ indicate that the $m$ entries in each column are distinct. Write $u=1/n$ and define
+\[
+ H_m=\int I_m\,\diff\nu^{\otimes m},\qquad
+ W_m=n^m\int I_m\,\diff\mu^{\otimes m},\qquad H_0=W_0=1 .
+\]
+Thus $n^{2m}H_m$ is the number of ordered placements of $m$ nonattacking queens. It is useful to keep the signed integral $W_m$ separate from the finite population factors $U_m$. For $0\le m\le n$,
+\begin{equation}\label{eq:W}
+ b_m=\frac{U_m^3 W_m}{m!},\qquad
+ W_m=u^{-m}\sum_{j=0}^m(-1)^{m-j}\binom mj
+       H_j\prod_{i=j}^{m-1}(1-iu)^4 .
+\end{equation}
+Indeed, mark $m$ positions in the interpolation defining $b_m$ and use $\mu$ there. Averaging the remaining positions with $\nu_0$ gives $U_m$ per column times injectivity on the marked positions. The first identity follows by multiplying by $\binom nm$. Next expand $\mu=\nu-\nu_0$ on the $m$ positions. If just $j$ positions use $\nu$, the probability of injectivity is $H_j(U_j/U_m)^4$, as required.
+
+Define the $C_m$ as formal coefficients
+\[
+ \log\left(\sum_{m\ge0}\frac{W_m}{m!}t^m\right)
+   =\sum_{m\ge1}\frac{C_m}{m!}t^m .
+\]
+Here $W_m=0$ if $m>n$. For four partitions $\pi_1,\ldots,\pi_4$ of the rows $[m]$, write $\one_\pi$ for the test of equality within each block of each respective column, and put
+\[
+ w(\pi)=\prod_{i=1}^4\prod_{B\in\pi_i}(-1)^{|B|-1}(|B|-1)! .
+\]
+Then $I_m=\sum_\pi w(\pi)\one_\pi$, by summing the signs of permutations preserving each column's fibers, grouped by cycle partition. Call $\pi$ connected if joining all rows of each block gives a connected graph. We have
+\begin{equation}\label{eq:connected}
+ C_m=\sum_{\pi\text{ connected}}w(\pi)n^m\int\one_\pi\,\diff\mu^{\otimes m}.
+\end{equation}
+In fact both weights and integrals multiply on connected components. Exponentiating the series on the right with coefficients divided by $m!$ gives all decompositions into components on labelled rows, exactly the series for $W_m$.
+
+\subsection{A graph from one nonzero Fourier assignment}
+\begin{lemma}\label[lemma]{lem:connected}
+We have $C_1=0$, $C_2=-3+4u-u^2$ and
+\begin{equation}\label{eq:Cbound}
+ |C_m|\le(m!)^4 n^{-\ceil{m/2-1}}\qquad(m\ge3).
+\end{equation}
+\end{lemma}
+\begin{proof}
+The mass of $\mu$ is zero. A second point must avoid four lines through the first, meeting only there, so $H_2=(1-u)(1-3u)$. Now \eqref{eq:W} gives $C_2=W_2$ as stated.
+
+Fix a connected pattern $\pi$. For block $B$ in column $j$, the indicator that its coordinates are equal has the Fourier expansion
+\[
+ n^{1-|B|}\sum_{\substack{\alpha_i\in\widehat G,\ i\in B\\ \sum_{i\in B}\alpha_i=0}}
+ \ \prod_{i\in B}\alpha_i(x_{ij}),
+\]
+where $\widehat G$ is written additively. Each row law has transform
+\[
+ \widehat\mu(\alpha_1,\ldots,\alpha_4)
+ =\one_{\alpha_1+\alpha_3+\alpha_4=\alpha_2+\alpha_3-\alpha_4=0}
+   -\one_{\alpha_1=\cdots=\alpha_4=0}.
+\]
+Consequently $0\le\int\one_\pi\,\diff\mu^{\otimes m}\le\int\one_\pi\,\diff\nu^{\otimes m}$, since all Fourier contributions are nonnegative and the latter integral also admits zero rows. When the former integral is positive, choose one of its frequency assignments. In every row at least three frequencies are nonzero by pairwise invertibility. In every block the nonzero frequencies sum to zero, so there are zero or at least two of them.
+
+Form a graph on the rows by joining two in the same block when both frequencies there are nonzero. Every vertex has a neighbor. No component has a cut vertex. Indeed, suppose removing $v$ splits its component into two or more parts. For any part $D$, sum the two row relations over $D$. The full blocks of nonzero frequencies cancel. Every other contribution is minus the frequency at $v$ in a block incident with $D$, with its column's direction vector as multiplier. The nonzero support of each such block away from $v$ meets only one part, since all of its nonzero rows form a clique. Thus the frequencies at $v$ belonging to each part form a nonempty relation among the four directions. Each part requires at least three distinct directions. This is impossible with only four in total.
+
+For a component of size $s\ge3$, choose a linear order with every internal vertex having both an earlier and a later neighbor. For completeness, start on any cycle, ordered along a path obtained by deleting one edge. Each remaining connected piece must attach to at least two distinct vertices of the ordered set, since there is no cut vertex. Choose a path between two attachments with all internal vertices in the piece and insert them between the two attachments in path order. Iteration gives the required order. For size two use either order.
+
+Expose independent uniform board points in this order. At a row with $a$ distinct columns shared through nonzero incidences with earlier rows, the cost in probability to meet the equalities is at most $n^{-\min(2,a)}$. For the reverse order let $b$ be the analogous number. At every internal vertex $a,b\ge1$ and $a+b\ge3$, hence
+\[
+ \min(2,a)+\min(2,b)\ge3.
+\]
+At either endpoint the sum is at least two. Thus the better of the two orders costs at least $\lceil(3s-2)/2\rceil$ powers of $1/n$. The argument also applies to a two-vertex component, where this bound is two.
+
+If there are $h$ components, the nonzero incidences cost at least $\sum_s(3s-2)/2=3m/2-h$ powers in total, with the sum taken over components. The original equality pattern is connected, so its remaining equalities include a tree connecting these components. Conditional on their internal nonzero equalities, the components are independent, and each chosen single label in each has uniform law by translating all its points by a common element of $G^2$. Peeling the leaves of the tree therefore costs a further $h-1$ powers. The exponents are integers, giving at least $\lceil3m/2-1\rceil$ in all. This controls the integral with $\nu$, and hence with $\mu$. Finally $\sum_\pi |w(\pi)|=(m!)^4$ by counting four permutations by their cycles. Inserting the factor $n^m$ proves \eqref{eq:Cbound}.\end{proof}
+
+

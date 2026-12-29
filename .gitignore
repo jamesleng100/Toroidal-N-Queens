@@ -1,0 +1,10 @@
+.workbench/
+__pycache__/
+*.py[cod]
+*.o
+paper/*.aux
+paper/*.out
+paper/*.log
+paper/*.build
+paper/short.pdf
+

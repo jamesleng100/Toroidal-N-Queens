@@ -1,0 +1,44 @@
+\subsection{A spanning-tree bound}\label{sub:tree}
+There is in fact a bound with a smaller exponential rate. Put $\rho=2\e^{-1/16}<1.88$.
+\begin{proposition}\label[proposition]{prop:tree}
+For a nonzero term $u^i h_A$ of $C_m$ with $m\ge2$ one has $|A|\le\rho^i$. For $i=5,6$ respectively we have the additional bounds $|A|\le16,24$. The exponential bound also holds for the coefficients obtained by exponentiating and applying \eqref{eq:series}. Consequently the divisors in \eqref{eq:lambdad} may be restricted to $d\le\min(M_j,\rho^j)$.
+\end{proposition}
+\begin{proof}
+As in the proof of \eqref{eq:contract}, reduce a system to full rank up to translation. For several components identify one chosen root in each to a common root. This preserves the nonzero Smith factors, since taking differences to each original root as variables removes only the translation variables. We have reduced to $k+1$ points at rank $2k$ with $k\le i+1$, and the original odd index divides the resulting odd index. Choose a basis of comparisons and interchange the direction classes if necessary so the number $d$ of diagonal rows is at most $k$. The axis rows of each color form a forest, since a cycle would give a dependency.
+
+Delete the two columns of the root. In the determinant expansion on diagonal rows, let $r$ be the smaller of the numbers of diagonal rows required to fill the two axis classes, so $0\le r\le d/2$. For a nonzero summand the selected $r$ edges must extend the corresponding axis forest to a spanning tree. This follows since a cycle in either axis gives determinant zero. Contract that forest. The number of choices is at most the number $\tau$ of spanning trees in a multigraph with $s=r+1$ vertices and at most $d$ nonloop edges. Each choice fixes the entire summand. Thus $|A|\le\tau\le\binom dr$. We may delete loops and add edges to reach $d$ for an upper bound when $r>0$. For $r=0$ the bound is one.
+
+We recall two elementary tree estimates. For the multigraph with $d$ edges write $D$ for the degree matrix with entries $D_v$, $J$ for the adjacency matrix and $C=D^{-1/2}JD^{-1/2}$. A principal cofactor of $D-J$ is $\tau$ by writing it as the product of an incidence matrix with its transpose and expanding by Cauchy--Binet. Indeed the contributing minors are exactly the trees, each of absolute value one by leaf removal. Thus the product of its nonzero eigenvalues is $s\tau$ by summing the cofactors. For $\id-C$ the corresponding product is $2d\tau/\prod_vD_v$ by the same calculation. In particular,
+\[
+ \tau\le \frac1s\left(\frac{2d}{s-1}\right)^{s-1}.
+\]
+
+
+For $d\le6$ the bound gives at most 16 and for $d=7$ at most 25. The latter can exceed 24 only for $s=4$. Then $\operatorname{tr}((D-J)^2)\ge 50+18=68$ since the degrees sum to 14 and the six edge multiplicities sum to seven. If $\tau=25$ the three positive Laplacian eigenvalues would have product $100$ and sum of pairwise products at most $(14^2-68)/2=64$, contrary to $3\cdot100^{2/3}>64$. This proves the assertions at $i=5,6$.
+
+For an exponential improvement suppose $r\ge5$. Put $b=2d/s$ and $t_v=D_v/b$. The eigenvalues of $C$ are in $[-1,1]$ by similarity to a stochastic matrix, with one eigenvalue one by connectivity. For $-1\le x<1$, integration gives $\log(1-x)\le-x-x^2/2-x^3/3$. Using $\operatorname{tr} C=0$ and $\operatorname{tr} C^3\ge0$ in the product formula for $\id-C$ gives
+\[
+ \log\tau\le\sum_v\log D_v-\log(2d)+\frac{11}{6}-\tfrac12\operatorname{tr} C^2.
+\]
+Counting edges with multiplicity, and using $xy\ge x+y-1-((x-1)^2+(y-1)^2)/2$ at $x=1/t_v$, $y=1/t_w$, we have
+\[
+ \operatorname{tr} C^2\ge\frac{2}{b^2}\sum_{vw\ {\rm edge}}\frac1{t_v t_w}
+ \ge \frac{s}{b}-\frac1b\sum_v\frac{(t_v-1)^2}{t_v}.
+\]
+The first inequality uses $J_{vw}^2\ge J_{vw}$. Also
+\[
+ t-1-\log t\ge\frac{(t-1)^2}{2\max(1,t)}
+ \qquad(t>0)
+\]
+by integration. Since $b\ge1$ and $bt_v\ge1$, the error sum is absorbed by the logarithms of the degrees, using $\sum t_v=s$. Thus
+\[
+ \tau\le\frac{\e^{11/6}}s\,b^r\exp(-s^2/(4d))
+ \le\frac{\e^{11/6}}{2s}
+        (2d/r)^r\exp(-r^2/(4d)).
+\]
+Here $(r/s)^r\le1/2$. The last two factors together increase for $0<r\le d/2$, since $\log(2d/r)-1-r/(2d)>0$. Their value at $d/2$ is $\rho^d$. As $s\ge6$ gives $\e^{11/6}/(2s)<1/\rho$, this proves $|A|\le\rho^{d-1}\le\rho^i$.
+
+
+Finally for $r\le4$ and $3\le d\le8$ compare $3,6,10,20,35,70$ respectively with $\rho^{d-1}$. For $d\ge8$ use $\binom dr\le\binom d4$ and $(d+1)/(d-3)\le9/5<\rho$. For $d\le2$ the admissible part of the index is one. This concludes the proof for connected coefficients. Products preserve the exponential bound since the orders of the groups in $h_A$ multiply while the ordinary degrees add, proving the remaining assertions.
+\end{proof}
+

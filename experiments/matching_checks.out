@@ -1,0 +1,42 @@
+n=5 k=3 counts (1, 25, 150, 250, 75, 15)
+  first sparse coefficients [Fraction(1, 1), Fraction(0, 1), Fraction(-5, 8), Fraction(5, 9), Fraction(-565, 576)]
+  partial ratios vs predicted correction
+  1.00000/1.00000 1.00000/0.98020 0.93750/0.92312 0.86806/0.83527 0.65104/0.72615
+  rho=0.25 Z/approx=1.003077
+  rho=0.5 Z/approx=1.018442
+  rho=0.75 Z/approx=1.847626
+n=7 k=3 counts (1, 49, 735, 4165, 8869, 6321, 931, 133)
+  first sparse coefficients [Fraction(1, 1), Fraction(0, 1), Fraction(-7, 12), Fraction(14, 45), Fraction(-371, 1600)]
+  partial ratios vs predicted correction
+  1.00000/1.00000 1.00000/0.98985 0.97222/0.96001 0.92556/0.91225 0.86226/0.84937 0.79663/0.77484 0.61600/0.69257
+  rho=0.25 Z/approx=1.002165
+  rho=0.5 Z/approx=1.010584
+  rho=0.75 Z/approx=1.333578
+n=9 k=3 counts (1, 81, 2268, 27972, 160866, 423306, 469800, 188568, 18225, 2025)
+  first sparse coefficients [Fraction(1, 1), Fraction(0, 1), Fraction(-9, 16), Fraction(3, 14), Fraction(-351, 6272)]
+  partial ratios vs predicted correction
+  1.00000/1.00000 1.00000/0.99385 0.98438/0.97561 0.95568/0.94596 0.91601/0.90596 0.86775/0.85700 0.81258/0.80074 0.76102/0.73899 0.66197/0.67364
+  rho=0.25 Z/approx=1.001672
+  rho=0.5 Z/approx=1.008801
+  rho=0.75 Z/approx=1.164475
+n=5 k=4 counts (1, 25, 100, 100, 50, 10)
+  first sparse coefficients [Fraction(1, 1), Fraction(0, 1), Fraction(-35, 16), Fraction(205, 54), Fraction(36445, 6912)]
+  partial ratios vs predicted correction
+  1.00000/1.00000 1.00000/0.94176 0.78125/0.78663 0.72338/0.58275 2.26056/0.38289
+  rho=0.25 Z/approx=1.002035
+  rho=0.5 Z/approx=1.597608
+  rho=0.75 Z/approx=34.784152
+n=7 k=4 counts (1, 49, 588, 2156, 2450, 882, 196, 28)
+  first sparse coefficients [Fraction(1, 1), Fraction(0, 1), Fraction(-35, 18), Fraction(7126, 3375), Fraction(-49483, 288000)]
+  partial ratios vs predicted correction
+  1.00000/1.00000 1.00000/0.96985 0.90741/0.88475 0.78255/0.75918 0.68084/0.61275 0.74136/0.46519 3.02721/0.33219
+  rho=0.25 Z/approx=1.001264
+  rho=0.5 Z/approx=1.149940
+  rho=0.75 Z/approx=21.416865
+n=9 k=4 counts (1, 81, 1944, 17496, 62208, 85536, 42768, 7776, 0, 0)
+  first sparse coefficients [Fraction(1, 1), Fraction(0, 1), Fraction(-117, 64), Fraction(3909, 2744), Fraction(2133, 3136)]
+  partial ratios vs predicted correction
+  1.00000/1.00000 1.00000/0.98165 0.94922/0.92860 0.86462/0.84648 0.76855/0.74357 0.68478/0.62942 0.65000/0.51342 0.82727/0.40357 0.00000/0.30569
+  rho=0.25 Z/approx=1.001450
+  rho=0.5 Z/approx=1.076628
+  rho=0.75 Z/approx=1.386511

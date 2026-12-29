@@ -1,0 +1,109 @@
+\section{Connected equalities and a full expansion}\label{sec:expand}
+
+Fix $\delta>0$ sufficiently small for \eqref{eq:reduction} and \cref{lem:sparse} with $K=1$. We evaluate the sum in \eqref{eq:localb} through any fixed order. The key saving comes from the two additive equations in the dual of a single row. The use of connected partitions for permutation counts has a precedent in \cite{HallPaige}.
+
+\input{connected}
+\subsection{Summing through a fixed order}
+Let $D=t\frac{\diff}{\diff t}$. Define polynomials $V_j$ by their values on nonnegative integers,
+\[
+ V_j(m)=[x^j]\prod_{i=0}^{m-1}(1-ix)^{-3}.
+\]
+Indeed $V_j$ has degree at most $2j$, since the coefficient of $x^\ell$ in the logarithm of the product is $(3/\ell)\sum_{i=0}^{m-1}i^\ell$, of degree $\ell+1$ for $\ell\ge1$. In particular $V_0=1$, $V_1(m)=3m(m-1)/2$.
+
+\begin{proposition}\label[proposition]{prop:series}
+For each fixed $q\ge0$, uniformly on $|t|\le1$,
+\begin{equation}\label{eq:series}
+ \sum_{m\le\delta n} b_m t^m
+ =
+ \sum_{j=0}^q u^j V_j(D)
+ \exp\left(\sum_{a=2}^{2q+2} C_a \frac{t^a}{a!}\right)
+ +O_q(u^{q+1}).
+\end{equation}
+The implied constant is uniform over all groups under consideration.
+\end{proposition}
+\begin{proof}
+Discard terms with $m>L=\ceil{A_q\log n}$ by \cref{lem:sparse}, for a sufficiently large constant $A_q$, at cost $O_q(u^{q+1})$. For a power series $f=\sum f_m t^m$ use the submultiplicative norm $\|f\|_*=\sum_m|f_m|2^m$. By \cref{lem:connected},
+\[
+ \left\|\sum_{a=2}^L C_a t^a/a!\right\|_*=O_q(1),\qquad
+ \left\|\sum_{a=2q+3}^L C_a t^a/a!\right\|_*=O_q(u^{q+1}).
+\]
+In fact for each parity the ratio of consecutive majorants $2^a(a!)^3 n^{-\ceil{a/2-1}}$ two steps apart is at most $4L^6/n$. Exponentiation preserves the difference bound by submultiplicativity and the exponential series. The exponential cut at $L$ in its exponent has coefficients $W_m/m!$ through $m=L$.
+
+For $m\le L$,
+\[
+ U_m^3=\sum_{j=0}^q u^j V_j(m)+O_q((1+m)^{2q+2}u^{q+1}).
+\]
+Indeed the product defining $V_j$ is bounded by an absolute constant on $|x|=1/(4(1+m)^2)$ by taking logarithms. Use Cauchy's estimate and $u(1+L)^2=o(1)$. Multiplication of coefficients by a fixed polynomial in $m$ and evaluation on $|t|\le1$ are bounded together by a constant times $\|\cdot\|_*$. Hence the preceding errors remain summable. Extending the series with exponent cut at $2q+2$ from degree $L$ to infinity after applying any $V_j(D)$ costs $O_q(2^{-L/2})$, by $(1+m)^{2q}2^{-m}\ll_q 2^{-m/2}$. Choose $A_q$ large enough and use \eqref{eq:W}.
+\end{proof}
+
+
+\subsection{Arithmetic and uniformity over abelian groups}\label{sub:arith}
+Each $H_m$ is a finite sum of probabilities of systems of integral linear equations, by the same partition expansion as in \eqref{eq:connected}. A system of rational rank $r$ and nonzero Smith factors $d_1,\ldots,d_r$ has probability
+\begin{equation}\label{eq:smith}
+ u^r\prod_{i=1}^r|G[d_i]|,\qquad G[d]=\{x\in G:dx=0\}.
+\end{equation}
+Indeed integer unimodular operations are invertible on powers of $G$. In the cyclic case $|G[d]|=\gcd(n,d)$. For $m\ge2$, the rank is at most $2m-2$ by simultaneous translation. Each row has Euclidean norm at most two. The product of the nonzero Smith factors divides every nonzero maximal minor, so it is at most $2^{2m-2}$ by Hadamard's inequality. Through order $q$, \cref{prop:series} therefore uses only $\gcd(n,d)$ with $d\le2^{4q+2}$ on cyclic groups. This bounds the arguments of the gcd functions, without asserting an equally small bound on their common period.
+
+The uniformity in \cref{lem:connected} rules out many potential arithmetic terms even for cyclic groups. For a finite abelian group $A$ of admissible order put $h_A(G)=|\operatorname{Hom}(A,G)|$. For $A$ trivial this is one. Write $w(A)=\max_p\dim_{\mathbb F_p} A[p]$, the number of nontrivial invariant factors. Here $A[p]=\{x:px=0\}$, and $w(0)=0$. By the invariant factor decomposition, $h_A(G)\le n^{w(A)}$. Multiplying $h_A$ and $h_B$ corresponds to taking $A\oplus B$. The number $w$ is subadditive on direct sums.
+
+\begin{lemma}\label[lemma]{lem:hom} For a finite combination with rational or complex coefficients and integer $r$, collect isomorphic $A$ and identical $r$ first. If
+\[
+ \Big|\sum_{r,A} c_{r,A} n^{-r} h_A(G)\Big|\ \ll n^{-b}
+\]
+uniformly on these groups, every nonzero coefficient satisfies $r-w(A)\ge b$.
+
+\end{lemma}
+\begin{proof} First, for the indices in a finite list of distinct pairs $(r,A)$ the functions $n^{-r}h_A(G)$ are linearly independent as functions of $G$. Vary a cyclic component of order $\ell^k$ for some prime $\ell>3$ absent from the list of orders of $A$, fixing the remaining group $G_0$. The factors of $\ell^{-kr}$ separate all $r$ by uniqueness of a Laurent polynomial on infinitely many points. For fixed $r$ take $G_0$ to be the product of cyclic groups of order $p^j$ with independent multiplicities $t_{p,j}=0,1,\ldots$ for each prime and exponent occurring in the list, including intermediate exponents. Then $h_A(G_0)$ is a monomial in the independent quantities $p^{t_{p,j}}$ of exponents
+\[
+ e_{p,j}=\sum_i\min(j,a_{p,i}),
+\]
+where $p^{a_{p,i}}$ are the elementary divisors of $A$ at $p$. The differences $e_{p,j}-e_{p,j-1}$ recover the number of divisors with exponent at least $j$, so the monomials are distinct. Uniqueness on the infinite rectangular grid gives independence.
+
+Fix any prime $p>3$ and append a summand $(\mathbb Z/p)^k$ to an arbitrary fixed $G_0$. Each term changes by the factor $p^{-k(r-\dim A[p])}$. For each exponent smaller than $b$, growth as $k\to\infty$ forces the corresponding group of coefficients, evaluated on $G_0$, to sum to zero. This holds for every $G_0$, so independence proves each coefficient is zero. Take the maximum over primes to finish. \end{proof}
+
+
+Discarding the factors of two and three in each $d_i$ in \eqref{eq:smith} gives a term $u^r h_A(G)$ with $A$ the direct sum of the remaining cyclic groups. By \eqref{eq:W} and the defining logarithm, $C_m$ is a finite Laurent polynomial of this type. Hence for $m\ge2$,
+\begin{equation}\label{eq:filtration}
+ [u^r h_A] C_m\ne0
+ \quad\Longrightarrow\quad r-w(A)\ge \ceil{m/2-1}
+\end{equation}
+by \cref{lem:connected,lem:hom}. Here the bracket means the coefficient after collecting equal pairs. In particular the lowest power allowed by \cref{lem:connected} has a coefficient independent of $G$. Through order $q$ uniformly on all groups one may keep only terms with $r-w(A)\le q$ in the expansion of \eqref{eq:series}. This is finite after removing $\exp(-3t^2/2)$, since all remaining nonzero terms in the exponent have $r-w(A)\ge1$, and this lower bound adds or improves under multiplication.
+
+On cyclic groups $h_A(G)$ is bounded for each fixed $A$. Ordinary powers therefore give
+\begin{equation}\label{eq:Pj}
+ \sum_{m\le\delta n} b_m t^m
+ =\e^{-3t^2/2}\left(1+\sum_{j=1}^{q}P_{j,n}(t)u^j\right)+O_q(u^{q+1})
+\end{equation}
+uniformly for $|t|\le1$. The $P_{j,n}$ have periodic rational coefficients of the specified kind. At order $j$ all nonconstant arithmetic factors in the exponent come from $C_m$ with $m\le2j$ by \eqref{eq:filtration}. The degree in $t$ of $P_{j,n}$ is at most $4j$. Indeed a term of positive order $i$ in the exponent has degree at most $2i+2\le4i$, and $D$ applied to the Gaussian times a polynomial increases the polynomial degree by at most two. Now $\deg V_j\le2j$ gives the claim. In particular $a_j(n)=P_{j,n}(1)$ by \eqref{eq:reduction} and \eqref{eq:localb}.
+
+
+\subsection{A smaller bound on the arithmetic data}
+Let $F_*(a)=\binom{a}{\floor{a/2}}$ for nonnegative integers $a$, and set
+\begin{equation}\label{eq:Mj}
+ M_j=F_*(j+1).
+\end{equation}
+We claim that
+\begin{equation}\label{eq:lambdad}
+ a_j(n)=\sum_{\substack{d\le M_j\\(d,6)=1}}\lambda_{j,d}\one_{d\mid n}
+ \qquad(\lambda_{j,d}\in\Q).
+\end{equation}
+In particular $M_1=2$, $M_2=3$ and $M_3=6$. This already limits any order-three dependence to divisibility by five.
+
+For a system of rational rank $r$, select a basis of its attack equations. The lattice index in its saturation for the full system divides the index for the basis. Suppose the basis consists of $a$ axis differences, involving $x$ or $y$ alone, and $d=r-a$ diagonal differences, involving $x+y$ or $x-y$. In a nonzero $r$-column minor expand each diagonal row into its $x$-part and its signed $y$-part. The number of rows which must contribute the $x$-part is fixed by the number of $x$ columns selected and the axis rows. Thus there are at most $F_*(d)$ nonzero summands. Each is, up to sign, a product of two square minors of incidence matrices and hence has absolute value at most one. Indeed one can expand along any row with at most one nonzero entry, and if each row has two nonzeros their sum in that row is zero. This bounds the lattice index by $F_*(d)$.
+
+Substituting $(x+y,x-y)$ for $(x,y)$ at every point and dividing the transformed diagonal equations by two interchanges the two classes. It preserves the odd part of the index since these operations are invertible over $\Z[1/2]$. Thus the odd part is bounded by $\min(F_*(a),F_*(d))\le F_*(\floor{r/2})$.
+
+There is a useful refinement. For a system on $v$ vertices with $h$ connected components including isolates,
+\begin{equation}\label{eq:contract}
+ \text{odd part of its lattice index}\ \le F_*(r-v+h).
+\end{equation}
+First take a connected system. If $r<2v-2$, there is a nonconstant rational solution. Some edge has distinct endpoints in it. Add a second comparison on that edge, choosing its direction to have determinant $\pm1$ with the original. The added row $f$ is rationally independent of the system. The old saturation quotient embeds into the new one, since any vector of the old rational span lying in the enlarged lattice must have coefficient zero on $f$. Now identify the endpoints. This eliminates two unit pivots, preserving the enlarged index. Explicitly, take the two coordinate differences as variables and eliminate these variables by the two comparisons. The remaining system on the contracted graph has parameters $r-1,v-1$. Repeating until the rank equals twice the number of vertices minus two gives rank $2(r-v+1)$ in terms of the original parameters. The preceding minor estimate proves \eqref{eq:contract} in this case. Multiply over components using $F_*(s)F_*(t)\le F_*(s+t)$ by binomial convolution.
+
+Apply \eqref{eq:contract} directly to \eqref{eq:connected}. Expand the row measures $\mu=\nu-\nu_0$. At each of the $l$ rows using $\nu_0$, take two independent uniform points $P,Q$ and use the two axis labels of $P$ and the two diagonal labels of $Q$. These give precisely four independent uniform labels. Thus the equalities are an attack system on $m+l$ vertices with $h\le l+1$ components, since identifying the split pairs recovers a connected graph. At rank $r$ this gives a term proportional to $u^i h_A$, $i=r-m$, and
+\[
+ |A|\le F_*(r-m-l+h)\le F_*(i+1).
+\]
+In particular nontrivial $A$ requires $i\ge3$.
+
+The bound persists under products after collecting coefficients, since all surviving degrees are nonnegative by \eqref{eq:filtration}. For $i,k\ge3$ one has $F_*(i+1)F_*(k+1)\le F_*(i+k+1)$ except at $(3,3)$. Indeed $F_*(s+2)/F_*(s)=4-2/(\ceil{s/2}+1)$ is nondecreasing. Thus the ratio of right to left is nondecreasing when either index increases by two. By symmetry the base cases besides the exception are $(3,4),(3,5),(4,4)$, giving $60\le70$, $120\le126$ and $100\le126$. At $(3,3)$ each admissible order at most six is at most five, and $25\le35=F_*(7)$. This permits induction in the exponential in \eqref{eq:series}, while the operator terms introduce no new arithmetic. Finally $h_A(\Z/n\Z)$ counts the characters of $A$ of order dividing $n$. Grouping by their exact orders proves \eqref{eq:lambdad}.
+

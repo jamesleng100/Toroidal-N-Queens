@@ -1,0 +1,50 @@
+p 0 skeletons 144 signed coefficients by current ratio {'-2': ['-2', '6', '-104'], '-1/2': ['-2', '6', '-104'], '1': ['-2', '6', '-104']}
+p=0 m=3 weighted attachments=48
+p=0 m=5 weighted attachments=-2880
+p=0 m=7 weighted attachments=1658160
+p=0 m=9 weighted attachments=-1581672960
+p=0 m=11 weighted attachments=3235256640000
+p=0 m=13 weighted attachments=-10889938515456000
+p=0 L13=5508198974909030400 L14=-48634230651342336000
+p 5 skeletons 144 signed coefficients by current ratio {'1': ['-2', '6'], '2': ['-2', '6'], '3': ['-2', '6']}
+p=5 m=3 weighted attachments=48
+p=5 m=5 weighted attachments=-2880
+p=5 m=7 weighted attachments=1658160
+p=5 m=9 weighted attachments=-1651345920
+p=5 m=11 weighted attachments=3513716236800
+p=5 L11=758239574400000 L12=-6644019634560000
+p 7 skeletons 144 signed coefficients by current ratio {'1': ['-2', '6'], '3': ['-2', '6'], '5': ['-2', '6']}
+p=7 m=3 weighted attachments=48
+p=7 m=5 weighted attachments=-2880
+p=7 m=7 weighted attachments=1658160
+p=7 m=9 weighted attachments=-1581672960
+p=7 m=11 weighted attachments=3235256640000
+p=7 L11=757536719385600 L12=-6651789679180800
+p 11 skeletons 144 signed coefficients by current ratio {'1': ['-2', '6'], '5': ['-2', '6'], '9': ['-2', '6']}
+p=11 m=3 weighted attachments=48
+p=11 m=5 weighted attachments=-2880
+p=11 m=7 weighted attachments=1658160
+p=11 m=9 weighted attachments=-1581672960
+p=11 m=11 weighted attachments=3235256640000
+p=11 L11=757415372313600 L12=-6651794788531200
+p 13 skeletons 144 signed coefficients by current ratio {'1': ['-2', '6'], '6': ['-2', '6'], '11': ['-2', '6']}
+p=13 m=3 weighted attachments=48
+p=13 m=5 weighted attachments=-2880
+p=13 m=7 weighted attachments=1658160
+p=13 m=9 weighted attachments=-1581672960
+p=13 m=11 weighted attachments=3235256640000
+p=13 L11=757415372313600 L12=-6651794788531200
+p 17 skeletons 144 signed coefficients by current ratio {'1': ['-2', '6'], '8': ['-2', '6'], '15': ['-2', '6']}
+p=17 m=3 weighted attachments=48
+p=17 m=5 weighted attachments=-2880
+p=17 m=7 weighted attachments=1658160
+p=17 m=9 weighted attachments=-1581672960
+p=17 m=11 weighted attachments=3235256640000
+p=17 L11=757415372313600 L12=-6651794788531200
+p 19 skeletons 144 signed coefficients by current ratio {'1': ['-2', '6'], '9': ['-2', '6'], '17': ['-2', '6']}
+p=19 m=3 weighted attachments=48
+p=19 m=5 weighted attachments=-2880
+p=19 m=7 weighted attachments=1658160
+p=19 m=9 weighted attachments=-1581672960
+p=19 m=11 weighted attachments=3235256640000
+p=19 L11=757415372313600 L12=-6651794788531200

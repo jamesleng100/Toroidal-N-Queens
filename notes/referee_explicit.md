@@ -1,0 +1,21 @@
+# Referee check of the explicit cyclic toroidal estimate
+
+I checked [the explicit proof](explicit_queens.md), [the underlying argument](../paper/elementary.tex), and [the exact checker](../experiments/explicit_queens.py) for cyclic orders coprime to six. I found no gap in the analytic estimates or the connected expansion. This is an independent mathematical and computational review, with no claim of formal verification.
+
+## Contour and rigidity
+
+* Pair invertibility makes the matrices in the derivative estimate permuted convolution matrices even when the increment is a nonunit. A nonzero increment has nonzero double, so the modulated shift and its square both have trace zero. The Gaussian convention gives the factor \(2\theta\) in the log moment. Heat smoothing gives \(\partial_\sigma\Psi=\sigma\Delta\Psi\). Symmetry of the real Hessian cancels the imaginary trace terms in the two complex diagonal blocks. At the threshold the resulting Jacobian exponent divided by \(n\) is below \(0.000124\).
+* The fixed-increment and averaged fourth-moment tests have slack above \(0.0031\) and \(0.0175\), respectively, even at \(q=4/25\). For clarity, choose the scalar on each quadratic phase to make its correlation with \(V_i\) real and nonnegative. Then the two-slot squared error is \(2-2a_i a_j\le(2-2a_i)+(2-2a_j)\), with \(a_i,a_j\) the correlation magnitudes. This justifies the \(2\sqrt2/4\) product error in Section 2.
+* The middle-range loss exceeds \(0.000756\) on the first subinterval and \(0.00259\) on the second. The weighted omitted terms gain at least \(0.000646\) per row using the actual \(\log 20\). For the inner Gaussian the cost per row is below \(0.000501\). On the outer region the logarithmic cost is below \(-0.0838\) before the Jacobian and the \(X\) allowance. The rounded inner margin is \(0.00064-0.000501-0.000125-0.000004=0.000010\). The coefficient normalization gives \(\mathcal C(X^n)/(n^3p^4)=e^{-3/2}S_n\).
+
+## Connected terms and summation
+
+Clique completion preserves both the integral and the comparison span. At a cut vertex the chosen component meets at most two boundary colors. Their independent translation gives the claimed factor \(n^{-d'}\) and the corresponding rational rank increment. Restricting to the rank threshold before fixing labels preserves every full greedy-basis fiber. The fixed offsets then allow the determinant bound for composite orders. The nonzero eigenvalues of the complete comparison Gram matrix are \(3m\) with multiplicity \(2m-2\), giving a base below \(57.123\) in (11).
+
+Freezing the finite coefficient periods along an admissible progression justifies extracting the leading powers from the rank estimate. In the weighted norm the geometric ratio is below \(0.991\), and the tail plus small-row remainder costs less than \(2.58\cdot10^{24}u^3\) before exponentiation. The Taylor bound also covers \(m>M\) because \(3400mu>1\) there. The three quadratic contributions sum to \(325/4+b_5+b_6+69-171/4=215/2+b_5+b_6\). The hand bound follows without the two orbit totals.
+
+## Finite computation
+
+The full Python checker passed, including all rational inequalities. In a separate calculation I kept the four colors fixed and constructed the partitions by summing permutation signs by cycle supports. I used simultaneous row permutations only, with orbit counts independently checked by Burnside's lemma. For each tuple I fixed one row at zero and applied fraction-free elimination to the original coordinate comparisons. A nonzero maximal minor bounds the possible torsion primes. For each prime \(p>3\) dividing that minor I tested rank modulo \(p\) and inspected the residual matrix modulo \(p^2\) after eliminating unit pivots.
+
+The 77,427 five-row and 2,867,843 six-row orbits reproduce all of \(H_5\) and \([u^8]H_6\), respectively. In each calculation exactly two contributing orbits lose rank, by one at \(p=5\), with a residual entry of valuation one. Thus the rank-eight sums are \(320448+240\gcd(n,5)\) and \(102636798+1440\gcd(n,5)\). The periodic parts cancel in \(W_6\). Inverting the unsigned expansion of \(\nu=\nu_0+\mu\) and using the connected recurrence gives \([u^2](C_5,C_6)=(31680,-269760)\). This confirms the normalized coefficient \(-19/6\) and the claimed error bound for \(n\ge10^{54}\).

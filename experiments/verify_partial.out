@@ -1,0 +1,10 @@
+n=5 k=1..8  ordered partial counts at origin 1 8 24 48 48 0 0 0
+n=7 k=1..8  ordered partial counts at origin 1 24 264 1200 2160 2880 2880 0
+n=11 k=1..8  ordered partial counts at origin 1 80 4080 126720 2257920 21265920 93945600 158054400
+n=13 k=1..8  ordered partial counts at origin 1 120 9960 554064 19875600 437967360 5568554880 37607431680
+n=17 k=1..8  ordered partial counts at origin 1 224 38304 4914240 463667520 31432803840 1489537244160 47744184499200
+n=19 k=1..7  ordered partial counts at origin 1 288 65376 11539296 1559558880 158588409600 11891011507200
+n=23 k=1..6  ordered partial counts at origin 1 440 159720 47405424 11391048240 2191801835520
+n=25 k=1..6  ordered partial counts at origin 1 528 233904 86289888 26293263648 6558207897600
+n=35 k=1..5  ordered partial counts at origin 1 1088 1047744 889797408 663816260448
+Every count agrees with the quasipolynomials.

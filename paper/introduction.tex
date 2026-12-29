@@ -1,0 +1,86 @@
+\section{Results and proof strategy}\label{sec:intro}
+For $G=\Z/n\Z$, let $T(n)$ count the permutations $f$ of $G$ for which $x\mapsto f(x)+x$ and $x\mapsto f(x)-x$ are both permutations. We count labelled boards, without quotienting by any symmetry. Pólya's criterion, recalled in \cite[Chapter 1]{BK}, is elementary in this formulation. If $s_j=\sum_{x\in G}x^j$, summing $f(x)+x$ gives $s_1=0$, requiring $n$ odd. Adding the sums of squares of $f(x)+x$ and $f(x)-x$ gives $2s_2=4s_2$, so $s_2=0$. For odd $n$, the identity $s_2=n(n-1)(2n-1)/6\bmod n$ rules out $3\mid n$. Conversely $f(x)=2x$ works when $(n,6)=1$. We call these orders admissible.
+
+Luria \cite{Luria} proved an entropy upper bound. Bowtell and Keevash \cite[Theorem 1.2]{BK} established
+$\log T(n)=n\log n-3n+o(n)$ for admissible orders, using random greedy matchings and absorption for the lower bound. Green's comments on Problem 97 \cite{Green} ask for a relative asymptotic in the toroidal case. The classical board is outside the scope of this paper.
+
+\begin{theorem}\label{th:queens}
+As $n\to\infty$ through admissible integers,
+\begin{equation}\label{eq:main}
+ T(n)=\e^{-3/2}\frac{n^3(n!)^3}{n^{2n}}
+ \left(1+\frac2n+O(n^{-2})\right).
+\end{equation}
+For any fixed integer $q\ge0$, the parenthesis has an expansion
+$1+\sum_{j=1}^{q}a_j(n)n^{-j}+O_q(n^{-q-1})$ with bounded periodic rational coefficients. The coefficient $a_j(n)$ can be computed from the probabilities of nonattack for at most $2j+2$ independent uniform cells. Only divisibility tests $d\mid n$ with $(d,6)=1$ and $d\le(27/8)^{j/2}$ are needed.
+\end{theorem}
+The proof through the term $2/n$ is independent of any computer calculations. In particular, the leading arithmetic factor is the same for primes, prime powers and arbitrary admissible composite $n$. Stirling's formula gives the equivalent leading term
+$(2\pi)^{3/2}\e^{-3/2}n^{9/2}(n/\e^3)^n$.
+
+The first dependence on factorization occurs in $a_3(n)$, as shown in \cref{sec:corrections,sec:wheel}. The finite computations in \cref{sec:numerical} give
+\[
+ a_2(n)=-19/6,\qquad a_3(n)=-1411/15+8\one_{5\mid n}
+\]
+and further terms through degree six. By \cref{th:factorial}, truncating the expansion at a sufficiently small positive multiple of $n$ gives exponentially small relative error. We also study partial boards in \cref{sec:periods}. Their coefficients are polynomials in the occupied fraction. These give the full-board coefficients upon evaluation at one, and we determine their joint periods before this evaluation.
+
+Let $T(G)$ denote the analogous count on a finite abelian group. Write $\calB(G)$ for its symmetric bicharacters, maps from $G^2$ to the unit circle that are characters in each argument and invariant under interchanging their arguments.
+\begin{theorem}\label{th:abelian}
+Uniformly for finite abelian groups of admissible order $n$ tending to infinity,
+\[
+ T(G)=\e^{-3/2}\frac{n^2|\calB(G)|(n!)^3}{n^{2n}}
+ \left(1+\frac2n+O(n^{-2})\right).
+\]
+For $G=\bigoplus_{i=1}^s \Z/d_i\Z$, the factor $|\calB(G)|$ equals
+$\prod_{1\le i\le j\le s}\gcd(d_i,d_j)$.
+\end{theorem}
+
+\subsection{Why quadratic structure matters}
+Fix $G$ as in \cref{th:abelian}. Put $[n]=\{1,\ldots,n\}$, let $S\subseteq G^n$ be the bijections $[n]\to G$, and define
+\[
+ p=\frac{n!}{n^n},\qquad F=p^{-1}\one_S,\qquad
+ L(x,y)=(x,y,x+y,x-y).
+\]
+We use $L_i$ for the four components. All pairs are independent uniform for independent uniform $x,y\in G$ since multiplication by two is invertible. Taking $a,b$ uniform in $G^n$, let
+\begin{equation}\label{eq:R}
+ R(G)=\E_{a,b}F(a)F(b)F(a+b)F(a-b)
+      =\frac{n^{2n}T(G)}{(n!)^3}.
+\end{equation}
+Indeed there are $n!$ orderings of each successful board. Replacing $f(x)-x$ by its negative leaves bijectivity unchanged.
+
+Eberhard, Manners and Mrazović \cite[Theorems 1.2 and 1.3]{EMM} proved the sharp asymptotic for the system with just one diagonal condition. Their normalized constant is $\e^{-1/2}$ after removal of a factor $n$. The method partitions frequencies by sparsity and entropy. Follow-up developments include \cite{Ebe,HallPaige,Latin}. In our system, if $G$ is cyclic and
+\[
+ A(\xi)=\E_{a\in S} e_n(\xi\cdot a),\qquad e_n(s)=\exp(2\pi\ii s/n),
+\]
+then $A$ is real and even by negation and
+\begin{equation}\label{eq:fourier}
+ R(G)=\sum_{\xi,\zeta\in G^n} A(\xi)A(\zeta)A(\xi+\zeta)A(\xi-\zeta).
+\end{equation}
+Permuting coordinates leaves $A$ unchanged. Translating values gives $A(\xi)=0$ unless $\sum_i \xi_i=0$. Also $A(\xi+c\one)=A(\xi)$ because $\sum_{x\in G}x=0$.
+
+The balls where the pair $(\xi_i,\zeta_i)$ is constant except on at most $\delta n$ coordinates are disjoint for $\delta<1/2$. For all sufficiently small fixed $\delta>0$, their total contribution to \eqref{eq:fourier} is
+\[
+ n^2\e^{-3/2}(1+2/n+O(n^{-2}))
+\]
+by \cref{sec:sparse,sec:expand,sec:corrections}. Thus a bound discarding the ordinary Fourier complement would miss a factor of $n$. Every permutation vector also satisfies $\sum_i a_i^2=0$. The four forms satisfy
+\[
+ (x+y)^2+(x-y)^2=2x^2+2y^2.
+\]
+We shall see that the extra factor comes from all the compatible quadratic phases. It cannot be inserted by assuming independence of diagonal tests.
+
+\subsection{The coefficient and its scale}
+We use counting measure for Euclidean $\ell^2$ norms, and probability measure for $L^2$ norms and averages. The inner product $\ang{z}{w}=\sum_j z_j\overline w_j$ is linear in $z$. For four blocks $z_i\in\C^G$, form the tensor
+\[
+ X(z)=\sum_{x,y\in G}\prod_{i=1}^4 z_i(L_i(x,y)).
+\]
+Its $n$th power incorporates the simultaneous permutation symmetry of the $n$ positions. Extracting the monomial containing every variable exactly once gives
+\begin{equation}\label{eq:extraction}
+ n^{-2n}\left[\prod_{i,x}z_i(x)\right]X(z)^n
+    = \frac{n!\,T(G)}{n^{2n}}=p^4 R(G).
+\end{equation}
+In particular the target is $\exp(-4n+o(n))$. An absolute error as small as $n^{-100}$ in the four-indicator average would still be too large. After rescaling, $\|F\|_\infty=1/p$ is exponentially large.
+
+The main analytic step, \cref{th:loc}, deforms a coefficient integral so that only near equality in two elementary inequalities matters. Cauchy--Schwarz forces a nearly constant phase on the board, and the geometric mean forces nearly constant moduli of the inputs. A subexponential cover of the derivatives makes these simultaneous estimates useful at the required scale. In \cref{sec:rigid} three differences in freely chosen directions give a character-valued map satisfying an exact functional equation. This last step is related in spirit to the use of supplementary equations for moving frequencies by Pei \cite[Sections 3--4]{Pei}. Here the extra identities hold for every shift. Our proof uses no number-theoretic estimates from that preprint.
+
+The remaining local polynomial is evaluated through centered projections in \cref{sec:sparse} and a connected expansion in \cref{sec:expand,sec:corrections}. The factor $\e^{-3/2}$ arises from the four three-column equalities and one four-column equality on a pair of positions. We then use the localization method in two further ways. In \cref{sec:cube,sec:polyinverse} we give an exponentially accurate $U^3$ approximation of $F$ and an inverse theorem for polynomially large correlation with quadratic phases.
+
+\subsection{Reading guide}
+A self-contained proof of \eqref{eq:main} appears in the shorter companion text \emph{A sharp asymptotic for toroidal $n$-queens}. It uses a smooth convex potential in place of the polytope and bounds the connected coefficients directly by elementary rank and cancellation arguments. Here we give a second proof and develop the expansion. Allowing finite abelian groups of admissible order in the intermediate estimates helps control the arithmetic dependence for cyclic boards. In \cref{sec:expand} we vary the group to distinguish contributions from different finite abelian groups of relations.

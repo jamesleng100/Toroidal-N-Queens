@@ -1,0 +1,167 @@
+\section{Localization of a squarefree coefficient}\label{sec:loc}
+We give the analytic step for a fixed number $k\ge1$ of blocks. The dimension $n$ of each block tends to infinity, and all objects below may vary with $n$. Put $d=kn$ and define, for a polynomial in $k$ blocks of $n$ variables,
+\[
+ \calC(P)=n^{-d/2}\left[\prod_{i=1}^k\prod_{x=1}^n z_i(x)\right]P(z).
+\]
+Let $X$ be a complex multilinear form of norm at most one, meaning $|X(z)|\le\prod_i\norm{z_i}$. In this section $\norm{\cdot}$ always denotes the ordinary Euclidean norm. Write $\calD_i$ for the vectors representing the first derivatives in block $i$ when all the other inputs lie in their unit balls, including all scalar phase rotations. Thus for fixed values of the other inputs the dependence on $z_i$ is $\ang{z_i}{g}$ for some $g\in\calD_i$. Each $\calD_i$ lies in the unit ball.
+
+A \emph{flat tuple} has every entry of every block of modulus $1/\sqrt n$. For tuples of unit vectors $u,h$ write
+\[
+ d_h(u)^2=\sum_i(1-|\ang{u_i}{h_i}|^2),\qquad
+ M(u)=\sum_i\norm{|u_i|-n^{-1/2}\one}^2.
+\]
+We consider tuples up to independent scalar phases in the individual blocks.
+
+\begin{theorem}[Coefficient localization]\label{th:loc}
+Suppose that for every fixed $\alpha>0$ each $\calD_i$ has an $\alpha$-net of size $\exp(o(n))$ in the Euclidean metric. Suppose we have a collection $\calH$ of at most $\exp(o(n))$ flat tuples, with the following properties.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em]
+\item For each $h\in\calH$, $X(h)=1$. Replacing one or two of the $h_i$ by vectors orthogonal to them gives zero.
+\item For small enough fixed $\eta>0$ the regions $d_h(u)<\eta$ are pairwise disjoint. For each such $\eta$ there exists $\kappa>0$, independent of $n$, such that
+\[
+ |X(u)|\ge1-\kappa,\qquad M(u)\le\kappa
+ \quad\Longrightarrow\quad
+ d_h(u)<\eta\quad\text{for some }h\in\calH .
+\]
+\end{enumerate}
+Define
+\[
+ A_h(z)=\prod_i\ang{z_i}{h_i},\qquad
+ B_h=X-A_h,\qquad
+ P_h=\sum_{0\le j\le\delta n}\binom nj A_h^{\,n-j} B_h^j .
+\]
+For each sufficiently small fixed $\delta>0$ there exists $b>0$ such that
+\begin{equation}\label{eq:local}
+ \calC(X^n)=\sum_{h\in\calH}\calC(P_h)+O(\e^{-(k+b)n}).
+\end{equation}
+The assertion holds also when $\calH$ is empty, and is uniform for families with uniform hypotheses.
+\end{theorem}
+
+One can estimate $X^n-\sum P_h$ near each tuple using the vanishing in (i). The more delicate point is to perform coefficient extraction without losing an exponential factor in the growing dimension. We handle this by moving only one side of a complex Gaussian pairing.
+
+\subsection{A polytope built from the derivatives}
+Fix constants $0<\eps<1$, $R\ge1$, $0<\tau<1$. We will take $R=\eps^{-3/4}$ and then take $\tau$ small. Regard $\C^d$ as a real Euclidean space with scalar product $(z,w)_{\R}=\Rea\ang{z}{w}$. Embed a $\tau/(2R)$-net for $\calD_i$ in block $i$, with zero entries in the other blocks. We may take its centers in $\calD_i$ by first halving the radius. Take the union over $i$ and add all signed real coordinate vectors, including those along the imaginary axes. Denote the result by $E$. Then $\log |E|=o(n)$. Set
+\[
+ K=\{r:(r,s)_{\R}\le\tau/2\text{ for all }s\in E\},\qquad
+ r=r(z)=\operatorname{proj}_{K}(z),\qquad y=y(z)=z-r .
+\]
+The projection is onto a compact convex polytope containing zero in its interior. The nearest-point condition $(y,v-r)_{\R}\le0$ for $v\in K$ yields
+\begin{equation}\label{eq:positive}
+ (r,y)_{\R}\ge0,\qquad \norm r^2+\norm y^2\le\norm z^2 .
+\end{equation}
+When $\norm z\le R$, taking phase rotations in the net construction gives
+$|\ang{r_i}{g}|\le\tau$ for every $g\in\calD_i$. In particular this holds for $h_i$, since $X(h)=1$ forces equality in the unit-ball bound for the representing vector with the other inputs $h_j$. Telescoping one input at a time, we obtain
+\begin{equation}\label{eq:weak}
+ |X(z)-X(y)|\le k\tau R^{k-1},\qquad |A_h(z)-A_h(y)|\le k\tau R^{k-1}.
+\end{equation}
+
+For any fixed $\beta>0$, the range of $y$ on $\norm z\le R$ has a $\beta$-net of size $\exp(o(n))$. To see this, $y$ belongs to the positive cone of the active normals at $r$. Otherwise a separating vector would give a direction of nonpositive scalar product with all active normals and positive scalar product with $y$. A small step from $r$ in that direction stays in $K$ and decreases the distance to $z$. In a representation of $y$ by active normals the sum of coefficients is $2(r,y)_{\R}/\tau\le 2R^2/\tau=:B$. Therefore $y/B$ is the mean of a random vector in $E\cup\{0\}$. The average of $a$ independent samples approximates the mean in expected squared norm with error at most $1/a$. Take $a>B^2/\beta^2$ fixed. The possible averages, rescaled by $B$, give the desired net.
+
+\subsection{Gaussian integral and Jacobian}
+Write
+\[
+ c=\eps^{-1}-1,\qquad v=z+cy,\qquad W=y+\eps r=\eps v,\qquad
+ J=\det_{\C}\left(\frac{\partial\overline W}{\partial\bar z}\right).
+\]
+The maps $r,y$ are continuous and piecewise affine. For a face of $K$, the region projecting to its relative interior is the sum of this interior and the normal cone there. On this region $r$ is the orthogonal projection onto the face's affine span. Thus the real derivative $H=D_{\R}y$ is an orthogonal projector almost everywhere. The map $z\mapsto v$ is bijective. Indeed the projection of $r+(1+c)y$ is still $r$ by the nearest-point condition, and $v\mapsto r(v)+(1+c)^{-1}y(v)$ is the inverse.
+
+Put $Q(w)=\prod_{j=1}^d(\sqrt n\,w_j)$ in flattened coordinates. For any polynomial $P$,
+\begin{equation}\label{eq:contour}
+ \calC(P)=\left(\frac n\pi\right)^d
+   \int_{\C^d}P(z)Q(\overline W)\e^{-n\ang zW}J\,\diff^{2d}z.
+\end{equation}
+For $W=z$ this is elementary. The circular Gaussian integral of $z^a\sqrt n\,\bar z$ against $(n/\pi)\e^{-n|z|^2}\diff^2z$ vanishes unless $a=1$, and then equals $n^{-1/2}$. For the general identity use the closed holomorphic top form on $\C^{2d}$
+\[
+ \left(\frac n\pi\right)^d P(z)Q(w)\e^{-n z\cdot w}
+ \left(\frac{\ii}{2}\right)^d
+ \bigwedge_{j=1}^d(\diff z_j\wedge\diff w_j),
+ \qquad z\cdot w=\sum_j z_jw_j .
+\]
+Deform the graph $w=\bar z$ through $w=\overline{y+s r}$, with $s$ decreasing from 1 to $\eps$. The final pullback is the integrand in \eqref{eq:contour}, since the $\diff z_j$ already present leave only the $\diff\bar z_j$ part of $\diff w$. Apply Stokes' theorem on each cell of the piecewise affine decomposition, intersected with a large ball and crossed with the parameter interval. The restrictions agree at shared boundaries, whose contributions cancel. At fixed $n$ the outer boundary integral tends to zero as the radius grows. Indeed
+\[
+ \Rea\ang{z}{y+s r}
+ =s\norm z^2+(1-s)(z,y)_{\R}\ge\eps\norm z^2
+\]
+by \eqref{eq:positive}, while the other factors grow at most polynomially in the radius.
+
+We claim that
+\begin{equation}\label{eq:jac}
+ 0\le J\le1,\qquad J\le\eps^d\det_{\R}(\id+c H).
+\end{equation}
+To check this, write the real and imaginary coordinates in two blocks. The Wirtinger matrix $\partial y/\partial z$ is $T^*HT$ for the complex isometry $Ta=(a,-\ii a)/\sqrt2$, with $H$ complexified. It is Hermitian, with spectrum in $[0,1]$ and rank at most $\rank_{\R} H$. Thus $J=\eps^d\det_{\C}(\id+c\overline{T^*HT})$ is at most $\eps^d(1+c)^{\rank_{\R} H}$ and at most $\eps^d(1+c)^d=1$. This proves \eqref{eq:jac}. The real determinant is exactly the Jacobian for $v$.
+
+The cost of the remaining Gaussian integral satisfies
+\begin{equation}\label{eq:vol}
+ \left(\frac n\pi\right)^d
+ \int_{\norm z\le R} \e^{-n\eps\norm r^2}J\,\diff^{2d}z\le\exp(o(n)).
+\end{equation}
+In fact change variables to $v$ using \eqref{eq:jac}. We have $r=v-y/\eps$. Choose a $\beta$-net for $y$ as above. For one of its points $a$,
+\[
+ \eps\norm{v-a/\eps}^2\le\eps\norm r^2+2R\beta+\beta^2/\eps .
+\]
+Writing $\calA$ for the net, the left side of \eqref{eq:vol} is therefore bounded by
+\[
+ \e^{n(2R\beta+\beta^2/\eps)}
+ \sum_{a\in\calA}
+ \left(\frac{n\eps}{\pi}\right)^d
+ \int_{\C^d}\e^{-n\eps\norm{v-a/\eps}^2}\diff^{2d}v
+ = |\calA|\e^{n(2R\beta+\beta^2/\eps)} .
+\] Thus the upper limit of the logarithm divided by $n$ is at most $2R\beta+\beta^2/\eps$ for every fixed $\beta>0$. Letting $\beta$ decrease to zero proves \eqref{eq:vol}.
+
+
+\subsection{The gain away from the local contributions}
+We complete the proof of \cref{th:loc}. Write $P=X^n-\sum_hP_h$ and let $\eta=\delta^{2/5}$. Fix $\delta$ small and choose a further small $\gamma>0$ depending only on $k,\delta,\kappa(\eta)$. Require
+\begin{equation}\label{eq:choices}
+ \eps R\le\gamma,\qquad k\tau R^{k-1}\le\gamma^{k+1}.
+\end{equation}
+Throughout the ball $\norm z\le R$, write $y_i=\rho_i u_i$ with $\rho_i=\norm{y_i}$ and $\norm{u_i}=1$, choosing any direction at zero. Set $V=\prod_i(\rho_i+\gamma)$. Then $V\ge\gamma^k$, so by \eqref{eq:weak} and \eqref{eq:choices},
+\begin{equation}\label{eq:compare}
+ \frac{|X(z)|}V\le |X(u)|+\gamma,\quad
+ \frac{|A_h(z)|}V\le |A_h(u)|+\gamma,\quad
+ \frac{|B_h(z)|}V\le |B_h(u)|+2\gamma.
+\end{equation}
+
+If $d_h(u)\ge\eta$ then $|A_h(u)|\le\e^{-\eta^2/2}$ and $|B_h(u)|\le2$. Taking $\gamma$ sufficiently small, the last two ratios in \eqref{eq:compare} are at most $\e^{-\eta^2/3}$ and 3. With $H(a)=-a\log a-(1-a)\log(1-a)$, the binomial bound $\sum_{j\le\delta n}\binom nj\le \e^{n H(\delta)}$ gives
+\begin{equation}\label{eq:far}
+ |P_h(z)|/V^n\le
+ \exp\big(n[H(\delta)+\delta\log 3-(1-\delta)\eta^2/3]\big)
+ \le\e^{-n\eta^2/5}.
+\end{equation}
+Here $\delta\log(1/\delta)=o(\eta^2)$ as $\delta\downarrow0$.
+
+If $d_h(u)<\eta$, expand each $u_i$ into its projection on $h_i$ and a perpendicular vector of norm at most $\eta$. By (i) and the multilinear norm bound,
+$|B_h(u)|\le 2^k\eta^3$. Weighting the complementary tail by $2^{j-\delta n}$ gives
+\begin{equation}\label{eq:near}
+ |X(z)^n-P_h(z)|/V^n\le
+ 2^{-\delta n}(1+5\gamma+2^{k+1}\eta^3)^n
+ \le \e^{-n\delta(\log 2)/2}.
+\end{equation}
+Indeed $\eta^3=o(\delta)$, so both \eqref{eq:far} and \eqref{eq:near} hold with the same cutoff. At most one $h$ is in this second case.
+
+To account for the other half of the pairing, $\norm{W-y}\le\gamma$ gives
+$|Q(\overline W)|^{1/n}\le\prod_i\norm{W_i}\le V$ by the arithmetic-geometric mean inequality. Also, by $\log t\le t-1$,
+\begin{equation}\label{eq:radial}
+ \e^{-\norm y^2}V^2
+ \le\exp\left(-k+2k\gamma-\sum_i(\rho_i-1)^2\right).
+\end{equation}
+It remains to estimate the $X^n$ term when all $d_h(u)\ge\eta$. If $|X(u)|<1-\kappa$, we gain a fixed exponential factor by \eqref{eq:compare}. If some $\rho_i<1/2$, we gain such a factor by \eqref{eq:radial}. In the remaining case $M(u)>\kappa$ by (ii). Set $w_i^*=W_i/\norm{W_i}$. Then $\norm{w_i^*-u_i}\le 2\norm{W_i-y_i}/\rho_i$ and $M(w^*)\ge\kappa/2$ for sufficiently small $\gamma$. For any unit $a\in\C^n$,
+\[
+ \left(\prod_x\sqrt n |a(x)|\right)^{1/n}
+ \le\exp\left(-\tfrac12\norm{|a|-n^{-1/2}\one}^2\right)
+\]
+again by $\log t\le t-1$, with the zero case immediate. Hence $|Q(\overline W)|^{1/n}\le V\e^{-\kappa/4}$. This is the required gain from nonflat moduli.
+
+Choose $\gamma$ small enough to retain strict gains after the $2k\gamma$ in \eqref{eq:radial} and the errors in \eqref{eq:compare}. Absorbing the at most $\exp(o(n))$ summands, for some $b_0>0$ and all large $n$ we have
+\[
+ |P(z)Q(\overline W)|\e^{-n\norm y^2}
+ \le\e^{-(k+b_0)n}\qquad(\norm z\le R).
+\]
+Now $\Rea\ang zW\ge\norm y^2+\eps\norm r^2$ by \eqref{eq:positive}. Applying \eqref{eq:vol} proves the asserted estimate on this ball.
+
+For $\rho=\norm z>R$ we use $\norm W\le\rho$, $|X|,|A_h|\le\rho^k$, $|B_h|\le 2\rho^k$ and $J\le1$. Bounding half the Gaussian by its supremum together with these powers, the tail of \eqref{eq:contour} is at most
+\[
+ (1+|\calH|)\left[(2/\eps)^k
+       \sup_{\rho>R}3\rho^{2k}\e^{-\eps\rho^2/2}\right]^n.
+\]
+Take $R=\eps^{-3/4}$, so $\eps R\to0$ and the bracket tends to zero with $\eps$. Fix $\eps$ to make the bracket smaller than $\e^{-k-2}$ and $\eps R\le\gamma$. Finally fix $\tau$ to satisfy \eqref{eq:choices}. All parameters are then independent of $n$, which completes the proof of \cref{th:loc}.\hfill$\square$
+
+

@@ -1,0 +1,9 @@
+# Checkpoint 4 — growing precision and quadratic uniformity
+
+Recorded 2026-12-29 at 01:39 UTC. A complete draft of the main argument now builds in the paper directory. The two main numerical terms do not require a computer. Several results go beyond the original target.
+
+- A separation argument using direct products of abelian groups shows that the ordinary degree leading each connected coefficient does not depend on divisibility. A sharper determinant bound puts all divisibility tests at order $j$ below $\binom{\lfloor 3j/2\rfloor}{\lfloor 3j/4\rfloor}$. The wheel classification in the appendix and notes/referee_arithmetic.md gives the dependence of $a_3(n)$ on $\gcd(n,5)$ by hand.
+- A greedy basis argument for modular hyperplane arrangements controls the absolute coefficient sum at radius $1/m$. It yields a factorial bound on the error and exponential relative precision with a linear-order truncation. See paper/factorial.tex and notes/referee_factorial.md.
+- Adding a bounded polynomial multiplier to the deformation permits a low-support projection to be prescribed in several slots. The resulting approximation to the normalized permutation indicator has exponentially small cubic uniformity error. The same replacement is justified directly in the four-form count. Correlation against any quadratic phase of the ambient group forces small image after deleting a small fraction of coordinates and subtracting a scalar diagonal. These extensions are being checked separately.
+- Exact enumeration through 23 finished. The first search at 25 ended by a termination signal without producing a count there. It has been replaced by a branch-by-branch resumable implementation using more symmetries. A full eight-point calculation and a separate ordinary calculation by a recurrence on pinned points are running. The two completed six-point calculations agree.
+

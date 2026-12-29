@@ -1,0 +1,6 @@
+M1	proved	Linear k-graph with O(n) vertices, edge weights at most z/n, (1+z)^12=o(n) has log Z=F−(log det A)/2−(k-1)(k-2) sum x_e^2 /4+O((1+z)^12/n).		proofs/matching_partial.md §§1–3
+M2	proved	Every TD(k,n) has M_m=(1+o(1)) exp[−(k-1)(k-2)(m/n)^2/4] (n)_m^k/(m!n^((k-2)m)) when (1−m/n)^(-12k)=o(n).	M1	proofs/matching_partial.md §4
+M3	obstruction	A matching partition expansion at small edge weight does not by itself control the endpoint m=n, where divisibility constraints can forbid all perfect matchings.	M2	proofs/matching_partial.md §Scope
+M4	published	Lee gives logarithmic asymptotics for all partial toroidal configurations at constant activity, with typical deficiency n^(3/4) at activity 1.		https://arxiv.org/pdf/2611.17197 §2.1
+M5	proved	Importance sampling gives an alternative derivative net with logarithm O(n^(2/3) ξ^(-2/3) log(2n/ξ)) at resolution ξ for every four-column strength-two array.		proofs/matching_audit.md §Additional bound
+M6	experimental	Exact small-board counts, sparse coefficients and partial partition ratios on cyclic boards of orders 5,7,9 agree with finite checks in the notes.	M1,M2,F3	experiments/matching_checks.py

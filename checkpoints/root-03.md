@@ -1,0 +1,9 @@
+# Verification and arithmetic, 2026-12-29 01:07 UTC
+
+All three fresh reviewers recorded their assessments in notes/referee_{a,b,c}.md. No outstanding logical issue was identified in the contour argument, sparse estimates, or the first expansion. Review B includes a direct small-order proof, avoiding the need for code in the first correction. Review A suggests using an explicit radial inequality. Review C deals with the extra cube and abelian group results and checks the independent matching calculation. The normalized U³ result is separate from the enumeration.
+
+The connected expansion in proofs/connected.md was developed later. It lowers the number of marked positions needed through order q to 2q+2 and uses an articulation obstruction for nonzero Fourier charge at every vertex. Its proof is under separate review. It needs only the exponential sparse bound from proofs/fourier_sparse.md. The second correction is −19/(6n²). The rising computational cost is in enumerating partial count polynomials.
+
+The moments H_k of k independent cells acquire gcd(n,5) at k=5 and gcd(n,7) at k=6. These terms cancel through order two in the connected series. For independent verification of H_k we used clique counting at 5,7,11,13,17,19,25,35. experiments/partial_polynomials.cpp now uses fraction-free substitution with checked exact divisions, since a version without common rescaling triggered an overflow trap on the k=7 run. That original run is discarded. The corrected run for maximum rank 10 and k<=8 is ongoing and further terms will be checked separately. The exact bitset search in experiments/queens.cpp recovered 128850048 configurations at order 23 from 2552930629 tree nodes. The composite board n=25 is in progress.
+
+The paper, a source review, final computational outputs, project README, final numerical and fresh adversarial reviews of the completed paper, and delivery to the user's repository remain.

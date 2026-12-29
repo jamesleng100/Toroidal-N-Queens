@@ -1,0 +1,95 @@
+\section{Which divisors enter the expansion?}\label{sec:periods}
+
+There is an exact arithmetic criterion if the density of occupied rows is allowed to vary. This also distinguishes the arithmetic of the local series from that of its value at the full board. We consider admissible cyclic boards. Write $M(n,l)$ for the number of unordered nonattacking placements of $l$ cells, and $t=l/n$.
+
+\begin{theorem}\label{th:partial}
+There are polynomials $Q_{j,n}(t)$ of degree at most $4j$ with rational coefficients periodic in $n$, such that $Q_{0,n}=1$ and $Q_{j,n}(1)=a_j(n)$. For every fixed $\eta>0$, uniformly for $0\le l\le (1-\eta)n$ and every integer $q\ge0$,
+\[
+ M(n,l)=\frac{(n)_l^4}{l!\,n^{2l}}\,\e^{-3t^2/2}
+ \left(\sum_{j=0}^q\frac{Q_{j,n}(t)}{n^j}
+  +O_\eta\left(\frac{B_\eta^{q+1}(q+1)!}{n^{q+1}}\right)\right).
+\]
+The full-board formula has the extra factor $n^3$ from the phase count.
+\end{theorem}
+\begin{proof}
+Write $A=A_0$ and $B=X-A$. The sparse expression for the partial count is
+\begin{equation}\label{eq:partlocal}
+ \frac{M(n,l)\,l!\, n^{2l}}{(n)_l^4}
+ =U_l^4 H_l
+ =\frac{\calC(X^l A^{n-l})}{p^4}
+ =\sum_{m\le\delta n} b_m\frac{(l)_m}{(n)_m}+O_\eta(\e^{-b_\eta n}).
+\end{equation}
+The coefficient identity follows by requiring injectivity on $l$ genuine cells and filling the other positions by independent labels. To see the last estimate, repeat the proof of \cref{th:loc} subtracting only
+\[
+ \sum_{m\le\min(l,\delta n)}\binom lm A^{n-m}B^m.
+\]
+Near the constant tuple, \eqref{eq:near} applies because $l\le n$ and the other factors are $A$. Far from the tuple, \eqref{eq:far} applies to the subtracted polynomial. For the original polynomial, the normalized factors of $X$ are bounded by $1+\gamma$, and at least $\eta n$ factors of $A$ are bounded after normalization by $\exp(-\delta^{4/5}/3)$. Take $\gamma$ small depending on $\eta,\delta$. This gives the strict gain in that proof, using the same radial, volume and outer estimates. The ratio of binomial coefficients is $(l)_m/(n)_m$.
+
+Use the proof of \cref{th:factorial}, multiplying $b_m(z;n)$ by
+\[
+ J_m(t,z)=\prod_{i=0}^{m-1}\frac{t-iz}{1-iz}.
+\]
+On the same disks, for $|t|\le1$, the extra factor costs at most $((1+\rho)/(1-\rho))^m$, where $\rho<1/10$ is the radius parameter there. Thus the bound $4^{-m}$ can be replaced by $3^{-m}$ and the factorial estimate follows as before. In particular
+\[
+ \e^{-3t^2/2}Q_{j,n}(t)
+ =\sum_{m\ge0}[z^j]\bigl(b_m(z;n)J_m(t,z)\bigr).
+\]
+The identity $J_m(1,z)=1$ gives the specialization at one.
+
+For $a\ge0$ the coefficient of $z^a$ in $J_m$ is a sum of terms $t^{m-k}p_{a,k}(m)$ for $0\le k\le a$, with $\deg p_{a,k}\le2a$ and $p_{a,k}(m)=0$ for $0\le m<k$. Indeed the $k$th elementary symmetric function of $0,\ldots,m-1$ is polynomial in $m$ of degree at most $2k$ by power sums, and the denominator contributes degree at most $2(a-k)$. Therefore, with $P_{0,n}=1$,
+\begin{equation}\label{eq:partoperators}
+ \e^{-3t^2/2}Q_{j,n}(t)
+ =\sum_{a=0}^j\sum_{k=0}^a t^{-k}p_{a,k}(D)
+   \left(\e^{-3t^2/2}P_{j-a,n}(t)\right).
+\end{equation}
+The apparent singularities at zero are removable by the vanishing just proved. After dividing by the Gaussian this gives polynomials of degree at most $4j$, with rational periodic coefficients, by the degree bound after \eqref{eq:Pj}. The term with $a=0$ gives $P_{j,n}$.
+\end{proof}
+
+
+\subsection{A criterion by full rank systems}
+
+For a prime power $d=p^a$ with $p>3$ and $a\ge1$, define $k(d)$ to be the least $k$ for which there exists a system of attack comparisons on $k+1$ points of rational rank $2k$ whose lattice index group has exponent divisible by $d$. The index group is the saturation modulo the lattice of the equations. One may equivalently ask that, with one point fixed at zero, there be a solution modulo $d$ of additive order $d$. Indeed the root removes the two translation coordinates by a unimodular change, and the remaining rank is full. Smith reduction then gives the equivalence.
+
+Extend the coefficients to functions on all positive integers by their finite expansions in $\one_{e\mid n}$ for $(e,6)=1$. This extension is unique by the independence used after \cref{th:factorial}. Let $\Lambda_q$ be the least common period in $n$ of the polynomials $P_{j,n}(t)$ for $0\le j\le q$.
+
+\begin{theorem}\label{th:periods}
+The joint period of the $Q_{j,n}$ up to order $q$ is also $\Lambda_q$, and
+\[
+ \Lambda_q=\operatorname{lcm}\{d=p^a:p>3,\ a\ge1,\ k(d)\le q+1\}.
+\]
+More precisely, the first occurrence of any divisor divisible by $d$ is at $j=k(d)-1$. At that order the coefficient of $\one_{d\mid n}$ in $P_{j,n}$ or $Q_{j,n}$ has lowest power $t^{k(d)+1}$, with a strictly positive coefficient. Moreover
+\begin{equation}\label{eq:binary}
+ \log_\rho d\ \le\ k(d)-1\ \le\ 2\floor{\log_2 d},
+ \qquad \rho=\sqrt{27/8}.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+First we exhibit a system, for any $d>1$. Set the root to zero and take an initial point $(a,-a)$, imposing the sum comparison with the root. Read the binary digits of $d$ after the leading one, from left to right. At each digit $b\in\{0,1\}$ write $x$ for the current first coordinate and append two points
+\[
+ (x,x),\qquad (2x+ba,-ba).
+\]
+The first has its first coordinate copied from the current point and difference zero. The second has sum equal to that of the first and second coordinate copied from the root or initial point, according as $b=0$ or $1$. Make it the new current point. Finally equate the last first coordinate to the root's first coordinate. Every new pair of coordinates has been solved with unit pivots. The sole remaining equation is $da=0$. We have $k=1+2\floor{\log_2 d}$, full rational rank, and a cyclic index group of order $d$.
+
+For the reverse inequality, apply the proof of \cref{prop:tree} at rank $2k$ on $k+1$ points. It bounds the admissible part of the index by $\rho^{k-1}$. More generally, if the exponent of any comparison system of rank $r$ on $v$ points in $h$ components is divisible by $d$, then
+\begin{equation}\label{eq:kd}
+ k(d)\le r-v+h.
+\end{equation}
+The reduction in \eqref{eq:contract} and the identification of roots used in \cref{prop:tree} embed the original index group into one for a full rank system on $r-v+h+1$ points. Exponent divisibility is preserved under this embedding.
+
+It follows from the split-row argument after \eqref{eq:contract} that any term $u^i h_A$ of a connected coefficient with $d\mid\exp(A)$ has $i\ge k(d)-1$. The divisibility tests introduced by this term use divisors of $\exp(A)$. A least common multiple divisible by a prime power $d$ must have a factor divisible by $d$. Thus neither the exponential nor the operators in \eqref{eq:series} or \eqref{eq:partoperators} can introduce such divisors any earlier. At $i=k(d)-1$ the arithmetic in question comes directly from
+\[
+ \sum_{m\ge2}[u^i]C_m\,\frac{t^m}{m!}
+\]
+in both polynomials, since the degree-zero Gaussian has already been removed.
+
+
+Write $k=k(d)$. In $H_m$ a system has $r\le2(m-h)$, so \eqref{eq:kd} excludes this arithmetic entirely for $m\le k$. For $m=k+1$ it requires $h=1$ and $r=2k$. The binomial formula \eqref{eq:W} and the connected logarithm then give the same coefficient of $\one_{d\mid n}$ in $[u^{k-1}]C_{k+1}$ as in $[u^{2k}]H_{k+1}$. For the latter, set a root to zero and sum over assignments modulo $d$ of additive order exactly $d$. This counts precisely the characters of exact order $d$ of each full rank index group. For an assignment take the alternating sum over spanning subsets of its satisfied comparisons, in the $2k$ remaining columns. As in the proof of \eqref{eq:Hcoef}, all nonzero basis contributions have sign $(-1)^{2k}=+1$. If there is a basis, at least one contribution is nonzero. Indeed order the list arbitrarily and take the greedy basis in \emph{reverse} order. For any omitted element, its unique expression in the basis uses later elements only, with at least one nonzero coefficient since the element is nonzero. Thus it is outside the span of the earlier basis elements, as needed for this basis to contribute in the forward calculation. By the definition of $k$, some assignment has a basis. This proves strict positivity and the assertion about the lowest power.
+
+Finally the period of any nonzero finite linear combination of the divisor indicators is the least common multiple of its supported divisors, even with polynomial coefficients. This least common multiple is a period. For every maximal supported $e$ under divisibility, the Fourier coefficient at frequency $1/e$ on a common period equals the nonzero coefficient of $\one_{e\mid n}$ divided by $e$, since no larger multiple contributes there. Thus every period is a multiple of $e$. Taking all $j\le q$ proves the period formula.
+\end{proof}
+
+For example $\log\Lambda_q$ grows at least as a positive constant times $2^{q/2}$ and at most as a constant times $q\rho^q$. For the lower estimate use the least common multiple of all integers up to $\floor{2^{q/2}}$ with their factors of two and three removed. The original least common multiple up to $m$ is at least $2^m/(m+1)$, since it is divisible by the largest binomial coefficient in row $m$. For each prime the valuation of a binomial coefficient is a sum of at most $\floor{\log_p m}$ terms of size zero or one by the factorial formula. Removing the two prime powers costs at most $m^2$. The upper estimate follows by the product bound using \eqref{eq:binary}.
+
+For the specialization $t=1$ these period results give upper bounds. The nonzero polynomial at first occurrence may in principle vanish at one. Deciding this for every prime power is a separate issue. The first several full-board coefficients can be evaluated directly.
+

@@ -1,0 +1,7 @@
+rule order   max error   error with constant Jacobian
+         6      0.0097       0.216
+        10    0.000303       0.218
+        14    1.16e-05       0.218
+        18    2.22e-06       0.218
+        22    3.63e-07       0.218
+        34    3.97e-10       0.218

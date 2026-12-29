@@ -1,0 +1,91 @@
+\subsection{A spanning-tree bound}\label{sub:tree}
+
+We sharpen the exponential rate in the bound on the index. The estimate uses two graphs on the same edge set. The determinant estimate below applies even to multigraphs of unequal degrees. The constant is related to the regular-graph estimate of McKay \cite{McKay} at degree four. Majchrzak \cite{Maj} reports the sharp universal spanning-tree bound $\tau\le\rho^d$ on $d$ edges. We give the determinant argument needed here, including the size factors for the two contracted graphs.
+
+\begin{proposition}\label[proposition]{prop:tree}
+Put $\rho=\sqrt{27/8}<1.84$. For a system of comparisons of rational rank $r$ on $v$ points in $h$ components with $r-v+h\le i+1$, $i\ge0$, the order of the admissible part of its index group is at most $\rho^i$. For $i=5,6$ respectively the bounds can be taken to be $13,19$. These bounds apply to $|A|$ for a nonzero term $u^i h_A$ of $C_m$. The exponential bound persists under products and the operators in \eqref{eq:series}. In particular the divisors in \eqref{eq:lambdad} can be restricted to $d\le\min(M_j,\rho^j)$.
+\end{proposition}
+
+As in the proof of \eqref{eq:contract}, reduce to full rank up to translation. For several components identify one chosen vertex in each to a common root. This preserves the nonzero Smith factors, since taking differences to each original root as variables removes only the translation variables. We have reduced to $k+1$ points at rank $2k$ with $k\le i+1$, and the original index group embeds into the resulting one. Choose a basis of comparisons. Its index is a multiple of the new index. Interchange the direction classes if necessary so the number $d$ of diagonal rows is at most $k$, preserving the odd part of the index. The axis rows of each color form a forest since a cycle would give a dependency.
+
+Delete the two columns of the root. Expand the determinant on the diagonal rows as before. Write $r_1+r_2=d$ for the numbers of diagonal comparisons assigned to the two axes in a nonzero summand. The comparisons for each axis must be a spanning tree, by the incidence matrix criterion. Contracting the axis forests separately gives two graphs on the same $d$ diagonal edges, with $s_j=r_j+1$ vertices in graph $j$. A summand is nonzero exactly when the two complementary sets of diagonal rows form trees in their respective graphs. Each such summand has magnitude one. If some $r_j=0$, there is just one summand. Otherwise both graphs are connected and, writing $\tau_j$ for their spanning tree counts, the determinant has absolute value at most
+\begin{equation}\label{eq:treepair}
+ \min(\tau_1,\tau_2)\le\sqrt{\tau_1\tau_2}.
+\end{equation}
+We may replace loops by nonloop edges independently for upper bounds.
+
+\begin{lemma}\label[lemma]{lem:tree}
+For any connected loopless multigraph with $s\ge2$ vertices, $d$ edges and Laplacian $L$, and any $\lambda>0$, put $H=8/3$, $c=\log H-1$. Then
+\[
+ \log\det(L+\lambda\id)\le d\log\rho+c(s-d/2)+\lambda s/H.
+\]
+\end{lemma}
+\begin{proof}
+Let $a$ run over directed edges, $\bar a$ the reverse, $a^-,a^+$ the tail and head, and $D_v$ the degree of $v$. Solve
+\[
+ q_a=\left(\lambda+D_{a^-}-
+            \sum_{b^+=a^-,\ b\ne\bar a}q_b\right)^{-1},\qquad
+ h_v=\lambda+D_v-\sum_{b^+=v}q_b .
+\]
+Simultaneous iteration for $q$ from zero is increasing and bounded by $1/(1+\lambda)$, by induction. Its limit satisfies the equations, $h_v>0$ and $h_{a^-}q_a=1-q_a q_{\bar a}$. The nonnegative matrix
+\[
+ B_{ab}=q_a\one_{b^+=a^-,\ b\ne\bar a}
+\]
+satisfies $By=y-\lambda q<y$ for $y_a=1-q_a>0$. After diagonal conjugation its maximum row sum is less than one. Thus
+$\det(\id-B)=\exp(-\sum_{j\ge1}\operatorname{tr}(B^j)/j)\le1$.
+
+Write $Q=\operatorname{diag}(q_a)$, let $P$ reverse edges, and set $T_{av}=\one_{a^-=v}$, $U_{va}=\one_{a^+=v}$. Factoring $\id-B=\id+QP-QTU$ and using $\det(\id-XY)=\det(\id-YX)$ gives
+\[
+ \det(\id-B)=\prod_{e=\{a,\bar a\}}(1-q_aq_{\bar a})\,
+ \frac{\det(L+\lambda\id)}{\prod_v h_v}.
+\]
+Indeed the $a$-entry of $(\id+QP)^{-1}QTf$ is $(f_{a^-}-q_{\bar a}f_{a^+})/h_{a^-}$. Using $q_{\bar a}/h_{a^-}=q_a/h_{a^+}$ gives $\id-U(\id+QP)^{-1}QT=(L+\lambda\id)\operatorname{diag}(1/h_v)$.
+
+For an edge $e=\{a,\bar a\}$ set
+\[
+ x=(1-q_{\bar a})/h_{a^-},\qquad y=(1-q_a)/h_{a^+}.
+\]
+Then $x=q_a(1-q_{\bar a})/(1-q_aq_{\bar a})$ and likewise for $y$. Thus $x+y<1$. The end values at $v$ sum to $1-\lambda/h_v$. It follows that
+\[
+ \log\det(L+\lambda\id)\le\sum_e F(x,y)+\sum_v\frac{\lambda}{h_v}\log h_v,
+\]
+where, using $q_a=x/(1-y)$,
+\begin{align*}
+ F(x,y)&=x\log h_{a^-}+y\log h_{a^+}-\log(1-q_aq_{\bar a})\\
+ &=g(x)+g(y)-(1-x-y)\log(1-x-y),\\
+ g(x)&=-x\log x+(1-x)\log(1-x).
+\end{align*}
+For fixed $t=x+y<1$ this is maximized at $x=y=t/2$, since its derivative in $x$ with $y=t-x$ is $\log(y(1-y)/(x(1-x)))$. Now $F(t/2,t/2)$ is concave on $(0,1)$ as $g''(t/2)<0$. Its value and derivative at $t=1/2$ are $\log\rho$ and $c$. Summing the tangent bounds gives
+\[
+ \log\det(L+\lambda\id)\le
+ d\log\rho+c(s-d/2)+\sum_v\lambda(\log h_v-c)/h_v .
+\]
+The maximum of $(\log h-c)/h$ for $h>0$ is $1/H$, at $h=H$.
+\end{proof}
+
+\begin{proof}[Proof of \cref{prop:tree}]
+Let $s=r'+1$. Each principal cofactor of the Laplacian is the tree count $\tau$, by writing the Laplacian as the product of the incidence matrix with its transpose and expanding by Cauchy--Binet. Hence the $r'$ positive eigenvalues have product $s\tau$ and sum $2d$. By convexity of $\log(1+\lambda/x)$ on $x>0$,
+\[
+ \det(L+\lambda\id)\ge
+ \lambda s\tau(1+\lambda r'/(2d))^{r'}.
+\]
+Use this and \cref{lem:tree} for both contracted graphs with $\lambda=2H/s$ separately in each. The average of $s_j-d/2$ is one. Also $x\log(1+(H/d)x/(x+1))$ is convex on $x>0$, with second derivative
+\[
+ x^{-1}\left((1+x)^{-2}-(1+(1+H/d)x)^{-2}\right)>0 .
+\]
+Averaging the two logarithmic estimates at $r_1+r_2=d$ yields
+\[
+ \sqrt{\tau_1\tau_2}\le\rho^d\frac{\e}{2}
+ \left(1+\frac{8}{3(d+2)}\right)^{-d/2}.
+\]
+The prefactor of $\rho^d$ is at most $1/\rho$ for $d\ge8$. At eight this is $\e\rho/2<(19/15)^4$, and $d\log(1+H/(d+2))$ is increasing by $\log(1+z)\ge z/(1+z)$. For $3\le d\le7$ the central binomial bounds $3,6,10,20,35$ respectively are less than $\rho^{d-1}$. At $d\le2$ the admissible part is one. This proves the exponential bound.
+
+For the two small cases, use $\tau\le (2d/r')^{r'}/s$ by the arithmetic-geometric mean inequality on the positive eigenvalues. Taking $r'=\min(r_1,r_2)$ gives at most 16 for $d\le6$, so the admissible part is at most 13. For $d=7$ the bound gives at most 25. To exceed 19 with admissible order thus requires 23 and $r'=3$. The four-vertex graph must be $K_4$ with one edge doubled. Indeed a loop leaves only six usable edges. If a pair is missing, view the graph as a weighted four-cycle, with one diagonal of multiplicity $b$ and cycle-edge multiplicities averaging $a$, where $4a+b=7$. Trees avoiding the diagonal contribute at most $4a^3$ by averaging two multiplicities at a time in the elementary symmetric sum of degree three. Those using the diagonal contribute at most $4a^2 b$ by the arithmetic-geometric mean inequality on the two sums of weights at the other vertices. The total is at most $4a^2(7-3a)\le5488/243<23$.
+
+The doubled $K_4$ has 24 spanning trees. The determinant would have absolute value 23, so exactly 23 of the trees must have complements that are trees in the other graph, by parity of the signed expansion. Let $N$ be the $3\times7$ binary matrix whose rows are a basis for the kernel of that other graph's reduced incidence matrix over $\mathbb F_2$ (vertices index rows of the incidence matrix). A three-set is a basis of $N$ exactly when its complement is a tree, since projection of the kernel onto the three coordinates must be injective.
+
+Omit either copy of the doubled edge. At least 15 of the 16 trees of the resulting $K_4$ are bases of the corresponding six columns of $N$. Every pair extends to at least three trees, so the columns are nonzero and distinct. Among six distinct nonzero vectors in $\mathbb F_2^3$ there are four dependent triples, each vector appearing twice. Indeed each vector has five possible partners and exactly one sum is the missing nonzero vector. The four triangles of $K_4$ have the same incidence counts at the six edges. The two families cannot differ by just one replacement since their incidence counts agree. Thus all 16 trees are bases. Applying the argument after each omission shows that all 24 complements are trees, a contradiction.
+
+For $C_m$ apply the result to the split systems after \eqref{eq:contract}. Products preserve the exponential bound since group orders multiply while ordinary degrees add. This proves the proposition.
+\end{proof}
+

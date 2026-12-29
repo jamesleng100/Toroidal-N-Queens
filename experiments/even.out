@@ -1,0 +1,58 @@
+m = 2
+   (2,) gives -3
+  L_2 in characteristic 0 = -3
+  L_2 in characteristic 5 = -3
+  L_2 in characteristic 7 = -3
+  L_2 in characteristic 11 = -3
+  L_2 in characteristic 13 = -3
+  L_2 in characteristic 17 = -3
+
+m = 4
+   (2, 2) gives -432
+   (4,) gives 24
+  L_4 in characteristic 0 = -408
+  L_4 in characteristic 5 = -408
+  L_4 in characteristic 7 = -408
+  L_4 in characteristic 11 = -408
+  L_4 in characteristic 13 = -408
+  L_4 in characteristic 17 = -408
+
+m = 6
+   (2, 2, 2) gives -298080
+   (2, 4) gives 34560
+   (6,) gives -6240
+  L_6 in characteristic 0 = -269760
+  L_6 in characteristic 5 = -269760
+  L_6 in characteristic 7 = -269760
+  L_6 in characteristic 11 = -269760
+  L_6 in characteristic 13 = -269760
+  L_6 in characteristic 17 = -269760
+
+m = 8
+   (2, 2, 2, 2) gives -506217600
+   (2, 2, 4) gives 89994240
+   (2, 6) gives -25159680
+   (4, 4) gives -1290240
+   (8,) gives 3286080
+  L_8 in characteristic 0 = -439387200
+  L_8 in characteristic 5 = -439225920
+  L_8 in characteristic 7 = -439387200
+  L_8 in characteristic 11 = -439387200
+  L_8 in characteristic 13 = -439387200
+  L_8 in characteristic 17 = -439387200
+
+m = 10
+   (2, 2, 2, 2, 2) gives -1611751115520
+   (2, 2, 2, 4) gives 387207475200
+   (2, 2, 6) gives -132465715200
+   (2, 4, 4) gives -13586227200
+   (2, 8) gives 28391731200
+   (4, 6) gives 3019161600
+   (10,) gives -4395202560
+  L_10 in characteristic 0 = -1343579892480
+  L_10 in characteristic 5 = -1342592858880
+  L_10 in characteristic 7 = -1343579892480
+  L_10 in characteristic 11 = -1343579892480
+  L_10 in characteristic 13 = -1343579892480
+  L_10 in characteristic 17 = -1343579892480
+

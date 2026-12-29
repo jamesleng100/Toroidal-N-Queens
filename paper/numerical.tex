@@ -1,0 +1,188 @@
+\section{Computing higher coefficients}\label{sec:numerical}
+
+This section reports finite computations for the expansion in \cref{th:queens}. The relative asymptotic, the first correction, the expansion machinery and the first order at which arithmetic matters were proved without these computations. We use $[d\mid n]=\one_{d\mid n}$ in the formulas below.
+
+\subsection{Values and the exact inputs}
+For cyclic boards the results through degree six are
+\begin{align}
+ a_1(n)&=2,\qquad a_2(n)=-19/6,\notag\\
+ a_3(n)&=-1411/15+8[5\mid n],\notag\\
+ a_4(n)&=-286201/360+576[5\mid n]+164[7\mid n],\label{eq:computed}\\
+ a_5(n)&=370481/210-\tfrac{76}3[5\mid n]+12324[7\mid n]
+             +880[11\mid n]+48[13\mid n],\notag\\
+ a_6(n)&=\tfrac{10759085147}{32400}-\tfrac{12583228}{15}[5\mid n]
+                      +\tfrac{1207502}{3}[7\mid n]\notag\\
+       &\qquad +272080[11\mid n]+109968[13\mid n]+9312[17\mid n]+576[19\mid n].\notag
+\end{align}
+In particular the shifts at a given prime need not have the same sign from one order to the next.
+
+Here are the connected inputs. Write $C_m^*$ for the generic specialization, setting every $h_A$ equal to one. The terms of degree zero to two were given in \cref{sec:corrections}, with all entries zero for $m>6$ in those degrees. The entries through degree five, including zeros implied by \eqref{eq:filtration}, are
+\[
+\begin{array}{c|rrr}
+\toprule
+m &[u^3]C_m^*&[u^4]C_m^*&[u^5]C_m^*\\
+\midrule
+2 &0&0&0\\
+3 &352&-192&32\\
+4 &600&-31614&75096\\
+5 &-450048&2662080&-6877440\\
+6 &3059040&2154720&-275313600\\
+7 &50888880&-1322596800&15812971920\\
+8 &-439387200&7783337520&16849990080\\
+9 &0&154115619840&-6146751864960\\
+10&0&-1343579892480&32706383109120\\
+11&0&0&757415372313600\\
+12&0&0&-6651794788531200\\
+\bottomrule
+\end{array}
+\]
+Put $x_p=g_p-1$, $g_p=|G[p]|$. The nonzero entries of $C_m-C_m^*$ through ordinary degree five are given by
+\[
+\begin{array}{c|rrl}
+\toprule
+m &[u^3]&[u^4]&[u^5]\\
+\midrule
+5 &240x_5&0&0\\
+6 &0&90720x_5+19680x_7&720000x_5\\
+7 &0&201600x_5&-25452000x_5+6975360x_7+443520x_{11}+20160x_{13}\\
+8 &0&161280x_5&178698240x_5+33223680x_7\\
+9 &0&0&425295360x_5+13547520x_7\\
+10&0&0&987033600x_5\\
+\bottomrule
+\end{array}
+\]
+The entries in this second table are valid for all abelian groups of admissible order. Indeed \cref{prop:tree} forces all the nontrivial $A$ in these degrees to have order a prime at most 13. To pass to cyclic boards substitute $x_p=(p-1)[p\mid n]$.
+
+
+The generic inputs at degree six are
+\[
+\begin{array}{c|r@{\qquad}c|r}
+\toprule
+m &[u^6]C_m^*&m &[u^6]C_m^*\\
+\midrule
+3 &0&9 &118355849740800\\
+4 &-70632&10 &185365109664000\\
+5 &2077440&11 &-42143354154316800\\
+6 &2454952560&12 &205168585690252800\\
+7 &-102166968960&13 &5508198974909030400\\
+8 &-2313206904960&14 &-48634230651342336000\\
+\bottomrule
+\end{array}
+\]
+The arithmetic additions are still linear in the $x_p$ since $|A|\le19$ for a connected term. At degree six the coefficients of $x_5,x_7,x_{11},x_{13}$ are as follows. The only remaining ones are at $m=8$, namely $23466240x_{17}+1290240x_{19}$.
+\[
+\begin{array}{c|rrrr}
+\toprule
+m &x_5&x_7&x_{11}&x_{13}\\
+\midrule
+6 &-900000&0&0&0\\
+7 &712575360&119024640&0&0\\
+8 &-4041515520&-611412480&1073157120&398845440\\
+9 &-172687334400&11563776000&17418240&-267079680\\
+10&955161849600&118313395200&1335398400&0\\
+11&824202086400&121347072000&0&0\\
+12&7775153971200&5109350400&0&0\\
+\bottomrule
+\end{array}
+\]
+
+For clarity, put $E_j(t)=\sum_m t^m[u^j]C_m/m!$ for $1\le j\le6$, and define $B_0(t)=1$, $B_j(t)=j^{-1}\sum_{h=1}^j h E_h(t)B_{j-h}(t)$. These are the coefficients of $\exp(\sum_{j=1}^6 u^j E_j(t))$ through degree six by differentiation in $u$. Thus the table gives \eqref{eq:computed} by the finite operations
+\[
+ a_j=\left.\sum_{h=0}^j\e^{3t^2/2}V_h(D)
+       \left(\e^{-3t^2/2}B_{j-h}(t)\right)\right|_{t=1}.
+\]
+In the general abelian case denote these same expressions in $x_p$ by $a_j(G)$, with $a_0(G)=1$. In particular the sixth ordinary coefficient is
+\begin{align*}
+ a_6(G)&=\tfrac{10759085147}{32400}-\tfrac{3145927}{15}x_5+\tfrac{603751}{9}x_7\\
+ &\quad+27208x_{11}+9164x_{13}+582x_{17}+32x_{19}+2x_5^2.
+\end{align*}
+There is a distinction between ordinary degree and precision uniform in $G$. With the additional connected terms described below we obtain
+\begin{equation}\label{eq:abel6}
+ \frac{R(G)}{n^2|\calB(G)|}=
+ \e^{-3/2}\left(\sum_{j=0}^6 a_j(G)u^j+\tfrac{3052}{3}g_5^2 u^7+O(u^6)\right).
+\end{equation}
+This is a uniform expansion through effective order five. The bounded part of $a_6$ is included for comparison with cyclic groups.
+
+\subsection{Finite sums used for verification}
+We describe the computation so that entries can be checked without full-board counts. For $m\le8$ use the four partitions in \eqref{eq:connected} with positive cell measure $\nu$ and allow disconnection. This gives $H_m$ by \eqref{eq:smith}. The table \code{experiments/partial.csv} stores all degrees through $2m-2$ with the nontrivial admissible Smith factors. For instance the coefficients of $u^{12}$ in $H_7^*,H_8^*$ are respectively $21746211840$ and $16330624564572$. Apply \eqref{eq:W} and use
+\[
+ C_m=W_m-\sum_{j=1}^{m-1}\binom{m-1}{j-1} C_j W_{m-j}.
+\]
+This already gives the full cubic correction. A separate recurrence based on intersections of lines through earlier points agrees with all 61 generic entries compared through degree eleven.
+
+For larger $m$ a smaller sum uses only low ranks. For each connected system of four partitions on $m$ rows, let $r_K$ be its comparison rank over $K=\Q$ or $\mathbb F_p$. Consider the space of dependencies on the comparisons, written as block-sum-zero frequencies with the two row relations in the proof of \cref{lem:connected}. This description follows by taking any tree on each block. The two frequencies in the last two columns of a row determine the other two. Denote the span of these two linear functionals on the dependency space by $U_v$, for $v\in[m]$. Keep only systems with all $U_v\ne0$. Set
+\begin{align*}
+ S_m(K,r)&=\sum_{r_K=r} w(\pi),\\
+ D_m(K,r)&=\sum_{r_K=r} w(\pi)\,
+        |\{U_v:\dim U_v=1\}|,
+\end{align*}
+counting distinct lines in the second formula. Write $r_0=m+\ceil{m/2-1}$. Then the coefficients of the first two possible powers in $C_m$ are, respectively,
+\[
+ S_m(K,r_0),\qquad S_m(K,r_0+1)-D_m(K,r_0).
+\]
+Here $K=\Q$ gives the generic polynomial and $K=\mathbb F_p$ the specialization on groups $(\Z/p\Z)^a$, in powers of $u=p^{-a}$. For the latter each of the $a$ components of the stress is independent in the counting formula. The proportion avoiding zero rows is $1-u|\{U_v:\dim U_v=1\}|+O_m(u^2)$ by inclusion-exclusion. For growing prime boards the same calculation uses the rational ranks because all ranks in the finite sum stabilize. The dimension argument in \cref{lem:connected} gives $r_K\ge r_0$ under the stated condition by using an infinite extension of the field to choose a stress.
+
+
+The generic sums beyond eight rows are
+\[
+\begin{array}{c|r|r|r}
+\toprule
+m&S_m(\Q,r_0)&D_m(\Q,r_0)&S_m(\Q,r_0+1)\\
+\midrule
+9&154115619840&1881481996800&-4265269868160\\
+10&-1343579892480&-12610524165120&20095858944000\\
+11&757415372313600&10901923933824000&-31241430220492800\\
+12&-6651794788531200&-76111661767680000&129056923922572800\\
+\bottomrule
+\end{array}
+\]
+For $m=9,10$ the differences $S_m(\mathbb F_p,r_0)-S_m(\Q,r_0)$ are exactly the coefficients of $x_p$ in the last column of the arithmetic table. Indeed the first ordinary degree is four and its coefficient is constant. The next degree has only the prime terms indicated there. As above, no connected term of ordinary degree six or more can reach effective order four.
+
+The larger finite sums were evaluated by generating closures, adding every forced comparison in each color, and summing over refinements that preserve rank. In the stress space each extra part in a split block adds a block-sum constraint. The rank is preserved if and only if these extra constraints are independent, by subtracting the stress dimension from the number of comparisons. The detailed generation rules, proofs and checks are in \code{notes/sub10.md} and \code{notes/lead12.md}. The independent computations include an enumeration by nonzero incidences in \code{notes/fast.md} and a tree formula for even sizes in \code{proofs/even.md}. The command
+\[
+ \code{python3 experiments/check_coefficients.py --fifth}
+\]
+cross-checks the stored inputs and evaluates the formulas with exact rational arithmetic. See \code{notes/arithmetic.md} for the generation of the input tables.
+
+\subsection{Checks specific to degree six}
+On nine and ten rows we also need the next term of the stress inclusion-exclusion. Each plane in the dual stress space which occurs as a row span or as the sum of two distinct row lines contributes $j-1$, with $j$ the number of distinct row lines it contains. Indeed the sum of contributions from all subspaces of that plane, including the plane itself, is zero by inclusion-exclusion over all row spaces contained in it. The terms from the zero space and the lines sum to $1-j$. The rational calculations at these sizes use 15263 and 136686 covered closures, respectively, up to row permutations and the eight symmetries of the directions. The sums at the first two ranks on eleven and twelve rows and the two leading terms on thirteen and fourteen rows complete the generic table.
+
+For the arithmetic calculation, degree $i$ on an elementary $p$-group has effective degree $i-\dim A[p]$. At effective degree five, terms of ordinary degree above six in a connected coefficient can come only from $g_5^2 u^7$. Here are details of the small index exclusions. For $i\ge9$ use $\rho^i<5^{i-5}$, with $\rho$ as in \cref{prop:tree}. For $i=8$ the graphs in \eqref{eq:treepair} have at most nine edges, and the smaller rank $r$ is at most four. For $r=1,\ldots,4$ the Laplacian arithmetic-geometric mean bound $(18/r)^r/(r+1)$ is below 125. Rank zero gives one tree. For $i=7$ the same argument with eight edges excludes 49 except possibly at rank four. For that rank use eight nonloop edges on five vertices, adding edges if necessary. The four positive Laplacian eigenvalues sum to 16. Unless the graph is simple with balanced degrees, their squared sum is at least 70 by $\operatorname{tr}(L^2)=\sum_v d_v^2+2\sum_{v<w}m_{vw}^2$ with edge multiplicities $m_{vw}$. The mean of the six pairwise products is therefore at most $186/12$. Their geometric mean bounds the square root of the product of the four eigenvalues. Thus the number of trees is at most $(186/12)^2/5<49$. In the remaining case the graph is $K_5$ minus two disjoint edges, with 45 trees by the spectrum $0,3,3,5,5$. This leaves only $(\Z/5)^2$ at degree seven with $w(A)\ge2$.
+
+Write $D_m^*=[u^7g_5^2]C_m$. The entries are zero through eight rows by the partial table. Through these sizes each arithmetic input needs at least five rows, so products in the logarithm cannot give two such factors. Above twelve rows the entries vanish by \eqref{eq:filtration}. Four further finite checks give
+\[
+ D_9^*=307480320,\quad D_{10}^*=-958003200,\quad D_{11}^*=D_{12}^*=0 .
+\]
+For nine and ten rows the characteristic-five closures of the relevant rank have 33 and 12 classes, respectively, whose rank rises by two over the rationals. For eleven and twelve rows the rise is at most one at minimum rank. The proof of these reductions, including the effects of row-zero conditions, and the algorithms for these finite checks are in \code{notes/lead14.md} and \code{notes/six.md}.
+
+It follows for $m=9,\ldots,12$ that the coefficient of $u^6 x_p$ in $C_m$ is
+\[
+ [u^5]C_m^{(p)}-[u^5]C_m^*+[u^5x_p]C_m-\one_{p=5}D_m^*,
+\]
+where $C_m^{(p)}$ uses the actual powers of $u$ on elementary $p$-groups. Indeed $x_p=u^{-1}-1$ on them. For $m=11,12$ only the difference of leading terms remains. The new table entries were computed by the procedures in \code{notes/six.md}, \code{notes/sub12.md} and \code{notes/lead14.md}. The commands
+\begin{center}
+\code{python3 experiments/six.py --sympy}\\
+\code{python3 experiments/six_elementary.py}
+\end{center}
+use the stored inputs. They compare a direct series evaluation and the Euler operators, check all 64 divisibility profiles and compare the effective expansion on elementary groups to a direct characteristic-$p$ calculation.
+
+Finally, at ordinary degree seven and effective degree five, the only term to retain is proportional to $g_5^2$. A product involving different primes has $w=1$ if each occurs only once. Two nonconstant connected factors have minimum ordinary degree six and effective degree four. To contribute here they must both be at five-torsion and have degrees $3,4$, or $3,3$ with one other ordinary degree. Three nonconstant factors already cost at least six effective degrees. The same bounds exclude any product of effective degree at most five and ordinary degree above seven. The connected contribution from the $D_m^*$ divided by $m!$ sums to $1750/3$. At $t=1$ the degree-three and degree-four linear coefficients at $g_5$ in the exponent are $2$ and $170$. Their product contributes $340$. The term $2t^{10}$ from squaring the degree-three term gives $-14$ after multiplication by $E_1$ and evaluation at one, and $108$ from the action of $V_1(D)$ including the Gaussian. These contributions sum to $3052/3$, giving \eqref{eq:abel6}.
+
+\subsection{Comparison with full-board counts}
+For a truncation after $q$ terms beyond the leading one, let $\epsilon_q$ denote its value divided by $T(n)$, minus one. The following examples illustrate the size of the discrepancies. In particular, for these small boards including additional terms need not improve the approximation.
+\[
+\begin{array}{c|r|rrrr}
+\toprule
+ n&T(n)&\epsilon_0&\epsilon_1&\epsilon_5&\epsilon_6\\
+ \midrule
+ 17&140692&-0.487637&-0.427359&-0.447023&-0.439777\\
+ 19&820496&-0.142193&-0.051897&-0.075808&-0.069743\\
+ 23&128850048&-0.165051&-0.092447&-0.106043&-0.104170\\
+ 25&1957725000&-0.157513&-0.090114&-0.099346&-0.101095\\
+ 29&605917055356&-0.058389& 0.006550&-0.001605&-0.001079\\
+ 31&13404947681712&-0.053722& 0.007328& 0.000465&0.000819\\
+\bottomrule
+\end{array}
+\]
+Our direct search goes through order 25. The last two counts are from \cite{OEIS}. The computation in \code{experiments/compare.py} uses the coefficients without fitting them to these data.
+

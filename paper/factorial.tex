@@ -1,0 +1,42 @@
+\section{A factorial error bound for cyclic boards}\label{sec:factorial}
+
+The preceding argument computes the expansion to any fixed order. In the cyclic case the error can be controlled as the order grows. This gives a second way to sum the sparse supports, using cancellation among equality patterns. For background on characteristic quasi-polynomials of arrangements and their group versions see \cite{KTT,LTY}. We prove the coefficient estimate needed here directly.
+
+\begin{theorem}\label{th:factorial}
+There are absolute constants $B,C>0$ such that for all sufficiently large admissible $n$ and every integer $q\ge0$,
+\begin{equation}\label{eq:fac}
+ \left|\frac{T(n)}{\e^{-3/2}n^3(n!)^3/n^{2n}}
+       -\sum_{j=0}^q\frac{a_j(n)}{n^j}\right|
+ \le C B^{q+1}\frac{(q+1)!}{n^{q+1}},\qquad a_0(n)=1 .
+\end{equation}
+Moreover $|a_j(n)|\le C B^j j!$. In particular truncation at $q=\floor{c n}$ for a sufficiently small absolute $c>0$ gives exponentially small relative error.
+\end{theorem}
+
+\input{greedy}
+Define $W_m(z;n)$ and $C_m(z;n)$ by \eqref{eq:W} and the formal logarithm, even for $m>n$. These are polynomials, with $C_1=0$ and $C_m$ divisible by $z^{\ceil{m/2-1}}$ for $m\ge2$. Indeed \eqref{eq:filtration} holds symbolically and $W_m$ is recovered by the formal exponential. Equivalently, for each fixed $m$ vary the board size through the infinite admissible arithmetic progression on which all relevant gcd values are fixed, and apply \cref{lem:connected}. The statement for the formal polynomials therefore includes small $n$ as well.
+
+\input{disks}
+Put $b_0(z;n)=1$ and write $\beta_{m,j}(n)=[z^j]b_m(z;n)$. For $m\ge1$ we have
+\begin{equation}\label{eq:beta}
+ |\beta_{m,j}(n)|\ll 4^{-m}(m/\rho)^j,\qquad
+ \sum_{m\ge0}\beta_{m,j}(n)=\e^{-3/2}a_j(n).
+\end{equation}
+The first assertion is Cauchy's estimate. For the second, the formal identity
+\[
+ \sum_{m\ge0}b_m(z;n)t^m
+   =\left(\sum_{a\ge0}z^a V_a(D)\right)
+       \exp\left(\sum_{m\ge2}C_m(z;n)\frac{t^m}{m!}\right)
+\]
+holds coefficientwise in $t,z$. The coefficient of $z^j$ on the right involves only $C_m$ with $m\le2j+2$ by divisibility. It is exactly the expression used in \eqref{eq:series} and \eqref{eq:Pj}. Both sides at this degree converge at $t=1$, giving \eqref{eq:beta}. In particular $|a_j(n)|\ll B^j j!$, using $\sum_{m\ge1}4^{-m}m^j\le j!\sum_{m\ge1}(\e/4)^m$.
+
+Reduce $\delta$ if necessary so that $\delta<\rho/2$. For $m\le\delta n$, $b_m=b_m(1/n;n)$ and the Taylor remainder through degree $q$ for $m\ge1$ is $\ll4^{-m}(m/(\rho n))^{q+1}$. For $m>\delta n$ the sum of the absolute values of the Taylor terms through degree $q$ is
+\[
+ \ll (q+1)4^{-m}\left(1+(m/(\rho n))^{q+1}\right).
+\]
+Sum these bounds and use the preceding factorial estimate for the moments of $4^{-m}$. Both the remaining geometric tail $O((q+1)4^{-\delta n})$ and the localization error $O(\e^{-bn})$ in \eqref{eq:reduction} fit in \eqref{eq:fac}, since $\e^{-x}\le(q+1)!/x^{q+1}$ and $q+1\le2^{q+1}$. Increasing $B,C$ gives \cref{th:factorial}. The last assertion follows from $(q+1)!\le(q+1)^{q+1}$.\hfill$\square$
+
+
+\begin{remark}
+One has even $\sum_d|\lambda_{j,d}|\ll B^j j!$ in \eqref{eq:lambdad} for a suitable absolute $B$. Work in the algebra of finite combinations of $\one_{d\mid n}$ with $(d,6)=1$, with the sum of absolute coefficients as norm. The basis elements are independent by evaluation in increasing order of $d$, and their products correspond to least common multiples, so the norm is submultiplicative. In the proof of \eqref{eq:Hcoef}, take all maps $\alpha:L\to\Q/\Z$ of finite image order $d$ coprime to six with weight $\one_{d\mid n}$. Each basis allows at most $2^r$ such maps, since they factor through the quotient by its lattice. Thus \eqref{eq:Hcoef} holds in the coefficient norm. The divisibility of $C_m$ holds in this algebra by independence. Applying the remaining absolute coefficient bounds in this norm gives the claim. More explicitly, on series in $z$ use the sum of the coefficient norms times $(\rho/m)^j$ at degree $j$. The exponential estimate bounds this norm of $W_m/m!$ by $O(8^{-m})$, and the denominator product costs at most $(1-\rho)^{-3m}$. Thus the estimate for $\beta_{m,j}$ in \eqref{eq:beta} holds in the same coefficient norm, as required.
+\end{remark}
+

@@ -1,0 +1,21 @@
+\subsection{Allowing a small exceptional set of positions}
+For the uniformity results we need a version with a polynomial multiplier. This permits us to prescribe a sparse projection in several slots while localizing the remaining permutation slots.
+
+\begin{corollary}\label[corollary]{cor:multiplier}
+Assume the hypotheses of \cref{th:loc}, fix sufficiently small $\delta>0$ and fix $C_0\ge1$. There are $\lambda_0,b>0$ such that for $0\le l\le\lambda_0 n$ and any polynomial $Y$ satisfying
+\[
+ |Y(z)|\le C_0^l\prod_i\norm{z_i}^l ,
+\]
+one has
+\[
+ \calC(YX^{n-l})=
+ \sum_{h\in\calH}
+ \calC\left(Y\sum_{0\le j\le\delta n-l}
+              \binom{n-l}j A_h^{\,n-l-j} B_h^j\right)
+ +O(\e^{-(k+b)n}).
+\]
+\end{corollary}
+\begin{proof}
+Apply the same deformation. First require $l\le\delta n/2$. On the bounded ball use the same estimates divided by $V^{n-l}$ for the factors other than $Y$. In \eqref{eq:far} the number of summands counted with binomial coefficients is at most $\e^{nH(\delta)}$ and the exponent of $A_h$ is at least $(1-\delta)n$. In \eqref{eq:near} the first factor is at most $2^{-\delta n/2}$, still giving a fixed exponential gain because $\eta^3=o(\delta)$. Away from all neighborhoods the gain from $|X(u)|$ uses at least $n/2$ factors. The estimates involving $Q$ and the radial weights are unchanged. Thus all gains before inserting $Y/V^l$ are bounded below by fixed positive constants in the exponent per position. On the outer region the bound with $3\rho^{2k}$ in the proof of \cref{th:loc} works with $3C_0\rho^{2k}$. Choose $\gamma$, then $\eps,R,\tau$ accordingly. On the ball $|Y|/V^l\le(C_0(R/\gamma)^k)^l$. After fixing those parameters, choose $\lambda_0$ so small that this last factor leaves at least half the exponential gain.
+\end{proof}
+
