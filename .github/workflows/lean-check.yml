@@ -6,7 +6,7 @@ permissions:
   contents: read
 jobs:
   lean:
-    if: github.event.before == 'ec2471c8afdf8c7447a825ee84eca313c958dc0f' && github.repository == 'jamesleng100/Toroidal-N-Queens'
+    if: github.event.before == 'aeadf0bc67a32bdff3197d56335d4b44270fbb69' && github.repository == 'jamesleng100/Toroidal-N-Queens'
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:

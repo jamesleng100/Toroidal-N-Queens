@@ -35,6 +35,7 @@ private theorem coin_update (q : ℝ) (u : Sample m n) (s : Finset (Fin m))
 private def partBill (q : ℝ) (p : Order m) (s : Finset (Fin m)) (u : Sample m n) : ℝ :=
   ∏ i ∈ s, coin q u (past p i) (u i).1
 
+omit [NeZero n] in
 private theorem part_update (q : ℝ) (p : Order m) (s : Finset (Fin m))
     (u : Sample m n) {i : Fin m} (hi : i ∈ s) (hmax : ∀ j ∈ s, p j ≤ p i) (v : Pick n) :
     partBill q p s (update u i v) = coin q u (past p i) v.1 * partBill q p (s.erase i) u := by

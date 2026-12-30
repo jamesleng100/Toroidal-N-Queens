@@ -16,6 +16,7 @@ namespace ToroidalQueens.Local
 
 variable {I : Type} [DecidableEq I] {n : ℕ} [NeZero n]
 
+omit [NeZero n] in
 private theorem singles_update (s : Finset I) (f : I → ZMod n) (i : I) {j : I} (hj : j ∈ s) :
     (singles s f).card ≤ (singles s (update f i (f j))).card + 2 := by
   have hs : ((singles s f).erase i).erase j ⊆ singles s (update f i (f j)) := by
@@ -34,6 +35,7 @@ private theorem singles_update (s : Finset I) (f : I → ZMod n) (i : I) {j : I}
   rw [card_erase_eq_ite, card_erase_eq_ite] at h
   split_ifs at h <;> omega
 
+omit [NeZero n] in
 private theorem singles_erase {s : Finset I} {f : I → ZMod n} {i j : I}
     (hj : j ∈ s) (hij : i ≠ j) (hf : f i = f j) :
     singles s f ⊆ s.erase i := by

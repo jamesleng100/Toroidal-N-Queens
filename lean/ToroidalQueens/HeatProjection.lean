@@ -53,6 +53,7 @@ omit [DecidableEq ι] in
 theorem proj_star (v : ι → ℂ) (j k : ι) : conj (proj v j k) = proj v k j := by
   simp [proj, mul_comm]
 
+omit [DecidableEq ι] in
 theorem proj_sq (v : ι → ℂ) (i k : ι) :
     ∑ j, proj v j i * conj (proj v j k) = proj v k i := by
   by_cases h : energy v = 0
@@ -73,6 +74,7 @@ theorem covariance (v : ι → ℂ) (i k : ι) :
   simp only [comp, Pi.sub_apply, map_sub, sub_mul, mul_sub, sum_sub_distrib, proj_sq]
   simp [axis, proj_star, eq_comm (a:=k) (b:=i)]
 
+omit [DecidableEq ι] in
 theorem proj_trace (v : ι → ℂ) : ∑ j, energy (proj v j) ≤ 1 := by
   by_cases h : energy v = 0
   · simp [energy, proj, show (∑ i, ‖v i‖^2) = 0 from h]

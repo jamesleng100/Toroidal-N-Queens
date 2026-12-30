@@ -31,9 +31,8 @@ private theorem exp_sum_le {I : Type} [Fintype I] (a : I → ℝ) (b : ℝ)
         (Real.exp_pos b).le).trans_eq ?_
       rw [← Real.exp_add, show b + (a i - b) = a i by ring]
 
-variable {m n : ℕ} [NeZero n]
+variable {m n : ℕ}
 
-omit [NeZero n] in
 theorem bill_eq (q : ℝ) (u : Sample m n) (p : Order m) :
     q^solos u * bill q u p = q^gains u p * (m : ℝ)^reps u p := by
   simp only [bill, coin, prod_mul_distrib, prod_pow_eq_pow_sum, gains, gain, reps, rep,

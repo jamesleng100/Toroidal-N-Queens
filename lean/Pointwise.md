@@ -41,7 +41,25 @@ Here $E$ is the total squared norm. The elementary inequality $1+x\le e^x$ and a
 
 If $u$ is near $v$ in all four blocks, the error $|X(u)-A_v(u)|$ is at most $4\eta^3$. Decompose the twisted inputs into constants and centered vectors. Pairwise bijectivity cancels the terms with one or two centered inputs. Each of the four remaining grouped terms has at least three small factors. If $u$ is far from $v$ then $|A_v(u)|\le 1-\eta^2/2$.
 
-The [binomial estimates](ToroidalQueens/PointwiseTails.lean) use these two inequalities on opposite tails. Under perturbations $|X(z)-X(y)|\le\gamma^5$ and $|A_v(z)-A_v(y)|\le\gamma^5$ for all $v$, they control the retained terms of every far phase and the omitted terms of the unique near phase, if one exists. When there is no near phase, stability and the displayed radial estimate together bound $X(z)^n$. Summing over $n^3$ phases and absorbing the polynomial factor gives
+### Choosing one cutoff for both tails
+
+Write $\delta=t^5$ with $0<t\le 10^{-5}$. Put $\eta=10t^2$, $\kappa=\min(10^{-6},\eta^2/10000)$ and $\gamma=\min(\delta,\kappa)/128$. Call a phase near if all four squared overlaps exceed $1-\eta^2$. The choices in [PointwiseWindow.lean](ToroidalQueens/PointwiseWindow.lean) ensure
+
+$$
+ 8\eta^3\le \delta/8,\qquad
+ -\delta\log\delta+6\delta\le\eta^2/2.
+$$
+
+Suppose $|X(z)-X(y)|\le\gamma^5$ and $|A_v(z)-A_v(y)|\le\gamma^5$ for all $v$. Since $V\ge\gamma^4$, each perturbation costs at most $\gamma V$. Write $x=X(z)$, $a=A_v(z)$. For a set $J$ of degrees and any real $q$ with $q(j-\delta n)\ge0$ on $J$, the triangle inequality and the binomial theorem give
+
+$$
+ \left|\sum_{j\in J}\binom nj a^{n-j}(x-a)^j\right|
+ \le e^{-q\delta n}\left(|a|+e^q|x-a|\right)^n.
+$$
+
+For a far phase take $J=\{0,\ldots,m\}$ and $q=\log\delta$. We have $|a|\le (1-\eta^2/2+\gamma)V$ and $|x-a|\le4V$. For a near phase take $J=\{m+1,\ldots,n\}$ and $q=\log 2$. Now $|a|\le (1+\gamma)V$ and $|x-a|\le(4\eta^3+2\gamma)V$. In both cases the two parameter inequalities give $|a|+e^q|x-a|\le (1+q\delta-\delta/4)V$. Consequently [both tails](ToroidalQueens/PointwiseTails.lean) are bounded by $V^n e^{-\delta n/4}$.
+
+If a near phase exists, its omitted tail accounts for $X(z)^n-P_v(z)$ and all other phases are far. Otherwise we still have to bound $X(z)^n$. Denote the sum of deficits in the radial estimate by $D$. If $D\ge32\gamma$, the bound $|X(z)|\le (1+\gamma)V$ suffices. If $D<32\gamma\le\kappa/4$, each $\rho_d>1/2$ and $D_d<\kappa$. Stability then implies $|X(u)|<1-\kappa$, so $|X(z)|\le (1-\kappa+\gamma)V$. These bounds leave a weighted saving of at least $2\gamma n$ in the exponent for each summand. Summing and absorbing the factor $1+n^3$ gives
 
 $$
  |P(z)|\prod_i (\sqrt n |W_i|)\exp(-n E(y))

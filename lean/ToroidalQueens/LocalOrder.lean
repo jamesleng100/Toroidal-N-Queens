@@ -51,6 +51,7 @@ private theorem straddle_sum {i j k : Fin m} (hj : j ≠ i) (hk : k ≠ i) (hjk 
   rw [hr,hr] at hs
   omega
 
+omit [NeZero n] in
 private theorem three_labels (u : Sample m n) (p : Order m) (i : Fin m) :
     3 ≤ (lone u i).card + (visible u (past p i) (u i).1).card +
       (visible u (past (revp p) i) (u i).1).card := by
@@ -80,6 +81,7 @@ private theorem visible_pos (u : Sample m n) {i j : Fin m} {p : Order m}
   obtain ⟨d,hd⟩ := h
   exact card_pos.mpr ⟨d,mem_filter.mpr ⟨mem_univ _,j,hj,hd⟩⟩
 
+omit [NeZero n] in
 theorem gain_sum (u : Sample m n) (i : Fin m) :
     2 * Fintype.card (Order m) ≤ ∑ p, gain u i p := by
   have h (p : Order m) : 4 ≤ gain u i p + gain u i (revp p) := by
@@ -90,6 +92,7 @@ theorem gain_sum (u : Sample m n) (i : Fin m) :
   rw [sum_const, card_univ, smul_eq_mul, sum_add_distrib, sum_revp] at hs
   omega
 
+omit [NeZero n] in
 theorem gain_sum_wide (u : Sample m n) {i : Fin m} (hw : Wide u i) :
     7 * Fintype.card (Order m) ≤ 3 * ∑ p, gain u i p := by
   rcases hw with hl | ⟨j,k,hj,hk,hjk,h₁,h₂⟩
@@ -142,6 +145,7 @@ def gains (u : Sample m n) (p : Order m) := ∑ i, gain u i p
 def reps (u : Sample m n) (p : Order m) := ∑ i, rep u i p
 def solos (u : Sample m n) := ∑ i, (lone u i).card
 
+omit [NeZero n] in
 theorem gains_sum (u : Sample m n) :
     2 * m * Fintype.card (Order m) ≤ ∑ p, gains u p := by
   unfold gains

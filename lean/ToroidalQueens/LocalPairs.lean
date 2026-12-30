@@ -14,7 +14,7 @@ open scoped Classical
 
 namespace ToroidalQueens.Local
 
-variable {m n : ℕ} [NeZero n]
+variable {m n : ℕ}
 
 def Couples (s : Finset (Fin m)) (f : Fin m → ZMod n) : Prop :=
   ∀ i ∈ s, ∃ j ∈ s, j ≠ i ∧ f j = f i ∧ ∀ k ∈ s, k ≠ i → f k = f i → k = j
@@ -37,7 +37,6 @@ def pairMain : ℕ → ℝ
   | 1 => 0
   | k+2 => (-3) * (k+1 : ℝ) * pairMain k
 
-omit [NeZero n] in
 theorem paired_couples {s : Finset (Fin m)} {u : Sample m n}
     (h : Paired s u) (d : Dir) : Couples (active u s d) (labels u d) := by
   intro i hi

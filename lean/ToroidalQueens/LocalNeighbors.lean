@@ -25,6 +25,7 @@ theorem colors_card (t : Mask) : 3 ≤ (colors t).card := by revert t; decide
 
 theorem mem_colors {d : Dir} {t : Mask} : d ∈ colors t ↔ t ≠ some d := by simp [colors]
 
+omit [NeZero n] in
 theorem shared_of_not_lone {u : Sample m n} {i : Fin m} {d : Dir}
     (hd : d ∈ colors (u i).2) (h : d ∉ lone u i) :
     ∃ j, j ≠ i ∧ (u j).2 ≠ some d ∧ labels u d i = labels u d j := by
