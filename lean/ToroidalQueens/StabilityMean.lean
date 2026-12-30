@@ -65,8 +65,7 @@ lemma av_lower [Nonempty A] {c : ℝ} {f : A → ℝ} (h : ∀ x, c ≤ f x) : c
 
 lemma av_re (f : A → ℂ) : av (fun x => (f x).re) = (av f).re := by
   rw [av, av, Complex.div_natCast_re]
-  have hr := map_sum Complex.reAddGroupHom f univ
-  rw [← hr]
+  rw [Complex.re_sum]
 
 lemma av_conj (f : A → ℂ) : av (fun x => conj (f x)) = conj (av f) := by
   rw [av, av, map_div₀, map_sum, map_natCast]
