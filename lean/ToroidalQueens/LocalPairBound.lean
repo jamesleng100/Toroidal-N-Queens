@@ -80,9 +80,9 @@ theorem pairMain_step {l : ℕ} (hl : 0 < l) :
     ((l-1 : ℕ) : ℝ)*(-3)*pairMain (l-2) = pairMain l := by
   match l with
   | 0 => omega
-  | 1 => norm_num [pairMain]
+  | 1 => norm_num [pairMain_zero, pairMain_one]
   | k+2 =>
-    rw [pairMain, show k+2-1 = k+1 by omega, show k+2-2 = k by omega]
+    rw [pairMain_add_two k, show k+2-1 = k+1 by omega, show k+2-2 = k by omega]
     push_cast
     ring
 

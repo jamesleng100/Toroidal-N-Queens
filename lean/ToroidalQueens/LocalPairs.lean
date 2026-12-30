@@ -37,6 +37,15 @@ def pairMain : ℕ → ℝ
   | 1 => 0
   | k+2 => (-3) * (k+1 : ℝ) * pairMain k
 
+-- Share the equation proofs between the recurrence and the series.
+theorem pairMain_zero : pairMain 0 = 1 := rfl
+
+theorem pairMain_one : pairMain 1 = 0 := rfl
+
+theorem pairMain_add_two (k : ℕ) :
+    pairMain (k+2) = (-3) * (k+1 : ℝ) * pairMain k := by
+  rw [pairMain]
+
 theorem paired_couples {s : Finset (Fin m)} {u : Sample m n}
     (h : Paired s u) (d : Dir) : Couples (active u s d) (labels u d) := by
   intro i hi

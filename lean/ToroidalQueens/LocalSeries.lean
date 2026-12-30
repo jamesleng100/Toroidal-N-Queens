@@ -13,13 +13,13 @@ def coefficient (m : ℕ) : ℝ := pairMain m / (m.factorial : ℝ)
 theorem coefficient_even (k : ℕ) :
     coefficient (2*k) = (-(3 : ℝ)/2)^k / (k.factorial : ℝ) := by
   induction k with
-  | zero => norm_num [coefficient,pairMain]
+  | zero => norm_num [coefficient,pairMain_zero]
   | succ k ih =>
     have h (k : ℕ) :
         coefficient (2*k+2) = (-(3 : ℝ)/2) * coefficient (2*k) / ((k : ℝ)+1) := by
       have hf : ((2*k).factorial : ℝ) ≠ 0 := by positivity
       unfold coefficient
-      rw [pairMain, Nat.factorial_succ (2*k+1), Nat.factorial_succ (2*k)]
+      rw [pairMain_add_two (2*k), Nat.factorial_succ (2*k+1), Nat.factorial_succ (2*k)]
       push_cast
       field_simp
       ring
@@ -33,7 +33,7 @@ theorem coefficient_odd (k : ℕ) : coefficient (2*k+1) = 0 := by
     induction k with
     | zero => rfl
     | succ k ih =>
-      rw [show 2*(k+1)+1 = 2*k+1+2 by omega, pairMain, ih, mul_zero]
+      rw [show 2*(k+1)+1 = 2*k+1+2 by omega, pairMain_add_two (2*k+1), ih, mul_zero]
   simp [coefficient,h]
 
 theorem coefficient_sum : (∑' m, coefficient m) = Real.exp (-(3 : ℝ) / 2) := by

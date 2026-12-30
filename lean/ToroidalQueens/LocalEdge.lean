@@ -81,6 +81,10 @@ def maskSign : Mask → ℝ
   | none => 1
   | some _ => -1
 
+theorem maskSign_none : maskSign none = 1 := rfl
+
+theorem maskSign_some (d : Dir) : maskSign (some d) = -1 := rfl
+
 private theorem sign_product (t : Mask) :
     (∏ d, if t = some d then (1 : ℝ) else -1) = maskSign t := by
   cases t with

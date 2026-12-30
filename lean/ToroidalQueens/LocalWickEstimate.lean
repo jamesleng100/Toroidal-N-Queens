@@ -75,7 +75,7 @@ private theorem estimate_empty (m n : ℕ) [NeZero n] :
   have hp (u : Sample m n) : Paired ∅ u := by simp [Paired]
   have hw (u : Sample m n) : wick ∅ u = 1 := by
     simp [wick,hp,sign,active,pairFactor]
-  simp [WickEstimate, hw, pairScale, pairMain, allowance, Sample, Fintype.card_fun]
+  simp [WickEstimate, hw, pairScale, pairMain_zero, allowance, Sample, Fintype.card_fun]
   positivity
 
 private theorem estimate_all (hc : n.Coprime 2) (s : Finset (Fin m)) : WickEstimate n s := by

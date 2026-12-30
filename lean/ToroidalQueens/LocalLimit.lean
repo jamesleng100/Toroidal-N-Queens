@@ -71,7 +71,7 @@ private theorem scaled_error {m : ℕ} {r : ℝ} (hm : 0 < m) (hr : 1 ≤ r) (N 
 theorem scaledRows_limit (m : ℕ) :
     Tendsto (fun N => scaledRows N m) growing (𝓝 (pairMain m)) := by
   rcases Nat.eq_zero_or_pos m with h | hm
-  · simp only [h,scaledRows_zero,pairMain]
+  · simp only [h,scaledRows_zero,pairMain_zero]
     exact tendsto_const_nhds
   apply Metric.tendsto_nhds.mpr
   intro ε hε

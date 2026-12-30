@@ -47,7 +47,7 @@ private theorem wick_parts (F : ℝ → ℝ) (hF : F 0 = 0) (hi : i ∈ s) (u : 
     · exact fun hn => (hn (mem_erase.mpr ⟨hji,hj⟩)).elim
   simp [part,wick,h,hF]
 
-private theorem part_update (F : ℝ → ℝ) (hi : i ∈ s) (hj : j ∈ s) (hji : j ≠ i)
+private theorem wick_part_update (F : ℝ → ℝ) (hi : i ∈ s) (hj : j ∈ s) (hji : j ≠ i)
     (u : Sample m n) (x y : Pick n) :
     part F s i j (update (update u i x) j y) =
       if x = y then
@@ -72,7 +72,7 @@ private theorem part_update (F : ℝ → ℝ) (hi : i ∈ s) (hj : j ∈ s) (hji
 
 private theorem mask_sum (F : ℝ → ℝ) (a : ℝ) :
     (∑ t : Mask, F (maskSign t * a)) = F a + 4 * F (-a) := by
-  simp [Fintype.sum_option, maskSign, Dir, nsmul_eq_mul]
+  simp [Fintype.sum_option, maskSign_none, maskSign_some, Dir, nsmul_eq_mul]
 
 private theorem sum_compl (A : Finset (Cell n)) (z : ℝ) :
     (∑ x : Cell n, if x ∈ A then (0 : ℝ) else z) =
@@ -92,7 +92,7 @@ private theorem part_average (F : ℝ → ℝ) (hi : i ∈ s) (hj : j ∈ s) (hj
     (∑ x : Pick n, ∑ y : Pick n, part F s i j (update (update u i x) j y)) =
       ((n : ℝ)^2 - (touched u (rest s i j)).card) *
         (F (wick (rest s i j) u) + 4*F (-wick (rest s i j) u)) := by
-  simp only [part_update F hi hj hji, sum_ite_eq, mem_univ, if_true]
+  simp only [wick_part_update F hi hj hji, sum_ite_eq, mem_univ, if_true]
   rw [Fintype.sum_prod_type, ← sum_compl]
   apply sum_congr rfl
   intro x _
