@@ -39,6 +39,7 @@ theorem occupancy_apply (a b : G → G) (d : Fin 4) (y : G) :
   intro i _
   fin_cases d <;> simp [cellExponent, Finsupp.single_apply, directions]
 
+omit [AddCommGroup G] in
 private theorem multiplicities (v : G → G) :
     (∀ y, (∑ i, if v i = y then (1 : ℕ) else 0) = 1) ↔ Bijective v := by
   constructor
@@ -83,6 +84,7 @@ def cellMonomial (x y : G) : MvPolynomial (Label G) R :=
 def boardPolynomial (G : Type*) [AddCommGroup G] [Fintype G] :
     MvPolynomial (Label G) R := ∑ x : G, ∑ y : G, cellMonomial R x y
 
+omit [Fintype G] in
 theorem cell_product (s : Finset G) (a b : G → G) :
     (∏ i ∈ s, cellMonomial R (a i) (b i)) =
       monomial (∑ i ∈ s, cellExponent (a i) (b i)) (1 : R) := by

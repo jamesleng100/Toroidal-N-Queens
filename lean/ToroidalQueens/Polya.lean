@@ -111,6 +111,7 @@ theorem mul_bijective (k : ℕ) (hk : k.Coprime n) :
   rw [← ZMod.coe_unitOfCoprime k hk]
   exact (ZMod.unitOfCoprime k hk).mulLeft_bijective
 
+omit [NeZero n] in
 theorem double_board (h : n.Coprime 6) : IsBoard (fun x : ZMod n => 2 * x) := by
   have hc : (2 * 3 : ℕ).Coprime n := h.symm
   obtain ⟨h₂, h₃⟩ := Nat.coprime_mul_iff_left.mp hc
