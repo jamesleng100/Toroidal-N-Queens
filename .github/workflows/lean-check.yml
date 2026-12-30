@@ -6,7 +6,7 @@ permissions:
   contents: read
 jobs:
   lean:
-    if: github.event.before == 'bdb5277ef7f4e688029e2131be02db3083cb368a' && github.repository == 'jamesleng100/Toroidal-N-Queens'
+    if: github.event.before == '4e3f718894f06ce6afc4a57c4749e7d2d740a6a2' && github.repository == 'jamesleng100/Toroidal-N-Queens'
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
@@ -20,98 +20,6 @@ jobs:
           curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
           export PATH="$HOME/.elan/bin:$PATH"
           lake exe cache get
-          export LEAN_PATH="$(lake env printenv LEAN_PATH)"
-          python3 -u - <<'PY'
-          from pathlib import Path
-          from graphlib import TopologicalSorter
-          from concurrent.futures import ThreadPoolExecutor, wait, FIRST_COMPLETED
-          import subprocess, re, time, os
-          src = {p.stem:p for p in Path('ToroidalQueens').glob('*.lean')}
-          deps = {m:set(re.findall(r'^import ToroidalQueens\.(\w+)', p.read_text(), re.M)) for m,p in src.items()}
-          build = Path('.lake/build/lib/lean/ToroidalQueens')
-          build.mkdir(parents=True,exist_ok=True)
-          os.environ['LEAN_PATH'] = str(build.parent.resolve()) + ':' + os.environ['LEAN_PATH']
-          results = {}
-          def check(m):
-              start = time.time()
-              try:
-                  proc = subprocess.run(['lean','-j1','-o',str(build/(m+'.olean')),str(src[m])],text=True,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,timeout=65)
-                  code, out = proc.returncode, proc.stdout
-              except subprocess.TimeoutExpired:
-                  code, out = 1, f'ToroidalQueens/{m}.lean:1:0: error: compile time > 65s'
-              print('✖' if code else '✔', 'ToroidalQueens.'+m, ('%.1fs' % (time.time()-start)), flush=True)
-              if code:
-                  print(out[:16000],flush=True)
-              return code == 0
-          todo = TopologicalSorter(deps)
-          todo.prepare()
-          with ThreadPoolExecutor(max_workers=4) as pool:
-              pending = {}
-              while todo.is_active():
-                  for m in todo.get_ready():
-                      if any(not results[k] for k in deps[m]):
-                          results[m] = False
-                          todo.done(m)
-                      else:
-                          pending[pool.submit(check,m)] = m
-                  if not pending: continue
-                  for fut in wait(pending, return_when=FIRST_COMPLETED).done:
-                      m = pending.pop(fut)
-                      results[m] = fut.result()
-                      todo.done(m)
-          print('Successful modules', sum(results.values()), '/', len(src))
-          def sequence(prefix):
-              include, mods, imports = set(), [], set()
-              def add_module(m):
-                  if m in include: return
-                  include.add(m)
-                  if results[m]:
-                      imports.add(m)
-                      return
-                  for k in sorted(deps[m]): add_module(k)
-                  mods.append(m)
-              for m in sorted(src):
-                  if not results[m] and m.startswith(prefix) and (prefix != 'Pointwise' or not m.startswith('PointwiseNet')):
-                      add_module(m)
-              if len(mods)<2: return
-              lines=['import Mathlib']+['import ToroidalQueens.'+m for m in sorted(imports)]
-              origin=[None]*(len(lines)+1)
-              for m in mods:
-                  txt=src[m].read_text()
-                  lines.append('section')
-                  origin.append(None)
-                  for lno,txtline in enumerate(txt.splitlines(),1):
-                      if not txtline.startswith('import '):
-                          lines.append(txtline)
-                          origin.append((m,lno))
-                  if 'noncomputable section' in txt:
-                      lines.append('end')
-                      origin.append((m,lno+1))
-                  lines.append('end')
-                  origin.append((m,lno+2))
-              path = Path('Debug'+prefix+'.lean')
-              path.write_text('\n'.join(lines)+'\n')
-              start = time.time()
-              try:
-                  proc = subprocess.run(['lean','-j1',str(path)],text=True,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,timeout=80)
-                  output=proc.stdout
-              except subprocess.TimeoutExpired as err:
-                  output=(err.stdout or b'').decode('utf-8','replace')
-              def loc(match):
-                  i=int(match[1])
-                  m,l = origin[i] if i<len(origin) and origin[i] else (prefix,0)
-                  return 'ToroidalQueens/'+m+'.lean:'+str(l)+':'+match[2]+': '+match[3]+':'
-              output=re.sub(r'Debug\w+\.lean:(\d+):(\d+): (error|warning|information):',loc,output)
-              output=''.join(p for p in re.split(r'(?=^ToroidalQueens/\w+\.lean:\d+:\d+: )',output,flags=re.M) if ': error:' in p[:140])
-              print('GROUP supplemental diagnostics', prefix, len(mods), ('%.1fs' % (time.time()-start)), '\n'+output[:31000],flush=True)
-          print('SECONDARY DIAGNOSTICS FOR BLOCKED MODULES ONLY')
-          with ThreadPoolExecutor(max_workers=4) as pool:
-              list(pool.map(sequence,['Heat','Local','PointwiseNet','Pointwise']))
-          print('Checking the replay script',flush=True)
-          syntax = subprocess.run(['lean', '-j1','Replay.lean']).returncode
-          if all(results.values()) and syntax==0:
-              subprocess.run(['lean','-j1','-o',str(build.parent/'ToroidalQueens.olean'),'ToroidalQueens.lean'],check=True)
-              subprocess.run(['lean','-j1','Audit.lean'],check=True)
-              subprocess.run(['lean','--run','Replay.lean'],check=True)
-          exit(syntax or not all(results.values()))
-          PY
+          lake build
+          lake env lean Audit.lean
+          lake env lean --run Replay.lean

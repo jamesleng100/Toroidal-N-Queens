@@ -51,6 +51,7 @@ theorem full_statement :
       |(Nat.card {f : ZMod n → ZMod n //
          Bijective f ∧ Bijective (fun x => f x + x) ∧ Bijective (fun x => f x - x)} : ℝ) /
         (Real.exp (-(3:ℝ)/2) * (n:ℝ)^3 * (n.factorial:ℝ)^3 / (n:ℝ)^(2*n)) - 1| < ε := by
+  classical
   intro ε hε
   obtain ⟨N,hN⟩ := ToroidalQueens.toroidal_n_queens ε hε
   refine ⟨N, ?_⟩
