@@ -1,2 +1,3 @@
 import ToroidalQueens.Basic
 import ToroidalQueens.Polya
+import ToroidalQueens.Coefficient

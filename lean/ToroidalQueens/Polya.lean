@@ -105,6 +105,7 @@ theorem IsBoard.coprime_six {f : ZMod n → ZMod n} (hf : IsBoard f) :
     rw [e] at modThree
     omega
 
+omit [NeZero n] in
 theorem mul_bijective (k : ℕ) (hk : k.Coprime n) :
     Bijective (fun x : ZMod n => (k : ZMod n) * x) := by
   rw [← ZMod.coe_unitOfCoprime k hk]
