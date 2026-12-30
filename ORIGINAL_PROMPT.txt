@@ -1,0 +1,57 @@
+Your task is to solve the sharp asymptotic enumeration problem for toroidal N-queens configurations.
+
+Let T(N) denote the number of permutations f of Z/NZ such that f(x)+x and f(x)−x are also permutations.
+
+Pólya established that T(N)>0 if and only if gcd(N,6)=1. Bowtell and Keevash proved that, along these admissible integers,
+
+T(N) = ((1+o(1))N/e³)^N.
+
+The objective is to obtain a genuine asymptotic formula for T(N), with relative error o(1), rather than merely an asymptotic for its logarithm.
+
+First verify that this problem remains open. Thoroughly investigate the existing literature, including Ben Green's open problem 97, Bowtell and Keevash's enumeration theorem, and the work of Eberhard, Manners and Mrazović on additive triples of bijections.
+
+One approach I particularly want you to investigate is inspired by Zhaochen Pei's recent paper, Higher Gowers Uniformity of the Primes with Power Savings:
+
+https://hexagonmath.org/pdf/2612.08435v1
+
+Read this paper carefully.
+
+The conceptual feature I want to exploit is that additional algebraic structure can dramatically improve quantitative inverse and uniformity estimates. In Pei's setting, large Gowers norms give rise to multilinear structure, while the additional Type II structure imposes further constraints on the relevant functional equations.
+
+Investigate whether an analogous mechanism exists for toroidal N-queens.
+
+Let G=Z/NZ and let S⊂G^N be the set of permutation vectors. Consider the equivalent symmetric formulation
+
+N! T(N) = Σ_{a,b∈G^N} 1_S(a)1_S(b)1_S(a+b)1_S(a−b).
+
+Explore whether the simultaneous coordinate-permutation symmetry, additive identities, translation symmetries, and the combinatorial structure of S can be exploited to obtain stronger quantitative structural results than those available from general-purpose inverse theorems.
+
+In particular, investigate whether large Fourier or higher-order contributions give rise to multilinear functional equations, and whether the additional symmetries of the permutation indicator provide further identities that force rigidity.
+
+Develop a precise mathematical framework for this approach. Seek genuinely new quantitative estimates rather than merely reformulating the enumeration problem using Gowers norms.
+
+Pay particular attention to the exponential sparsity of the permutation indicator. Ordinary absolute uniformity estimates may be insufficient. Develop appropriately normalized estimates that are strong enough to control the enumeration with relative error o(1).
+
+Another principal approach is to extend the Fourier-analytic and circle-method arguments of Eberhard, Manners and Mrazović from additive triples of bijections to the four-permutation system a,b,a+b,a−b.
+
+Investigate the major arcs, minor arcs, sparse Fourier frequencies, entropy estimates, and possible arithmetic correction factors. Determine the correct conjectural main term through rigorous heuristics and reproducible computational experiments.
+
+Do not assume that the correction factors from additive triples of bijections remain valid for the toroidal queens problem.
+
+Also investigate whether concatenation, quantitative directional inverse theory, arithmetic tensor geometry, representation theory of the symmetric group, hypergraph matching enumeration, and refinements of random greedy and absorption methods can contribute to the problem.
+
+You are not required to follow any particular approach. Explore genuinely new mathematical directions.
+
+Work autonomously and persistently. Use independent subagents to explore different approaches and critically evaluate candidate proofs. Search the literature extensively. When an approach fails, identify the underlying obstruction and try something substantially different.
+
+Prioritize obtaining a sharp asymptotic formula. If the full problem remains inaccessible, seek substantial improvements to the known enumeration bounds, explicit correction factors, or new structural theorems that directly address the principal obstacles.
+
+Distinguish the prime-order case from general composite N coprime to 6. Track all arithmetic dependencies and investigate whether the main term depends on the factorization of N.
+
+Maintain detailed research notes, complete proofs, computational experiments, counterexamples, checkpoints, and a shared fact graph for your subagents.
+
+Verify every substantive mathematical claim. Before declaring success, subject the complete argument to rigorous independent adversarial verification.
+
+Make full use of the available computational budget. Do not automatically purchase additional credits or incur separately billed API charges.
+
+Begin now.
