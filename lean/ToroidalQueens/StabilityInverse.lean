@@ -96,8 +96,7 @@ lemma integrate_frequencies {f : ZMod n → ℂ} (hf : Uni f) {t : ℝ}
   have hmul (x : ZMod n) : d * chirp q r x * conj (chirp q 0 x) = d * lin r x := by
     unfold chirp lin
     rw [mul_assoc, ← wave_sub]
-    congr 2
-    ring
+    rw [show q*x^2+r*x-(q*x^2+0*x) = r*x by ring]
   rw [← err_mul_right (chirp_uni q 0).cj]
   simp only [hmul]
   exact he'

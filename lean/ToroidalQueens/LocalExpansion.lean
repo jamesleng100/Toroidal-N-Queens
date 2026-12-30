@@ -40,3 +40,63 @@ private theorem padded_product (h : m ≤ n) (u : Fin m → Pick n) :
   congr 1
   exact prod_comm
 
+private theorem padded_average (h : m ≤ n) (u : Fin m → Pick n) (d : Dir) :
+    (∑ π : Equiv.Perm (ZMod n), ∏ i, padded h u d i (π i)) / (n : ℝ)^n =
+      density n * moment (rows h) (active u univ d) (labels u d) := by
+  have hp (π : Equiv.Perm (ZMod n)) :
+      (∏ i, padded h u d i (π i)) =
+        ∏ i ∈ active u univ d, atom (π (rows h i)) (labels u d i) := by
+    rw [← (decomp h).prod_comp, Fintype.prod_sum_type]
+    simp [padded, active, prod_filter, activity, rows, labels]
+  have hf : (n.factorial : ℝ) ≠ 0 := by positivity
+  simp only [hp, density, moment]
+  field_simp
+
+private theorem coeff_padded (h : m ≤ n) (u : Fin m → Pick n) :
+    coeff (squarefree (ZMod n)) ((∏ d, mean n d) ^ (n-m) * ∏ i, piece (u i)) =
+      ↑(density n ^ 4 * value (rows h) u) := by
+  rw [← padded_product h u, coeff_planes]
+  simp only [padded_average, value, Complex.ofReal_mul, prod_mul_distrib, prod_const,
+    card_univ, Dir, Fintype.card_fin, Complex.ofReal_pow, Complex.ofReal_prod]
+
+private theorem expansion (hc : n.Coprime 2) (m : ℕ) :
+    C (↑(n.choose m) : ℂ) * flat n ^ (n-m) *
+        (boardPolynomial ℂ (ZMod n) - flat n) ^ m =
+      C ((n.choose m : ℂ) * (n : ℂ)^(2*(n-m))) *
+        ∑ u : Fin m → Pick n, ((∏ d, mean n d) ^ (n-m) * ∏ i, piece (u i)) := by
+  have he : (boardPolynomial ℂ (ZMod n) - flat n) ^ m =
+      ∑ u : Fin m → Pick n, ∏ i, piece (u i) := by
+    rw [board_sub_flat hc, ← Fintype.prod_sum (fun (_ : Fin m) (u : Pick n) => piece u)]
+    simp
+  rw [he, flat_eq, mul_pow, ← map_pow, ← pow_mul, ← mul_assoc, ← map_mul, mul_assoc,
+    ← mul_sum]
+
+theorem term_eq (hc : n.Coprime 2) (h : m ≤ n) :
+    functional (C (↑(n.choose m) : ℂ) * flat n ^ (n-m) *
+      (boardPolynomial ℂ (ZMod n) - flat n) ^ m) = ↑(density n ^ 4 * term n m) := by
+  have hn : (n : ℂ) ≠ 0 := by exact_mod_cast NeZero.ne n
+  have hp : (n : ℂ)^(2*n) = (n : ℂ)^(2*(n-m)) * (n : ℂ)^(2*m) := by
+    rw [← pow_add, ← Nat.mul_add, Nat.sub_add_cancel h]
+  rw [expansion hc, functional, coeff_C_mul, coeff_sum, term, dif_pos h, hp]
+  simp only [coeff_padded h, Complex.ofReal_mul, Complex.ofReal_div, Complex.ofReal_pow,
+    Complex.ofReal_natCast, Complex.ofReal_sum, ← mul_sum]
+  field_simp
+  <;> ring
+
+theorem local_identity (hc : n.Coprime 2) (h : m ≤ n) :
+    functional (localPolynomial n m) / (localScale n : ℂ) =
+      ↑((∑ k ∈ range (m+1), term n k) / Real.exp (-(3 : ℝ) / 2)) := by
+  have hs (k : ℕ) (hk : k ∈ range (m+1)) :=
+    term_eq hc ((Nat.le_of_lt_succ (mem_range.mp hk)).trans h)
+  simp only [functional] at hs
+  rw [functional, localPolynomial, coeff_sum, sum_div, sum_congr rfl hs]
+  have hd : (density n : ℂ) ≠ 0 := by
+    norm_cast
+    unfold density
+    positivity
+  simp only [localScale, Complex.ofReal_div, Complex.ofReal_sum, Complex.ofReal_mul,
+    Complex.ofReal_pow, ← mul_sum]
+  field_simp
+  <;> ring
+
+end ToroidalQueens.Local
