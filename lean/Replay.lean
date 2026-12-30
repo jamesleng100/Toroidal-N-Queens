@@ -24,6 +24,8 @@ def main : IO Unit := do
         if ci.getUsedConstantsAsSet.contains `sorryAx then
           throw <| IO.userError s!"Placeholder in {ci.name}"
         if ci matches .axiomInfo _ then
+          unless ci.isUnsafe do
+            throw <| IO.userError s!"Project axiom {ci.name}"
           excluded := excluded + 1
         else if !base.contains ci.name && !ci.isUnsafe && !ci.isPartial then
           if ci matches .thmInfo _ then
@@ -39,4 +41,4 @@ def main : IO Unit := do
     unless (checked.find? decl).any (fun ci => ci matches .thmInfo _) do
       throw <| IO.userError s!"Missing theorem {decl}"
   IO.println s!"Kernel replay passed for {toReplay.size} declarations from {modules} modules."
-  IO.println s!"Rechecked {theorems} theorem declarations. Excluded {excluded} axiom entries."
+  IO.println s!"Rechecked {theorems} theorem declarations. Excluded {excluded} unsafe axiom entries."

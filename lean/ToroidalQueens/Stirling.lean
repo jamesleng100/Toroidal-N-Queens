@@ -28,6 +28,7 @@ private theorem stirling_algebra {n : ℕ} (hn : n ≠ 0) :
     rw [← pow_mul, Nat.mul_comm n, pow_mul, pow_mul, ← div_pow, he]
     congr 1
     field_simp
+    ring
   rw [exponentialScale, hs, mul_pow, mul_pow, ← hh, pow_succ (Real.sqrt (n:ℝ)) 2,
     Real.sq_sqrt (Nat.cast_nonneg _)]
   ring
