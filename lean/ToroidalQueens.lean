@@ -7,3 +7,4 @@ import ToroidalQueens.Circle
 import ToroidalQueens.Tensor
 import ToroidalQueens.Translation
 import ToroidalQueens.Twist
+import ToroidalQueens.Reduction

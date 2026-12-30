@@ -37,3 +37,6 @@ example (h : CoefficientEstimate) : RelativeAsymptotic := relative_of_coefficien
 #print axioms ToroidalQueens.twist_boardPolynomial
 #print axioms ToroidalQueens.squarefree_twist
 #print axioms ToroidalQueens.coeff_phaseSum
+#print axioms ToroidalQueens.split_coefficient
+#print axioms ToroidalQueens.coefficient_of_bounds
+#print axioms ToroidalQueens.relative_of_bounds

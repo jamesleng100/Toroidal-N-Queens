@@ -49,10 +49,10 @@ theorem twist_boardPolynomial {w : Label G → R} (hw : CellCompatible w) :
   unfold cellMonomial
   simp only [twist, map_mul, bind₁_X_right]
   calc
-    _ = C (w (0,x) * w (1,y) * w (2,x+y) * w (3,x-y)) *
-        (X (0,x) * X (1,y) * X (2,x+y) * X (3,x-y)) := by
-      simp only [map_mul]; ring
-    _ = _ := by rw [hw x y, map_one, one_mul]
+    _ = C (w (0,x) * w (1,y) * w (2,x+y) * w (3,x-y)) * cellMonomial R x y := by
+      simp only [cellMonomial, map_mul]
+      ring
+    _ = _ := by simp only [hw x y, map_one, one_mul, cellMonomial]
 
 /-- Multiply the cell identities along an actual board, in the order (f x, x). -/
 theorem prod_labels {w : Label G → R} (hw : CellCompatible w) (f : Board G) :
