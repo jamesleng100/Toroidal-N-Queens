@@ -48,6 +48,7 @@ lemma frequencies_add {f : ZMod n → ℂ} (hf : Uni f) {t : ℝ} (ht : t < 1/20
 lemma cyclic_slope (hodd : n.Coprime 2) (w : ZMod n → ZMod n)
     (h : ∀ a b, w (a+b) = w a + w b) : ∃ q, ∀ a, w a = 2*q*a := by
   obtain ⟨q,hq⟩ := (two_bijective hodd).2 (w 1)
+  change 2*q = w 1 at hq
   have h0 : w 0 = 0 := by
     have he := h 0 0
     rw [zero_add] at he
@@ -59,6 +60,7 @@ lemma cyclic_slope (hodd : n.Coprime 2) (w : ZMod n → ZMod n)
   refine ⟨q, fun a => ?_⟩
   simpa only [ZMod.natCast_zmod_val] using hk a.val
 
+omit [NeZero n] in
 lemma dlt_cj (f : ZMod n → ℂ) (a : ZMod n) :
     dlt a (fun x => conj (f x)) = (fun x => conj (dlt a f x)) := by
   funext x

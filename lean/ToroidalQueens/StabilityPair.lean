@@ -11,6 +11,7 @@ variable {A B : Type} [Fintype A] [Fintype B]
 
 def pair (f : A → ℂ) (g : B → ℂ) (p : A × B) : ℂ := f p.1 * g p.2
 
+omit [Fintype A] [Fintype B] in
 lemma Uni.pair {f : A → ℂ} {g : B → ℂ} (hf : Uni f) (hg : Uni g) :
     Uni (pair f g) := by
   intro p
@@ -36,8 +37,6 @@ lemma pair_err {f f' : A → ℂ} {g g' : B → ℂ}
   have he := err_tri (pair f g) (pair f g') (pair f' g')
   rw [h₁, h₂, add_comm] at he
   exact he
-
-variable [Nonempty A]
 
 lemma aligned {f g : A → ℂ} (hf : av (fun x => ‖f x‖^2) = 1)
     (hg : av (fun x => ‖g x‖^2) = 1) :

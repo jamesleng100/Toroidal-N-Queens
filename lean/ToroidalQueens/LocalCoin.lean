@@ -19,7 +19,8 @@ theorem touched_card (hc : n.Coprime 2) (u : Sample m n) (s : Finset (Fin m)) :
     univ.filter fun x => lab p.2 x = labels u p.2 p.1
   have hA (p : Fin m × Dir) : (A p).card = n := by
     have h := lab_sum hc p.2 (fun t => if t = labels u p.2 p.1 then (1 : ℕ) else 0)
-    simpa [A, card_filter] using h
+    rw [← card_filter] at h
+    simpa [A] using h
   have hs : touched u s ⊆ univ.biUnion A := by
     intro x hx
     obtain ⟨d,hd⟩ := (mem_filter.mp hx).2

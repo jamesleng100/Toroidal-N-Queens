@@ -89,7 +89,8 @@ theorem coeff_planes (w : Dir → ZMod n → ZMod n → ℝ) :
   rw [Fintype.prod_sum (fun d v => monomial (exponent d v) (a d v)),
     Fintype.prod_sum (fun d v => if Bijective v then a d v else 0), coeff_sum]
   refine sum_congr rfl fun v _ => ?_
-  rw [prod_monomial', coeff_monomial, exponent_iff]
+  rw [prod_monomial', coeff_monomial]
+  simp only [exponent_iff]
   split_ifs with hv
   · exact prod_congr rfl fun d _ => (if_pos (hv d)).symm
   · push_neg at hv

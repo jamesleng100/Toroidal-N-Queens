@@ -55,6 +55,7 @@ theorem overlap_sq (z : Label (ZMod n) → ℂ) (v : Parameters n) (d : Fin 4) :
     Complex.norm_of_nonneg (Real.sqrt_nonneg _), Real.sq_sqrt (Nat.cast_nonneg n),
     sum_const, card_univ, ZMod.card, nsmul_eq_mul]
   field_simp
+  ring
 
 theorem overlap_le (z : Label (ZMod n) → ℂ) (v : Parameters n) (d : Fin 4) :
     ‖overlap v z d‖^2 ≤ energy (fun x => z (d,x)) := by

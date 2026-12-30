@@ -19,7 +19,7 @@ theorem second_nonpos {f : ℝ → ℝ} {u v : ℝ} (h : J f u v)
     (fun t _ => (hg t).continuousAt.continuousWithinAt) (fun t _ => hg t)
   have hp : 0 < x⁻¹ • (g (0+x) - g 0) := hsub hx
   rw [zero_add, hz, sub_zero, smul_eq_mul, hgx] at hp
-  exact hp.not_ge (mul_nonpos_of_nonneg_of_nonpos (inv_nonneg.mpr hx.1.le)
+  exact not_le_of_gt hp (mul_nonpos_of_nonneg_of_nonpos (inv_nonneg.mpr hx.1.le)
     (div_nonpos_of_nonpos_of_nonneg (sub_nonpos.mpr (hm d)) (sub_nonneg.mpr hd'.le)))
 
 theorem time_nonneg {f : ℝ → ℝ} {u t : ℝ} (ht : 0 < t)

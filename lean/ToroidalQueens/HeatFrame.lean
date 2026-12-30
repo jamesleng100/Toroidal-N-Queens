@@ -25,6 +25,7 @@ structure Frame (I A : Type) [Fintype A] [DecidableEq I] where
 
 def line (z d : I → ℂ) (h : ℝ) (i : I) := z i + (h:ℂ) * d i
 
+omit [DecidableEq I] in
 @[simp] theorem line_zero (z d : I → ℂ) : line z d 0 = z := by
   funext i
   simp [line]
@@ -62,8 +63,9 @@ def Solves (s : Finset I) (n t : ℝ) (z w : I → ℂ) (f : Family I) : Prop :=
 
 theorem wx (i j : I) :
     ∑ a, (D.μ a : ℂ) * D.w a i * D.x a j = if i = j then 2 else 0 := by
-  rw [← ite_congr (eq_comm (a:=j) (b:=i)) rfl rfl, ← D.xw j i]
-  exact sum_congr rfl fun a _ => by ring
+  calc
+    _ = ∑ a, (D.μ a : ℂ) * D.x a j * D.w a i := sum_congr rfl fun a _ => by ring
+    _ = _ := by rw [D.xw, eq_comm (a:=j) (b:=i)]
 
 variable {D} {s : Finset I} {n t : ℝ} {z w : I → ℂ} {f g : Family I}
 

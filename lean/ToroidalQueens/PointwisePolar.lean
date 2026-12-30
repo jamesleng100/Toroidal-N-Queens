@@ -29,7 +29,10 @@ private theorem polar_block (f : ZMod n → ℂ) :
     rw [show r^2 = energy f from Real.sq_sqrt h.le]
     exact div_self h.ne'
   · refine ⟨0, fun x => if x = 0 then 1 else 0, le_rfl, ?_, ?_⟩
-    · simp [energy]
+    · have he (x : ZMod n) : ‖if x = 0 then (1:ℂ) else 0‖^2 =
+          if x = 0 then (1:ℝ) else 0 := by
+        by_cases hx : x = 0 <;> simp [hx]
+      simp [energy, he]
     · intro x
       have ht : ‖f x‖^2 ≤ energy f :=
         single_le_sum (f := fun t => ‖f t‖^2) (fun _ _ => sq_nonneg _) (mem_univ _)

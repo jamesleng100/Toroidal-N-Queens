@@ -19,7 +19,7 @@ variable {m n : ℕ} [NeZero n]
 def revp (p : Order m) : Order m := Fin.revPerm * p
 
 private theorem sum_revp (f : Order m → ℕ) : (∑ p, f (revp p)) = ∑ p, f p :=
-  (Equiv.mulLeft (Fin.revPerm : Order m)).sum_comp f
+  (Equiv.mulLeft (Fin.revPerm : Order m)).bijective.sum_comp f
 
 theorem mem_rev {p : Order m} {i j : Fin m} : j ∈ past (revp p) i ↔ p i < p j := by
   rw [mem_past]
@@ -47,7 +47,7 @@ private theorem straddle_sum {i j k : Fin m} (hj : j ≠ i) (hk : k ≠ i) (hjk 
   have hs := sum_le_sum (s := univ) fun p _ => h p
   simp only [sum_const, card_univ, smul_eq_mul, mul_one, sum_add_distrib] at hs
   have hr (τ : Order m) : (∑ p, splitAt i j k (p * τ)) = ∑ p, splitAt i j k p :=
-    (Equiv.mulRight τ).sum_comp _
+    (Equiv.mulRight τ).bijective.sum_comp (splitAt i j k)
   rw [hr,hr] at hs
   omega
 
@@ -89,3 +89,95 @@ theorem gain_sum (u : Sample m n) (i : Fin m) :
   rw [sum_const, card_univ, smul_eq_mul, sum_add_distrib, sum_revp] at hs
   omega
 
+theorem gain_sum_wide (u : Sample m n) {i : Fin m} (hw : Wide u i) :
+    7 * Fintype.card (Order m) ≤ 3 * ∑ p, gain u i p := by
+  rcases hw with hl | ⟨j,k,hj,hk,hjk,h₁,h₂⟩
+  · have h (p : Order m) : 6 ≤ gain u i p + gain u i (revp p) := by
+      have ht := three_labels u p i
+      have hs := card_pos.mpr hl
+      unfold gain seen
+      omega
+    have hs := sum_le_sum (s := univ) fun p _ => h p
+    rw [sum_const, card_univ, smul_eq_mul, sum_add_distrib, sum_revp] at hs
+    omega
+  · have h (p : Order m) :
+        4 + 2 * splitAt i j k p ≤ gain u i p + gain u i (revp p) := by
+      have ht := three_labels u p i
+      unfold gain seen splitAt
+      split
+      · rename_i h
+        rcases h with ⟨ha,hb⟩ | ⟨ha,hb⟩
+        · have ha' := visible_pos u h₁ (mem_past.mpr ha)
+          have hb' := visible_pos u h₂ (mem_rev.mpr hb)
+          omega
+        · have ha' := visible_pos u h₂ (mem_past.mpr ha)
+          have hb' := visible_pos u h₁ (mem_rev.mpr hb)
+          omega
+      · omega
+    have hs := sum_le_sum (s := univ) fun p _ => h p
+    rw [sum_add_distrib, sum_const, card_univ, smul_eq_mul, ← mul_sum,
+      sum_add_distrib, sum_revp] at hs
+    have ht := straddle_sum hj hk hjk
+    omega
+
+theorem gain_sum_rep (hc : n.Coprime 2) (u : Sample m n) (i : Fin m) :
+    7 * Fintype.card (Order m) ≤ 3 * (∑ p, gain u i p) + 2 * ∑ p, rep u i p := by
+  by_cases hw : Wide u i
+  · exact (gain_sum_wide u hw).trans (Nat.le_add_right _ _)
+  obtain ⟨j,hj,he,_,_⟩ := neighbor_of_narrow hc u i hw
+  have hr (p : Order m) (hp : j ∈ past p i) : rep u i p = 1 := by
+    unfold rep duplicate
+    rw [if_pos ⟨j,hp,he.symm⟩]
+  have h (p : Order m) : 1 ≤ rep u i p + rep u i (revp p) := by
+    rcases past_or_rev p hj with h | h
+    · rw [hr p h]; omega
+    · rw [hr _ h]; omega
+  have hs := sum_le_sum (s := univ) fun p _ => h p
+  rw [sum_const, card_univ, smul_eq_mul, sum_add_distrib, sum_revp] at hs
+  have ht := gain_sum u i
+  omega
+
+def gains (u : Sample m n) (p : Order m) := ∑ i, gain u i p
+def reps (u : Sample m n) (p : Order m) := ∑ i, rep u i p
+def solos (u : Sample m n) := ∑ i, (lone u i).card
+
+theorem gains_sum (u : Sample m n) :
+    2 * m * Fintype.card (Order m) ≤ ∑ p, gains u p := by
+  unfold gains
+  rw [sum_comm]
+  have h := sum_le_sum (s := univ) fun i _ => gain_sum u i
+  rw [sum_const, card_univ, Fintype.card_fin, smul_eq_mul] at h
+  exact le_trans (le_of_eq (by ring)) h
+
+theorem gains_sum_bad (hc : n.Coprime 2) (u : Sample m n) (hb : ¬Paired univ u) :
+    (6 * m + 1) * Fintype.card (Order m) ≤ 3 * ∑ p, gains u p := by
+  obtain ⟨j,hj⟩ := wide_of_not_paired hc u hb
+  have h (i : Fin m) :
+      6 * Fintype.card (Order m) + (if i = j then Fintype.card (Order m) else 0) ≤
+        3 * ∑ p, gain u i p := by
+    by_cases he : i = j
+    · subst i
+      rw [if_pos rfl]
+      have h := gain_sum_wide u hj
+      omega
+    rw [if_neg he]
+    have h := gain_sum u i
+    omega
+  have hs := sum_le_sum (s := univ) fun i _ => h i
+  rw [sum_add_distrib, sum_const, card_univ, Fintype.card_fin, smul_eq_mul,
+    sum_ite_eq', if_pos (mem_univ _), ← mul_sum, sum_comm] at hs
+  refine le_trans ?_ hs
+  exact le_of_eq (by ring)
+
+theorem gains_sum_rep (hc : n.Coprime 2) (u : Sample m n) :
+    7 * m * Fintype.card (Order m) ≤
+      3 * (∑ p, gains u p) + 2 * ∑ p, reps u p := by
+  have hs := sum_le_sum (s := univ) fun i _ => gain_sum_rep hc u i
+  rw [sum_const, card_univ, Fintype.card_fin, smul_eq_mul, sum_add_distrib,
+    ← mul_sum, ← mul_sum] at hs
+  unfold gains reps
+  rw [sum_comm, sum_comm (f := fun p i => rep u i p)]
+  refine le_trans ?_ hs
+  exact le_of_eq (by ring)
+
+end ToroidalQueens.Local

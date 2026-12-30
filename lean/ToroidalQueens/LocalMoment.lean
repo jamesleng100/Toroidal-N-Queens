@@ -96,9 +96,9 @@ theorem moment_center {i : I} (hi : i ∈ s)
         (moment_congr _ _ _ ?_)
       intro j hj
       by_cases h : j = i
-      · simp [h]
+      · subst j; simp
       · have hy' : f j ≠ y := fun h' => hy (mem_image.mpr ⟨j,mem_erase.mpr ⟨h,hj⟩,h'⟩)
-        exact (Equiv.swap_apply_of_ne_of_ne (hu j hj h.symm).symm hy').trans
-          (update_of_ne h _ _).symm
+        rw [comp_apply, Equiv.swap_apply_of_ne_of_ne (hu j hj (Ne.symm h)).symm hy',
+          update_of_ne h]
 
 end ToroidalQueens.Local

@@ -58,7 +58,7 @@ theorem residual_le (hc : n.Coprime 2) (m : ℕ) (z : Label (ZMod n) → ℂ) :
   have hb := aux _ (B_sq_le hc z)
   have ha (v) := aux _ (A_sq_le z v)
   rw [eval_residual, ← mul_one ‖_‖]
-  apply phase_sub_le zero_le_one (by positivity)
+  refine phase_sub_le zero_le_one (by positivity) ?_ ?_
   · rw [mul_one, norm_pow]
     exact pow_le_pow_left₀ (norm_nonneg _) (show ‖B z‖ ≤ 3*T by linarith) _
   · intro v _

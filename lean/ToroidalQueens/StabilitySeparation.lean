@@ -12,6 +12,7 @@ variable {n : ℕ} [NeZero n]
 
 namespace Stability
 
+omit [NeZero n] in
 lemma coprime_two (h : n.Coprime 6) : n.Coprime 2 := by
   have hc : n.Coprime (2*3) := h
   exact (Nat.coprime_mul_iff_right.mp hc).1

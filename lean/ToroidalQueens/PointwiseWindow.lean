@@ -46,7 +46,7 @@ theorem windows : ∃ d : ℝ, 0 < d ∧ ∀ δ : ℝ, 0 < δ → δ ≤ d →
       exact (Real.log_le_sub_one_of_pos (inv_pos.mpr ht)).trans (sub_le_self _ zero_le_one)
     have he : -Real.log t * t^5 ≤ t^4 := by
       exact (mul_le_mul_of_nonneg_right h (pow_nonneg ht.le 5)).trans_eq
-        (show t⁻¹ * t^5 = t^4 by field_simp)
+        (show t⁻¹ * t^5 = t^4 by field_simp; ring)
     rw [← htδ, Real.log_pow]
     push_cast
     linarith only [he, mul_le_mul_of_nonneg_right ht' (pow_nonneg ht.le 4),

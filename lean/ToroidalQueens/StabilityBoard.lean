@@ -27,17 +27,21 @@ def axes (V : Inputs n) : Cell n → ℂ := pair (V 0) (V 1)
 
 def diag (V : Inputs n) (p : Cell n) : ℂ := pair (V 2) (V 3) (diagonals p)
 
+omit [NeZero n] in
 lemma cell_eq (V : Inputs n) : cell V = fun p => axes V p * diag V p := by
   funext p
   rw [cell, Fin.prod_univ_four]
   exact mul_assoc (V 0 (lab 0 p) * V 1 (lab 1 p)) (V 2 (lab 2 p)) (V 3 (lab 3 p))
 
+omit [NeZero n] in
 lemma axes_uni {V : Inputs n} (h : ∀ i, Uni (V i)) : Uni (axes V) :=
   (h 0).pair (h 1)
 
+omit [NeZero n] in
 lemma diag_uni {V : Inputs n} (h : ∀ i, Uni (V i)) : Uni (diag V) :=
   fun p => (h 2).pair (h 3) (diagonals p)
 
+omit [NeZero n] in
 lemma cell_uni {V : Inputs n} (h : ∀ i, Uni (V i)) : Uni (cell V) := by
   rw [cell_eq]
   exact (axes_uni h).mul (diag_uni h)
@@ -58,6 +62,7 @@ lemma cell_err (hc : n.Coprime 2) {V W : Inputs n} (hV : ∀ i, Uni (V i))
   have h₂ := pair_err (f' := W 2) (g := V 3) (hV 2).av_sq (hW 3).av_sq
   linarith only [h₁,h₂,he 0,he 1,he 2,he 3]
 
+omit [NeZero n] in
 lemma lab_add (i : Fin 4) (p q : Cell n) : lab i (p+q) = lab i p + lab i q := by
   fin_cases i <;> simp [lab] <;> abel
 
@@ -71,10 +76,12 @@ lemma av_lab (hc : n.Coprime 2) (i : Fin 4) (f : ZMod n → ℝ) :
 /-- Difference on inputs induced by one board translation. -/
 def step (p : Cell n) (V : Inputs n) (i : Fin 4) := dlt (lab i p) (V i)
 
+omit [NeZero n] in
 lemma dlt_cell (V : Inputs n) (p : Cell n) : dlt p (cell V) = cell (step p V) := by
   funext x
   simp only [cell, step, dlt, lab_add, map_prod, prod_mul_distrib]
 
+omit [NeZero n] in
 lemma dlt_zero {f : ZMod n → ℂ} (hf : Uni f) : dlt 0 f = fun _ => 1 := by
   funext x
   rw [dlt, add_zero, mul_cj (hf x)]
