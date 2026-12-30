@@ -84,6 +84,7 @@ private theorem estimate_all (hc : n.Coprime 2) (s : Finset (Fin m)) : WickEstim
     · rw [h]
       exact estimate_empty _ _
     have hcard := card_pos.mpr ⟨i,hi⟩
+    have hn := Nat.pos_of_ne_zero (NeZero.ne n)
     have hp : 0 < (Fintype.card (Pick n) : ℝ)^2 := by rw [pick_card]; positivity
     let S := (Fintype.card (Pick n) : ℝ)^2 * pairScale n s
     let B := (8+12*(m : ℝ)) * allowance m (s.card-2) * S

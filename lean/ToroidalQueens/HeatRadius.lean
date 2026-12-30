@@ -44,7 +44,7 @@ theorem radius_exists {C γ : ℝ} (hC : 0 < C) (hC1 : C ≤ 1) (hγ : 0 < γ) :
   refine ⟨⟨T^3, 1/T^4, B/T^4, by positivity, by positivity, by positivity,
     ?_, ?_, ?_, ?_, ?_⟩⟩
   · exact (div_le_one (by positivity : 0 < T^4)).mpr ht4
-  · rw [show 1/T^4 * T^3 = 1/T by field_simp]
+  · rw [show 1/T^4 * T^3 = 1/T by field_simp; ring]
     rw [div_le_iff₀ htp, mul_comm]
     exact ((div_lt_iff₀ hγ).mp h3).le
   · rw [div_le_iff₀ (by positivity : 0 < T^4)]

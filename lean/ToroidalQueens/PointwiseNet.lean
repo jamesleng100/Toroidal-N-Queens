@@ -62,8 +62,8 @@ theorem pointwise_net : PointwiseNet := by
   intro R ε hR hε
   obtain ⟨τ,α,hτ,hα,hα',he⟩ := tolerances hR hε
   refine ⟨τ,hτ,?_⟩
-  intro rate hλ
-  obtain ⟨N,hN⟩ := schedule hα hλ
+  intro rate hrate
+  obtain ⟨N,hN⟩ := schedule hα hrate
   refine ⟨N,?_⟩
   intro n inst hn hc
   have h₂ : n.Coprime 2 :=

@@ -90,13 +90,10 @@ theorem local_identity (hc : n.Coprime 2) (h : m ≤ n) :
     term_eq hc ((Nat.le_of_lt_succ (mem_range.mp hk)).trans h)
   simp only [functional] at hs
   rw [functional, localPolynomial, coeff_sum, sum_div, sum_congr rfl hs]
-  have hd : (density n : ℂ) ≠ 0 := by
-    norm_cast
-    unfold density
-    positivity
-  simp only [localScale, Complex.ofReal_div, Complex.ofReal_sum, Complex.ofReal_mul,
-    Complex.ofReal_pow, ← mul_sum]
-  field_simp
-  <;> ring
+  have hd : density n ≠ 0 :=
+    div_ne_zero (by exact_mod_cast (Nat.factorial_pos n).ne')
+      (pow_ne_zero _ (by exact_mod_cast NeZero.ne n))
+  rw [← Complex.ofReal_sum, ← mul_sum, ← Complex.ofReal_div, localScale,
+    mul_comm (Real.exp (-(3 : ℝ) / 2)), mul_div_mul_left _ _ (pow_ne_zero 4 hd)]
 
 end ToroidalQueens.Local

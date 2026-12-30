@@ -59,10 +59,10 @@ private theorem approximation_le {n k α : ℝ} (hn : 0 ≤ n) (hn' : n ≤ 16*k
         (pow_le_pow_left₀ (by positivity) ht 2) (by norm_num)) (by positivity)
     _ = 320 * 1056^2 / k := by field_simp <;> ring
     _ ≤ _ := by
-      rw [div_le_iff₀ hk, mul_comm]
+      rw [div_le_iff₀ hk, mul_comm (α^2)]
       exact (div_le_iff₀ (pow_pos hα 2)).mp h
 
-theorem schedule {α rate : ℝ} (hα : 0 < α) (hλ : 0 < rate) :
+theorem schedule {α rate : ℝ} (hα : 0 < α) (hrate : 0 < rate) :
     ∃ N : ℕ, ∀ n : ℕ, N ≤ n → ∃ m : ℕ, 0 < (m:ℝ) ∧ (m:ℝ) ≤ n ∧
       320 * (66 * (n:ℝ) / m)^2 / m ≤ α^2 ∧ count n m ≤ Real.exp (rate * n) := by
   let c := rate/3
@@ -106,6 +106,6 @@ theorem schedule {α rate : ℝ} (hα : 0 < α) (hλ : 0 < rate) :
         unfold c
         push_cast
         ring
-      _ ≤ _ := Real.exp_le_exp.mpr (mul_le_mul_of_nonneg_left h₁ hλ.le)
+      _ ≤ _ := Real.exp_le_exp.mpr (mul_le_mul_of_nonneg_left h₁ hrate.le)
 
 end ToroidalQueens.PNet

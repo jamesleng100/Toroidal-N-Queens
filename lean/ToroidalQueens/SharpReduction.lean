@@ -19,7 +19,7 @@ def Localization : Prop :=
 theorem density_lower (n : ℕ) [NeZero n] : Real.exp (-(n:ℝ)) ≤ density n := by
   have hn : 0 < (n:ℝ) := by exact_mod_cast Nat.pos_of_ne_zero (NeZero.ne n)
   have hf : 0 < (n.factorial:ℝ) := by exact_mod_cast Nat.factorial_pos n
-  have h := (div_le_iff₀ hf).mp (Real.pow_div_factorial_le_exp hn.le n)
+  have h := (div_le_iff₀ hf).mp (Real.pow_div_factorial_le_exp (n:ℝ) hn.le n)
   rw [density, Real.exp_neg, inv_eq_one_div,
     div_le_div_iff₀ (Real.exp_pos _) (by positivity), one_mul, mul_comm (n.factorial:ℝ)]
   exact h

@@ -46,7 +46,6 @@ theorem Solves.scale (c : ℂ) (hf : D.Solves s n t z w f) :
   refine ⟨c*u, hu.const_mul c, fun a => c*p a, fun a => c*q a, fun a => (hj a).scale c,
     ?_, fun i hi => ?_⟩
   · simp_rw [mul_left_comm _ c, ← mul_sum, he]
-    ring
   · simp_rw [mul_left_comm _ c, ← mul_sum, (ho i hi).1, (ho i hi).2]
     simp
 

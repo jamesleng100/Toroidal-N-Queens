@@ -31,7 +31,7 @@ private theorem err_augment (s : ℝ) (hs : 0 ≤ s) (M : I → J → ℂ) (a b 
     E (act (augment s M) a - act (augment s M) b) =
       s^2 * E (a-b) + E (act M a - act M b) := by
   have h (u : I → ℂ) (i : I) : act (augment s M) u (Sum.inl i) = (s:ℂ) * u i := by
-    simp [act, augment, mul_ite, mul_comm]
+    simp [act, augment, mul_ite, ite_mul, mul_comm]
   have h' (u : I → ℂ) (j : J) : act (augment s M) u (Sum.inr j) = act M u j := rfl
   rw [E, Fintype.sum_sum_type]
   simp only [Pi.sub_apply, h, h', ← mul_sub, norm_mul, Complex.norm_of_nonneg hs,

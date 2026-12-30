@@ -23,7 +23,7 @@ private theorem scalar_step {A t s d C X U : ℝ} (hA : 0 < A) (ht : t * A ≤ 8
       ((div_le_div_of_nonneg_right hs' hA.le).trans hd) hC
     _ ≤ (A^2 * U + 2 * (A * X)) * (s / A) :=
       mul_le_mul_of_nonneg_right h (div_nonneg hs hA.le)
-    _ = (s*A) * U + 2 * (s * X) := by field_simp; ring
+    _ = (s*A) * U + 2 * (s * X) := by field_simp <;> ring
     _ ≤ _ := add_le_add (mul_le_mul_of_nonneg_right
       ((mul_le_mul_of_nonneg_right hs' hA.le).trans ht) hU) le_rfl
 

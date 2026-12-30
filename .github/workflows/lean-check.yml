@@ -6,7 +6,7 @@ permissions:
   contents: read
 jobs:
   lean:
-    if: github.event.before == '7d6a310cad86505314accd1462ac4f42b926baf5' && github.repository == 'jamesleng100/Toroidal-N-Queens'
+    if: github.event.before == '468971014e3123345e7fbc54e3296d2d62c6d167' && github.repository == 'jamesleng100/Toroidal-N-Queens'
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
@@ -60,5 +60,52 @@ jobs:
                       results[m] = fut.result()
                       todo.done(m)
           print('Successful modules', sum(results.values()), '/', len(src))
+          def sequence(prefix):
+              include, mods, imports = set(), [], set()
+              def add_module(m):
+                  if m in include: return
+                  include.add(m)
+                  if results[m]:
+                      imports.add(m)
+                      return
+                  for k in sorted(deps[m]): add_module(k)
+                  mods.append(m)
+              for m in sorted(src):
+                  if not results[m] and m.startswith(prefix) and (prefix != 'Pointwise' or not m.startswith('PointwiseNet')):
+                      add_module(m)
+              if len(mods)<2: return
+              lines=['import Mathlib']+['import ToroidalQueens.'+m for m in sorted(imports)]
+              origin=[None]*(len(lines)+1)
+              for m in mods:
+                  txt=src[m].read_text()
+                  lines.append('section')
+                  origin.append(None)
+                  for lno,txtline in enumerate(txt.splitlines(),1):
+                      if not txtline.startswith('import '):
+                          lines.append(txtline)
+                          origin.append((m,lno))
+                  if 'noncomputable section' in txt:
+                      lines.append('end')
+                      origin.append((m,lno+1))
+                  lines.append('end')
+                  origin.append((m,lno+2))
+              path = Path('Debug'+prefix+'.lean')
+              path.write_text('\n'.join(lines)+'\n')
+              start = time.time()
+              try:
+                  proc = subprocess.run(['lean','-j1',str(path)],text=True,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,timeout=80)
+                  output=proc.stdout
+              except subprocess.TimeoutExpired as err:
+                  output=(err.stdout or b'').decode('utf-8','replace')
+              def loc(match):
+                  i=int(match[1])
+                  m,l = origin[i] if i<len(origin) and origin[i] else (prefix,0)
+                  return 'ToroidalQueens/'+m+'.lean:'+str(l)+':'+match[2]+': '+match[3]+':'
+              output=re.sub(r'Debug\w+\.lean:(\d+):(\d+): (error|warning|information):',loc,output)
+              output=''.join(p for p in re.split(r'(?=^ToroidalQueens/\w+\.lean:\d+:\d+: )',output,flags=re.M) if ': error:' in p[:140])
+              print('GROUP supplemental diagnostics', prefix, len(mods), ('%.1fs' % (time.time()-start)), '\n'+output[:31000],flush=True)
+          print('SECONDARY DIAGNOSTICS FOR BLOCKED MODULES ONLY')
+          with ThreadPoolExecutor(max_workers=4) as pool:
+              list(pool.map(sequence,['Heat','Local','PointwiseNet','Pointwise']))
           exit(not all(results.values()))
           PY

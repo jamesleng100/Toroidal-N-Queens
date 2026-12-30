@@ -25,7 +25,9 @@ theorem pointwise : PointwiseEstimate := by
   rw [mul_assoc]
   apply le_trans _ (hN n hn)
   exact assemble (Stability.coprime_two hc) w hγ.le (min_le_left _ _) (min_le_right _ _)
-    (hstab n hc) (fun hu hv ht => near_unique hc w.near_pos w.near_small hu hv ht)
+    (hstab n hc) (by
+      intro u hu v t hv ht
+      exact near_unique hc w.near_pos w.near_small hu hv ht)
     z W y hw hb ha
 
 end ToroidalQueens

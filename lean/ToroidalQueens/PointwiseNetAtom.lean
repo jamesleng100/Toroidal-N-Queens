@@ -38,7 +38,10 @@ theorem two_axes (z : ℂ) (u : J → ℂ) :
       ((|z.re| : ℝ) : ℂ) • (axis b • u) + ((|z.im| : ℝ) : ℂ) • (axis c • u) := by
   refine ⟨(sign z.re, true), (sign z.im, false), ?_⟩
   rw [← mul_smul, ← mul_smul, ← add_smul]
-  simp [axis, ← mul_assoc, sign_mul, Complex.re_add_im]
+  change z • u =
+    (((|z.re|:ℝ):ℂ) * ((if sign z.re then 1 else -1) * 1) +
+      ((|z.im|:ℝ):ℂ) * ((if sign z.im then 1 else -1) * Complex.I)) • u
+  rw [mul_one, ← mul_assoc, sign_mul, sign_mul, Complex.re_add_im]
 
 def amp (n k : ℕ) : ℝ := 8 * (n:ℝ) / ((k:ℝ) + 1)
 
@@ -68,6 +71,7 @@ def atom : Letter I → I → ℂ
   | some (i,k,b) => fun j =>
       if i = j then (amp (Fintype.card I) k.val : ℂ) * axis b else 0
 
+omit [Fintype J] in
 theorem act_atom (M : I → J → ℂ) (i : I) (k : Fin (Fintype.card I + 1)) (b : Axis) :
     act M (atom (some (i,k,b))) = (amp (Fintype.card I) k.val : ℂ) • (axis b • M i) := by
   funext j

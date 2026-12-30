@@ -13,7 +13,10 @@ variable {m n : ℕ} [NeZero n]
 variable {s : Finset (Fin m)} {i j : Fin m} {u v : Sample m n}
 
 private theorem wick_congr (h : ∀ k ∈ s, u k = v k) : wick s u = wick s v := by
-  have hp : Paired s u ↔ Paired s v := by simp +contextual [Paired,h]
+  have hp : Paired s u ↔ Paired s v := by
+    simp +contextual [Paired,h]
+    exact forall_congr' fun i => forall_congr' fun _ =>
+      exists_congr fun j => and_congr_right fun hj => by rw [h j hj]
   have ha (d : Dir) : active u s d = active v s d := by
     ext k
     simp +contextual [active,h]
@@ -22,7 +25,8 @@ private theorem wick_congr (h : ∀ k ∈ s, u k = v k) : wick s u = wick s v :=
 private theorem touched_congr (h : ∀ k ∈ s, u k = v k) : touched u s = touched v s := by
   have hv (x : Cell n) : visible u s x = visible v s x := by
     ext d
-    simp +contextual [visible,labels,h]
+    simp only [visible,mem_filter,mem_univ,true_and,labels]
+    exact exists_congr fun j => and_congr_right fun hj => by rw [h j hj]
   simp only [touched,hv]
 
 private def part (F : ℝ → ℝ) (s : Finset (Fin m)) (i j : Fin m) (u : Sample m n) : ℝ :=

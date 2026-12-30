@@ -1,3 +1,4 @@
+import ToroidalQueens.LocalCap
 import ToroidalQueens.LocalAggregate
 import ToroidalQueens.LocalPairMoment
 import ToroidalQueens.LocalWickEstimate
@@ -11,12 +12,6 @@ open scoped Classical
 namespace ToroidalQueens.Local
 
 variable {m n : ℕ} [NeZero n] {r : ℝ}
-
-def base : ℝ := 4^4 * 220
-
-def cap (m : ℕ) : ℝ := (base * m)^m
-
-theorem cap_nonneg (m : ℕ) : 0 ≤ cap m := by unfold cap base; positivity
 
 theorem cap_eq (m n : ℕ) :
     (4^4 : ℝ)^m * (220 * (m : ℝ) * n)^m = cap m * (n : ℝ)^m := by
