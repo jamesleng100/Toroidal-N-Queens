@@ -45,7 +45,7 @@ theorem normalized_ratio (n : ℕ) [NeZero n] :
   unfold normalizedCoefficient coefficientScale density mainTerm
   rw [squarefree_coefficient, Nat.cast_mul, Nat.mul_comm 2 n, pow_mul]
   field_simp
-  <;> ring
+  ring
 
 /-- The target of the research prompt, with a single threshold for all admissible n. -/
 def RelativeAsymptotic : Prop :=

@@ -16,13 +16,15 @@ namespace ToroidalQueens
 
 variable {n : ℕ}
 
-@[ext] structure Phase (n : ℕ) where
-  row : ZMod n → ZMod n
-  col : ZMod n → ZMod n
-  plus : ZMod n → ZMod n
-  minus : ZMod n → ZMod n
+@[ext] structure PhaseTuple (n : ℕ) (A : Type) where
+  row : ZMod n → A
+  col : ZMod n → A
+  plus : ZMod n → A
+  minus : ZMod n → A
 
-def Compatible (p : Phase n) : Prop :=
+abbrev Phase (n : ℕ) := PhaseTuple n (ZMod n)
+
+def Compatible {A : Type} [AddCommGroup A] (p : PhaseTuple n A) : Prop :=
   p.row 0 = 0 ∧ p.col 0 = 0 ∧ p.plus 0 = 0 ∧ p.minus 0 = 0 ∧
   ∀ x y, p.row x + p.col y + p.plus (x+y) + p.minus (x-y) = 0
 
@@ -62,7 +64,7 @@ private theorem recover_quadratic (f : ZMod n → ZMod n) (q : ZMod n)
   let g (t : ZMod n) := q*t^2 + (f 1 - q)*t
   have step (k : ℕ) : f (k : ZMod n) = g k ∧ f (k + 1) = g (k + 1) := by
     induction k with
-    | zero => simp [h0, g] <;> ring
+    | zero => simp [h0, g]
     | succ k ih =>
       rw [Nat.cast_succ]
       refine ⟨ih.2, ?_⟩
@@ -93,7 +95,7 @@ theorem classify_phase (hc : n.Coprime 2) {p : Phase n} (hp : Compatible p) :
   have hminus := recover_quadratic p.minus q hp.2.2.2.1
     (fun t => (cross 0 t).symm.trans ((cross 0 0).trans hq.symm))
   refine ⟨q, p.plus 1 - q, p.minus 1 - q, ?_⟩
-  apply Phase.ext
+  apply PhaseTuple.ext
   · funext x
     have he := hp.2.2.2.2 x 0
     rw [hp.2.1, add_zero, add_zero, sub_zero, hplus, hminus] at he

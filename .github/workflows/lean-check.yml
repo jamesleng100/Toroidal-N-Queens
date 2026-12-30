@@ -6,7 +6,7 @@ permissions:
   contents: read
 jobs:
   lean:
-    if: github.event.before == 'fab705e61e60b139534aedc9909ead2ed9b60c62' && github.repository == 'jamesleng100/Toroidal-N-Queens'
+    if: github.event.before == 'e56bb988c268804d9b0b8765148e906c873a9bbd' && github.repository == 'jamesleng100/Toroidal-N-Queens'
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
@@ -27,4 +27,7 @@ jobs:
           echo '#print axioms ToroidalQueens.squarefree_coefficient' >> /tmp/Audit.lean
           echo '#print axioms ToroidalQueens.phase_count' >> /tmp/Audit.lean
           echo '#print axioms ToroidalQueens.relative_of_coefficient' >> /tmp/Audit.lean
+          echo '#print axioms ToroidalQueens.circle_phase_count' >> /tmp/Audit.lean
+          echo '#print axioms ToroidalQueens.total_phase_zero' >> /tmp/Audit.lean
+          echo '#print axioms ToroidalQueens.coefficient_iff_firstCorrection' >> /tmp/Audit.lean
           lake env lean /tmp/Audit.lean
