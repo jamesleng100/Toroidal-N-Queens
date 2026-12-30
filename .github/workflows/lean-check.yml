@@ -6,7 +6,7 @@ permissions:
   contents: read
 jobs:
   lean:
-    if: github.event.before == '20c4bebc3beed41c59655425733b0892f48fb527' && github.repository == 'jamesleng100/Toroidal-N-Queens'
+    if: github.event.before == '6bfb67e38e5bf068f189e76f2e26fe8f6deb51c5' && github.repository == 'jamesleng100/Toroidal-N-Queens'
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
@@ -20,5 +20,45 @@ jobs:
           curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
           export PATH="$HOME/.elan/bin:$PATH"
           lake exe cache get
-          lake build ToroidalQueens $(find ToroidalQueens -name '*.lean' | sed 's:/:.:g;s/[.]lean$//')
-          lake env lean Audit.lean
+          export LEAN_PATH="$(lake env printenv LEAN_PATH)"
+          python3 -u - <<'PY'
+          from pathlib import Path
+          from graphlib import TopologicalSorter
+          from concurrent.futures import ThreadPoolExecutor, wait, FIRST_COMPLETED
+          import subprocess, re, time, os
+          src = {p.stem:p for p in Path('ToroidalQueens').glob('*.lean')}
+          deps = {m:set(re.findall(r'^import ToroidalQueens\.(\w+)', p.read_text(), re.M)) for m,p in src.items()}
+          build = Path('.lake/build/lib/lean/ToroidalQueens')
+          build.mkdir(parents=True,exist_ok=True)
+          os.environ['LEAN_PATH'] = str(build.parent.resolve()) + ':' + os.environ['LEAN_PATH']
+          results = {}
+          def check(m):
+              start = time.time()
+              try:
+                  proc = subprocess.run(['lean','-j1','-o',str(build/(m+'.olean')),str(src[m])],text=True,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,timeout=70)
+                  code, out = proc.returncode, proc.stdout
+              except subprocess.TimeoutExpired:
+                  code, out = 1, f'ToroidalQueens/{m}.lean:1:0: error: compile time > 70s'
+              print('✖' if code else '✔', 'ToroidalQueens.'+m, ('%.1fs' % (time.time()-start)), flush=True)
+              if code:
+                  print(out[:16000],flush=True)
+              return code == 0
+          todo = TopologicalSorter(deps)
+          todo.prepare()
+          with ThreadPoolExecutor(max_workers=4) as pool:
+              pending = {}
+              while todo.is_active():
+                  for m in todo.get_ready():
+                      if any(not results[k] for k in deps[m]):
+                          results[m] = False
+                          todo.done(m)
+                      else:
+                          pending[pool.submit(check,m)] = m
+                  if not pending: continue
+                  for fut in wait(pending, return_when=FIRST_COMPLETED).done:
+                      m = pending.pop(fut)
+                      results[m] = fut.result()
+                      todo.done(m)
+          print('Successful modules', sum(results.values()), '/', len(src))
+          exit(not all(results.values()))
+          PY
