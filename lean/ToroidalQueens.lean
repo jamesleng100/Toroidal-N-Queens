@@ -4,3 +4,5 @@ import ToroidalQueens.Coefficient
 import ToroidalQueens.Asymptotic
 import ToroidalQueens.Phases
 import ToroidalQueens.Circle
+import ToroidalQueens.Tensor
+import ToroidalQueens.Translation
