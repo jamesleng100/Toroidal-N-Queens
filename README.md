@@ -14,9 +14,13 @@ $$
 
 This holds uniformly for primes and admissible composites. Equivalently, the leading term is $(2\pi)^{3/2}e^{-3/2} n^{9/2}(n/e^3)^n$. The count is zero at the other orders. The proof through $2/n$ uses no computational input.
 
-**Status.** This is an AI-generated research draft. The [Lean 4 formalization](lean/README.md) covers the exact counting identities, Pólya's criterion and the classification of compatible phases. The sharp asymptotic remains to be proved in Lean. Several independent AI reviewers checked the written argument, including [review A](notes/review_elementary_A.md) and [review B](notes/review_elementary_B.md) of the short proof. Human peer review remains outstanding. The [literature review](sources/literature.md) documents the open question and the search for prior results. No worldwide priority claim is made.
+**Status.** This is an AI-generated research draft. The [Lean 4 formalization](lean/README.md) proves the **sharp relative asymptotic** $T(n)\sim e^{-3/2}n^3(n!)^3/n^{2n}$ for all admissible orders. The [theorem](lean/ToroidalQueens/Sharp.lean) has no unproved hypotheses. The $2/n$ correction and higher terms are results of the written drafts and remain outside the Lean proof. Several independent AI reviewers checked the written argument, including [review A](notes/review_elementary_A.md) and [review B](notes/review_elementary_B.md) of the short proof. Human peer review remains outstanding. The [literature review](sources/literature.md) documents the open question and the search for prior results. No worldwide priority claim is made.
 
-## Where the constants come from
+## Formal proof
+
+The [Lean proof](lean/README.md) uses a [heat equation and a maximum principle](lean/Comparison.md) for coefficient extraction and [centered permutation moments](lean/Local.md) to evaluate a single phase. The [pointwise estimates](lean/Pointwise.md) include the uniform inverse theorem and the finite test set. [Audit.lean](lean/Audit.lean) restates the result directly in terms of the functions being counted. [Replay.lean](lean/Replay.lean) rechecks the compiled declarations using the Lean kernel.
+
+## Where the constants come from in the paper
 
 1. Form $X(z)=\sum_{x,y}z_1(x)z_2(y)z_3(x+y)z_4(x-y)$. The squarefree coefficient of $X^n$ counts the $n!$ orderings of each board. Its normalized value has scale $\exp(-4n+o(n))$.
 2. A complex Gaussian integral extracts this coefficient. The gradient of a smooth convex function moves the contour. A small net of derivatives ensures that the extra logarithmic cost of the Jacobian is $o(n)$. This makes a fixed gap in a pointwise inequality sufficient for exponentially small **relative** error.
@@ -51,6 +55,8 @@ The [long manuscript](paper/toroidal-queens.tex) contains an alternative contour
 The period theorem for the auxiliary density polynomials gives bounds on the periods of full-board coefficients. Whether specialization to density one always preserves the least joint period is a separate question. It is unnecessary for the asymptotic or any of the displayed coefficients.
 
 ## Reproduction
+
+For Lean, follow the [build, axiom audit and replay instructions](lean/README.md#run-the-checker).
 
 Run `make papers` to compile both PDFs with pdfLaTeX. Run `make check` for consistency checks using Python 3.11 or newer and SymPy. The [experiment guide](experiments/README.md) gives the slower independent tests and C++ build instructions. Use assertions when running the verification code.
 

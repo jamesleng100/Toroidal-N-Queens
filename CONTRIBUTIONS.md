@@ -108,3 +108,16 @@ These reports document work completed before the final focus on cyclic toroidal 
 The [fact graph](graph/root.tsv) locates the final argument at R64–R67, the second correction at R68 and the explicit error at R69. The [comparison table](experiments/compare.csv) separates exact board counts from asymptotic predictions. The [completed sampling table](experiments/samples_report.csv) covers 23, 25, 29 and 31. The archive also records an interrupted run at 35.
 
 The [proof release](https://github.com/jamesleng100/Toroidal-N-Queens/tree/83fc0b27a43f451683f294ebdb3bced1ed0066bf) and [archive release](https://github.com/jamesleng100/Toroidal-N-Queens/tree/dda269475d8604b19466f62a0a2ee1467478a80a) preserve the two repository snapshots used for this account. It indexes all 32 released notes and 15 additional archived notes. Shared copies in the archive are counted once.
+
+## Lean formalization on 30 December 2026
+
+The later [Lean proof](lean/README.md) covers the leading term with relative error $o(1)$. It uses a different proof of coefficient extraction and of the contribution at one phase. The first and higher corrections in the manuscripts remain outside the formalization.
+
+| Contributor | Work | Proof files |
+|---|---|---|
+| Lead assistant | Formalized the finite counting identities and phase classification, developed the heat equation argument, combined the estimates and checked the final statements. | [Finite count](lean/ToroidalQueens/Basic.lean) · [Comparison](lean/Comparison.md) · [Final theorem](lean/ToroidalQueens/Sharp.lean) · [Stirling form](lean/ToroidalQueens/Stirling.lean) |
+| `lean_stability` | Proved quantitative stability and uniqueness of compatible phases, worked on the centered expansion and checked the normalization and heat argument. | [Stability](lean/ToroidalQueens/Stability.lean) · [Centered expansion](lean/ToroidalQueens/LocalExpansion.lean) |
+| `lean_pointwise` | Bounded the weighted residual pointwise and constructed a finite set of tests of subexponential size. | [Pointwise estimates](lean/Pointwise.md) · [Test set](lean/ToroidalQueens/PointwiseNet.lean) |
+| `lean_local` | Proved the permutation moment estimates, controlled the tail by averaging over orders and derived the factor $e^{-3/2}$ from isolated pairs. | [One phase](lean/Local.md) · [Local limit](lean/ToroidalQueens/LocalLimit.lean) |
+
+The [audit](lean/Audit.lean) states the result with the three bijectivity conditions written out. The [replay script](lean/Replay.lean) checks compiled proof terms in a fresh Mathlib environment.

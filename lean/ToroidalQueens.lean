@@ -8,3 +8,6 @@ import ToroidalQueens.Tensor
 import ToroidalQueens.Translation
 import ToroidalQueens.Twist
 import ToroidalQueens.Reduction
+
+import ToroidalQueens.Sharp
+import ToroidalQueens.Stirling

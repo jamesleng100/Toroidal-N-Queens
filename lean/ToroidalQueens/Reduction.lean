@@ -4,9 +4,9 @@ import ToroidalQueens.Twist
 /-!
 # Reduction to two coefficient bounds
 
-This separates the two unproved analytic and combinatorial estimates. The same
-cutoff must be used in both. The error required here is weaker than the
-exponential localization error in the manuscript.
+The exact splitting below is used in both asymptotic reductions. The final
+conditional results in this file concern the stronger first correction.
+See SharpReduction and Sharp for the proof of the relative limit.
 -/
 
 noncomputable section

@@ -40,3 +40,42 @@ example (h : CoefficientEstimate) : RelativeAsymptotic := relative_of_coefficien
 #print axioms ToroidalQueens.split_coefficient
 #print axioms ToroidalQueens.coefficient_of_bounds
 #print axioms ToroidalQueens.relative_of_bounds
+
+/-! Check the statement independently of all project abbreviations.
+In particular, the predicate here uses column minus row. -/
+
+open Function
+
+theorem full_statement :
+    ∀ ε : ℝ, 0 < ε → ∃ N : ℕ, ∀ (n : ℕ) [NeZero n], N ≤ n → Nat.gcd n 6 = 1 →
+      |(Nat.card {f : ZMod n → ZMod n //
+         Bijective f ∧ Bijective (fun x => f x + x) ∧ Bijective (fun x => f x - x)} : ℝ) /
+        (Real.exp (-(3:ℝ)/2) * (n:ℝ)^3 * (n.factorial:ℝ)^3 / (n:ℝ)^(2*n)) - 1| < ε := by
+  classical
+  intro ε hε
+  obtain ⟨N,hN⟩ := ToroidalQueens.toroidal_n_queens ε hε
+  refine ⟨N, ?_⟩
+  intro n inst hn hc
+  change |(Nat.card (Board (ZMod n)) : ℝ) / mainTerm n - 1| < ε
+  rw [Nat.card_eq_fintype_card]
+  exact hN n hn hc
+
+#print axioms ToroidalQueens.near_unique
+#print axioms ToroidalQueens.stability_bound
+#print axioms ToroidalQueens.stable
+#print axioms ToroidalQueens.pointwise
+#print axioms ToroidalQueens.pointwise_net
+#print axioms ToroidalQueens.Heat.flow_solves
+#print axioms ToroidalQueens.Heat.flow_final
+#print axioms ToroidalQueens.Heat.comparison
+#print axioms ToroidalQueens.Heat.Params.Valid.compare
+#print axioms ToroidalQueens.localization
+#print axioms ToroidalQueens.Local.local_identity
+#print axioms ToroidalQueens.local_limit
+#print axioms ToroidalQueens.admissible_neBot
+#print axioms ToroidalQueens.sharp_asymptotic
+#print axioms ToroidalQueens.ratio_tendsto
+#print axioms ToroidalQueens.asymptotic_equivalent
+#print axioms ToroidalQueens.toroidal_n_queens
+#print axioms full_statement
+#print axioms ToroidalQueens.exponential_asymptotic
