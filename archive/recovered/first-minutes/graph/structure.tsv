@@ -1,0 +1,3 @@
+S1	proved	All trilinear derivative images of the four-direction tensor on unit ℓ² input balls have ε-net log cardinality O(n^(3/4) ε^(-1/2) log(2n/ε)).		proofs/structure-gradient-stability.md §S1
+S2	proved	Near equality of tensor and coordinate products forces O(√δ) proximity to exactly compatible quadratic phases, with n³ uniformly separated orbits for n coprime to 6.		proofs/structure-gradient-stability.md §S2
+S3	proved	All n³ compatible quadratic phase rotations preserve the squarefree coefficient monomial.	S2	proofs/structure-gradient-stability.md §S3

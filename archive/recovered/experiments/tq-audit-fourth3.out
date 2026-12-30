@@ -1,0 +1,8 @@
+m=2 coefficient=-3 cpu=0.005245s
+m=3 coefficient=48 cpu=0.005245s
+m=4 coefficient=-408 cpu=0.006227s
+m=5 coefficient=31680 cpu=0.012948s
+m=6 coefficient=-269760 cpu=0.021119s
+m=7 coefficient=50888880 cpu=0.36835s
+m=8 coefficient=-439387200 cpu=0.600917s
+m=9 coefficient=154115619840 cpu=21.1252s

@@ -1,0 +1,3 @@
+All rational bounds hold for n >= 10^54.
+Using the stated orbit totals.
+Both cases of gcd(n,5) give linear term 2 and quadratic term -19/6.

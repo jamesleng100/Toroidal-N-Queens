@@ -1,0 +1,77 @@
+def check_small(path):
+    """Brute-force the full partition product on at most four rows.
+
+    Compute stress dimension from a primal matrix, with incidence
+    hyperplane tests by deletion. The prime 101 exceeds 2^6.
+    """
+    prime = 101
+    allowed = {}
+    with open(path) as f:
+        for row in DictReader(f):
+            *z, weight = map(int, row.values())
+            if z[0] <= 4:
+                allowed[tuple(z)] = weight
+    result = Counter()
+    for n in (2, 3, 4):
+        directions = ((1,0), (0,1), (1,1), (1,-1))
+
+        @lru_cache(None)
+        def dimension(blocks):
+            pivots = {}
+            equations = 0
+            for c, block in blocks:
+                for j in block[1:]:
+                    diff = [int(i == j)-int(i == block[0]) for i in range(n)]
+                    v = [d*a % prime for d in diff for a in directions[c]]
+                    equations += 1
+                    for k in range(2*n):
+                        if v[k]:
+                            if k not in pivots:
+                                scale = pow(v[k], -1, prime)
+                                pivots[k] = [scale*x % prime for x in v]
+                                break
+                            v = [(x-v[k]*y) % prime for x,y in zip(v,pivots[k])]
+            return equations-len(pivots)
+
+        def after(blocks, deleted):
+            smaller = []
+            for c, b in blocks:
+                a = tuple(i for i in b if (c,i) not in deleted)
+                if len(a)>1:
+                    smaller.append((c,a))
+            return dimension(tuple(smaller))
+
+        def visit(blocks, counts, omitted, weight):
+            if len(counts)<4:
+                for p in parts:
+                    missing = {b[0] for b in p if len(b)==1}
+                    if not missing & omitted:
+                        new = tuple((len(counts),b) for b in p if len(b)>1)
+                        mul = prod((-1)**(len(b)-1)*factorial(len(b)-1) for b in p)
+                        visit(blocks+new, counts+(n-len(missing),), omitted|missing, weight*mul)
+                return
+            vertices = {0}
+            for _ in range(n):
+                for _, b in blocks:
+                    if vertices.intersection(b):
+                        vertices.update(b)
+            if len(vertices)!=n:
+                return
+            d = dimension(blocks)
+            incidences = [(c,i) for c,b in blocks for i in b]
+            if d == 0 or any(after(blocks,(x,))==d for x in incidences):
+                return
+            degree = sum(counts)-len(blocks)-d-n
+            result[n, degree, *counts] += weight
+            if degree+1<=n//2:
+                reps = []
+                for x in incidences:
+                    if all(after(blocks,(x,y))==d-2 for y in reps):
+                        reps.append(x)
+                result[n, degree+1, *counts] -= weight*len(reps)
+
+        parts = list(partitions(tuple(range(n))))
+        visit((), (), set(), 1)
+    assert {z:w for z,w in result.items() if w} == allowed
+
+

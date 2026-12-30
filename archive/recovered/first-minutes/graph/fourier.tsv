@@ -1,0 +1,4 @@
+F1	published	Hoeffding projections of the normalized permutation indicator admit an explicit polynomial formula using the falling factorial operator U.		https://arxiv.org/pdf/2209.02180 Lemma 4.4
+F2	proved	For any strength-two four-column arrays varying by position, absolute values of the products of Hoeffding projections on admissible supports of union size m sum in expectation to O_K(exp(-Km)) for m up to c_K n.	F1	proofs/fourier_sparse.md (1)
+F3	proved	The normalized sparse sum up to c n equals exp(n^-2 sum of pair weights)+O(1/n) uniformly in the arrays, with weight -3 when arrays coincide.	F2	proofs/fourier_sparse.md (2)
+F4	proved	For odd n the ordinary Fourier arcs centered at constant pairs, of radius c n, contribute n²(exp(-3/2)+O(1/n)) to n^(2n)T(n)/(n!)³.	F3	proofs/fourier_sparse.md §5

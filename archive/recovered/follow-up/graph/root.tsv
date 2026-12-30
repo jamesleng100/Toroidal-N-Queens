@@ -1,0 +1,8 @@
+R1	published	The toroidal version is identified as open in the comments on problem 97.		https://people.maths.ox.ac.uk/greenbj/papers/open-problems.pdf
+R2	proved	The normalized count I = n! T/n^(2n) equals e^(-3/2)n³ (n!/n^n)^4 (1+O(1/n)).	R3,F3	proofs/contour.md
+R3	proved	A gradient-adapted integration contour reduces I to n³ copies of the small-union contribution with exponential error.	R4,R5,S3	proofs/contour.md
+R4	proved	The normalized volume after the contour deformation is at most exp(o(n)) inside any fixed ball after extracting the energy in y.	S1	proofs/contour.md (1)–(4)
+R5	proved	The remainder after subtracting the low-degree polynomial around each flat extremizer has a strict exponential loss in the weighted pointwise bound.	S2	proofs/contour.md (5)–(9)
+R6	proved	The normalized count has a full expansion with periodic coefficients, first relative correction +2/n.	R3,F5,F6	proofs/fourier_expansion.md
+R7	published	Bowtell and Keevash give the logarithmic enumeration for admissible n.		https://arxiv.org/pdf/2109.08083 Thm 1.2
+R8	published	Eberhard, Manners and Mrazović give the relative enumeration for one diagonal, normalized leading constant e^(-1/2).		https://arxiv.org/pdf/1510.05987 Thm 1.2

@@ -1,0 +1,10 @@
+m=0 partial nonattack probability coefficients in 1/n: [1]
+m=1 partial nonattack probability coefficients in 1/n: [1, 0, 0]
+m=2 partial nonattack probability coefficients in 1/n: [1, -4, 3, 0, 0]
+m=3 partial nonattack probability coefficients in 1/n: [1, -12, 53, -96, 54, 0, 0]
+m=4 partial nonattack probability coefficients in 1/n: [1, -24, 242, -1296, 3807, -5568, 2838, 0, 0]
+m=0 exact arc coefficients in 1/n: 1, 0, 0, 0, 0, 0, 0
+m=1 exact arc coefficients in 1/n: 0, 0, 0, 0, 0, 0
+m=2 exact arc coefficients in 1/n: -3/2, -5/2, -7/2, -9/2, -11/2
+m=3 exact arc coefficients in 1/n: 0, 8, 32, 248/3
+m=4 exact arc coefficients in 1/n: 9/8, 1/4, -433/8

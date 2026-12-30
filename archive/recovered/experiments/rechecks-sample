@@ -1,0 +1,12 @@
+Exhaustive check 1 1
+Exhaustive check 5 10
+Exhaustive check 7 28
+Exhaustive check 11 88
+Exhaustive check 13 4524
+Exhaustive check 17 140692
+Exhaustive check 19 820496
+Randomized branch checks 5 OK
+Randomized branch checks 7 OK
+Randomized branch checks 11 OK
+Randomized branch checks 13 OK
+Randomized branch checks 17 OK

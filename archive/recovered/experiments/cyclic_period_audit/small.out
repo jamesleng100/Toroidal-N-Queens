@@ -1,0 +1,23 @@
+Axis types 6
+Example modulo 5 0100 2201 1111 0012 1222 
+Compatible labelled bijections 10
+order 5 labelled 240 indicator 8/1
+Axis types 11
+Example modulo 7 0300 1311 2322 1103 2213 0023 
+Compatible labelled bijections 226
+order 7 labelled 19680 indicator 164/1
+Axis types 32
+Example modulo 11 0200 1211 3302 2222 0013 1123 2333 
+Example modulo 13 0100 2201 3311 1212 0022 1123 2333 
+Compatible labelled bijections 7024
+order 11 labelled 443520 indicator 880/1
+order 13 labelled 20160 indicator 48/1
+Axis types 60
+Example modulo 17 1200 2411 2302 0012 3403 0223 1124 0334 
+Example modulo 19 0200 3401 1102 3312 2413 0023 2224 1334 
+Compatible labelled bijections 142885
+order 17 labelled 23466240 indicator 9312/1
+order 19 labelled 1290240 indicator 576/1
+Axis types 192
+Example modulo 23 2300 1401 0312 0003 1223 2514 3424 0125 3535 
+Example modulo 25 1200 2501 0512 3523 2314 0234 3405 0025 1135 

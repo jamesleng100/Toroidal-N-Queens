@@ -1,0 +1,6 @@
+S1	proved	All trilinear derivative images of the four-direction tensor on unit ℓ² input balls have ε-net log cardinality O(n^(3/4) ε^(-1/2) log(2n/ε)).		proofs/structure-gradient-stability.md §S1
+S2	proved	Near equality of tensor and coordinate products forces O(√δ) proximity to exactly compatible quadratic phases, with n³ uniformly separated orbits for n coprime to 6.		proofs/structure-gradient-stability.md §S2
+S3	proved	All n³ compatible quadratic phase rotations preserve the squarefree coefficient monomial.	S2	proofs/structure-gradient-stability.md §S3
+S4	proved	For all finite abelian groups of admissible order n, compatible phase orbits have multiplicity n² times the number of symmetric bicharacters. Their rotations fix the squarefree monomial.	S1,S2,S3	proofs/structure-gradient-stability.md §S4
+S5	proved	Mixed permutation and quadratic-model U³ cube averages localize to n⁵ compatible quadratic orbits and sparse projections, with exponentially small error.	S1,S2,S3	proofs/structure-cube.md §§1–2 using proofs/contour.md
+S6	proved	For F=1_S/p, D=n² 1_{Σx=Σx²=0}, cyclic n coprime to 6, ||F||_U³^8=n⁵(1+6/n+O(n^-2)), ||F−D||_U³^8=2n³+O(n²).	S5	proofs/structure-cube.md §§3–4 using proofs/fourier_sparse.md

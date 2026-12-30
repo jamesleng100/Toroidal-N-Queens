@@ -1,0 +1,3 @@
+R1	published	The toroidal problem is identified as open in the comments on problem 97.		https://people.maths.ox.ac.uk/greenbj/papers/open-problems.pdf
+R2	conjecture	The normalized count I = n! T/n^(2n) equals e^(-3/2)n³ (n!/n^n)^4 (1+o(1)).		checkpoints/root-01.md
+R3	conjecture	A gradient-adapted contour reduces I to n³ copies of the small-union contribution with exponential error.		checkpoints/root-01.md

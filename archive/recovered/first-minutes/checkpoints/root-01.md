@@ -1,0 +1,13 @@
+# Initial candidate proof, 2026-12-29 00:43 UTC
+
+For admissible n, I = n! T/n^{2n}. On four copies of the ordinary Euclidean space C^n use X(z)=sum over board cells of product of the four corresponding z coordinates. Its injective norm is one by strength two. Put Q(w)=prod over 4n labels of sqrt(n) w_j. We need the coefficient of the squarefree monomial in X^n divided by n^{2n}, equivalently the holomorphic Gaussian pairing with Q, exponent -n z·w on w=conj z. Use this pairing on the polynomial
+
+    D = X^n - sum_h sum_{0<=j<=delta n} C(n,j) A_h^{n-j}(X-A_h)^j
+
+where h runs over n^3 exact flat quadratic tuples up to four scalar phases and A_h(z)=product <z_i,h_i> (choose product phase one on edges). By conjugation and twisting, all summands have the same integral as the standard constant tuple. Its integral is the small-union Fourier sum computed independently by the Fourier agent. Desired error exp(-(4+c)n).
+
+Key estimate on bounded balls. Decompose z=y+r with y the proximal approximation in the atomic norm generated separately by each trilinear gradient of X and its unit phases. Then |<r_i,h_i>|<=tau and |X(z)-X(y)|<=4 tau R^3, uniformly for ||z||<=R. The set of y has exp(o(n)) points in a fixed-accuracy covering by sampling trilinear gradients then convex combinations (sparsify inputs, using the fact that any two entries specify an edge). On the deformed contour w=conj(y+epsilon r), Q is bounded by product ||w_i||^n, with exponential saving unless amplitudes almost flat. Energy >=||y||²+epsilon ||r||². The complex Jacobian is bounded by epsilon^{4n} times the real Jacobian for v=z+(epsilon^{-1}-1)y. Hence (n/pi)^{4n} times the integral of the Jacobian against exp(-n epsilon ||r||²) is at most exp(o(n)), by the covering result for y and an ordinary Gaussian centered at y/epsilon. Tail ||z||>R elementary.
+
+At bounded y, for epsilon R and tau R^3 sufficiently small, the exponent left is maximized by ||y_i||=1, flat amplitudes and |X(y)|=1. Uniform stability using three differences forces proximity to one exact tuple. Outside an angular eta-neighborhood of h, |A_h(y)|<=exp(-c eta²) product ||y_i||, so all its j<=delta n terms together decay if delta log(1/delta)<<eta². Inside the neighborhood |X-A_h|=O(eta³) by pair independence, so high j>delta n terms decay when eta³ << delta. Take delta=eta^{5/2} and eta sufficiently small. This gives a uniform exponential gain on D. Choose epsilon fixed small, R=C sqrt(log(1/epsilon)/epsilon) large, then tau small. Smooth Moreau envelope or use a polyhedral norm and piecewise-linear Stokes.
+
+Proof to write, check, and submit for independent verification. Existence/status and literature checks continuing. Pei paper retrieved via linked Hexagon landing page. Sections 3–4 studied.

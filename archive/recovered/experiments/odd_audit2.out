@@ -1,0 +1,20 @@
+group                    n    H   ab           Q       phases checks
+C5                       5    5    5          25          125 direct four-column
+C9                       9    9    9          81          729 direct four-column
+C15                     15   15   15         225         3375 direct four-column
+C25                     25   25   25         625        15625 direct four-column
+C3 x C3                  9    9    9         243         2187 direct four-column
+C7 : C3                 21    3    3           9           27 direct four-column
+C13 : C3                39    3    3           9           27 direct four-column
+C11 : C5                55    5    5          25          125 direct four-column
+C9 : C3                 27   27    9        2187        19683 direct four-column
+C27 : C3                81   81   27       19683       531441 direct four-column
+C9 : C9                 81   81   27       59049      1594323 direct
+C27 : C9               243  243   27       59049      1594323 tensor only
+Heisenberg 3            27   27    9        6561        59049 direct four-column
+F3^3 : C3               81   81    9        6561        59049 direct four-column
+F3^2 : C9               81   81   27       59049      1594323 direct
+Heisenberg 3 x C3       81   81   27      531441     14348907 direct
+Heisenberg 5           125  125   25       15625       390625 tensor only
+F5^3 : C5              625  625   25       78125      1953125 tensor only
+F3^4 : C9              729  243   27       59049      1594323 tensor only

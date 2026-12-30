@@ -1,0 +1,7 @@
+n=35 cut=14 M=100000 hit=11 ratio=1.993432 se=1.087690 max=100986 cpu=0.448s Ns=206.4 nodes/s=21.7 se^2_t=0.530
+n=35 cut=16 M=100000 hit=22 ratio=1.409119 se=0.367849 max=15794.8 cpu=0.457s Ns=197.3 nodes/s=23.2 se^2_t=0.062
+n=35 cut=18 M=100000 hit=114 ratio=0.929022 se=0.096937 max=2104.73 cpu=0.984s Ns=200.3 nodes/s=49.1 se^2_t=0.009
+n=35 cut=19 M=100000 hit=381 ratio=0.909529 se=0.049627 max=637.491 cpu=2.655s Ns=192.0 nodes/s=138.3 se^2_t=0.007
+n=35 cut=20 M=100000 hit=2107 ratio=1.082017 se=0.024767 max=245.451 cpu=9.192s Ns=158.1 nodes/s=581.5 se^2_t=0.006
+n=35 cut=21 M=100000 hit=10624 ratio=1.061770 se=0.010582 max=44.9993 cpu=51.114s Ns=163.2 nodes/s=3132.1 se^2_t=0.006
+n=35 cut=22 M=100000 hit=48691 ratio=1.058842 se=0.004545 max=18.9932 cpu=377.222s Ns=186.8 nodes/s=20192.9 se^2_t=0.008

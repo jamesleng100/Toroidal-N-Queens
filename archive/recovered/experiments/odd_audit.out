@@ -1,0 +1,7 @@
+group                    n    H   ab           Q       phases checks
+C5                       5    5    5          25          125 direct four-column
+C9                       9    9    9          81          729 direct four-column
+C15                     15   15   15         225         3375 direct four-column
+C25                     25   25   25         625        15625 direct four-column
+C3 x C3                  9    9    9         243         2187 direct four-column
+C7 : C3                 21    3    3           9           27 direct four-column

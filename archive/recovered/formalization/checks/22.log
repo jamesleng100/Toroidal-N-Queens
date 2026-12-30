@@ -1,0 +1,148 @@
+✔ [6653/6761] Built ToroidalQueens.HeatJets
+✔ [6654/6761] Built ToroidalQueens.LocalCenterAlgebra
+✔ [6655/6761] Built ToroidalQueens.Basic
+✔ [6656/6761] Built ToroidalQueens.HeatRadius
+✔ [6657/6761] Built ToroidalQueens.HeatMax
+✔ [6658/6761] Built ToroidalQueens.HeatFrame
+✔ [6659/6761] Built ToroidalQueens.Coefficient
+✔ [6660/6761] Built ToroidalQueens.Polya
+✔ [6661/6761] Built ToroidalQueens.HeatUniform
+✔ [6662/6761] Built ToroidalQueens.HeatKernel
+✔ [6663/6761] Built ToroidalQueens.Asymptotic
+✔ [6664/6761] Built ToroidalQueens.Translation
+✔ [6665/6761] Built ToroidalQueens.Admissible
+✔ [6666/6761] Built ToroidalQueens.Phases
+✔ [6667/6761] Built ToroidalQueens.Tensor
+✔ [6668/6761] Built ToroidalQueens.Circle
+✔ [6669/6761] Built ToroidalQueens.Twist
+✔ [6670/6761] Built ToroidalQueens.StabilityDefs
+✔ [6671/6761] Built ToroidalQueens.Reduction
+✔ [6672/6761] Built ToroidalQueens.LocalDefs
+✔ [6673/6761] Built ToroidalQueens.StabilityMean
+✔ [6674/6761] Built ToroidalQueens.PointwiseDefs
+✔ [6675/6761] Built ToroidalQueens.HeatFlow
+✔ [6676/6761] Built ToroidalQueens.StabilityScale
+✔ [6677/6761] Built ToroidalQueens.SharpReduction
+✔ [6678/6761] Built ToroidalQueens.LocalGeometry
+✔ [6679/6761] Built ToroidalQueens.StabilityDifference
+✔ [6680/6761] Built ToroidalQueens.PointwiseNetDefs
+✔ [6681/6761] Built ToroidalQueens.PointwiseSlot
+✔ [6682/6761] Built ToroidalQueens.PointwiseBinomial
+✔ [6683/6761] Built ToroidalQueens.StabilityPair
+✔ [6684/6761] Built ToroidalQueens.HeatGrowth
+✔ [6685/6761] Built ToroidalQueens.LocalChoose
+✔ [6686/6761] Built ToroidalQueens.LocalExtraction
+✔ [6687/6761] Built ToroidalQueens.PointwiseProduct
+✔ [6688/6761] Built ToroidalQueens.LocalMoment
+✔ [6689/6761] Built ToroidalQueens.LocalCap
+✔ [6690/6761] Built ToroidalQueens.LocalExposure
+✔ [6691/6761] Built ToroidalQueens.PointwiseNetSchedule
+✔ [6692/6761] Built ToroidalQueens.StabilityCharacter
+✔ [6693/6761] Built ToroidalQueens.PointwiseWindow
+✔ [6694/6761] Built ToroidalQueens.PointwiseNetEnergy
+✔ [6695/6761] Built ToroidalQueens.PointwiseOverlap
+✔ [6696/6761] Built ToroidalQueens.StabilityBoard
+✔ [6697/6761] Built ToroidalQueens.HeatCompact
+✔ [6698/6761] Built ToroidalQueens.HeatProjection
+✔ [6699/6761] Built ToroidalQueens.LocalSingleton
+✔ [6700/6761] Built ToroidalQueens.LocalCenter
+✔ [6701/6761] Built ToroidalQueens.LocalPairs
+✔ [6702/6761] Built ToroidalQueens.LocalNeighbors
+✔ [6703/6761] Built ToroidalQueens.StabilitySeparation
+✔ [6704/6761] Built ToroidalQueens.LocalResample
+✔ [6705/6761] Built ToroidalQueens.LocalCoin
+✔ [6706/6761] Built ToroidalQueens.StabilityFourier
+✔ [6707/6761] Built ToroidalQueens.PointwiseNetDesign
+✔ [6708/6761] Built ToroidalQueens.PointwiseTails
+✔ [6709/6761] Built ToroidalQueens.PointwiseNetAtom
+✔ [6710/6761] Built ToroidalQueens.PointwiseForm
+✔ [6711/6761] Built ToroidalQueens.PointwiseLarge
+✔ [6712/6761] Built ToroidalQueens.PointwisePolar
+✔ [6713/6761] Built ToroidalQueens.StabilityFlat
+✔ [6714/6761] Built ToroidalQueens.StabilityCompatibility
+✔ [6715/6761] Built ToroidalQueens.HeatPrinciple
+✔ [6716/6761] Built ToroidalQueens.HeatDirections
+✔ [6717/6761] Built ToroidalQueens.LocalSeries
+✔ [6718/6761] Built ToroidalQueens.LocalExpansion
+✔ [6719/6761] Built ToroidalQueens.LocalPairMoment
+✔ [6720/6761] Built ToroidalQueens.LocalPairBound
+✔ [6721/6761] Built ToroidalQueens.LocalOrder
+✔ [6722/6761] Built ToroidalQueens.LocalEdge
+✔ [6723/6761] Built ToroidalQueens.StabilityInverse
+✔ [6724/6761] Built ToroidalQueens.PointwiseNetTest
+✔ [6725/6761] Built ToroidalQueens.PointwiseNetChoice
+✔ [6726/6761] Built ToroidalQueens.PointwiseNear
+✔ [6727/6761] Built ToroidalQueens.PointwiseGap
+✔ [6728/6761] Built ToroidalQueens.HeatEnergy
+✔ [6729/6761] Built ToroidalQueens.LocalSummation
+✔ [6730/6761] Built ToroidalQueens.LocalBudget
+✔ [6731/6761] Built ToroidalQueens.LocalWick
+✔ [6732/6761] Built ToroidalQueens.Stability
+✔ [6733/6761] Built ToroidalQueens.LocalJensen
+✔ [6734/6761] Built ToroidalQueens.PointwiseNetBoard
+✔ [6735/6761] Built ToroidalQueens.PointwisePerturb
+✔ [6736/6761] Built ToroidalQueens.PointwiseNetAverage
+✔ [6737/6761] Built ToroidalQueens.HeatPartition
+✔ [6738/6761] Built ToroidalQueens.LocalRatios
+✔ [6739/6761] Built ToroidalQueens.PointwiseNetFlat
+✔ [6740/6761] Built ToroidalQueens.LocalAggregate
+✔ [6741/6761] Built ToroidalQueens.LocalWickEstimate
+✔ [6742/6761] Built ToroidalQueens.PointwiseWeighted
+✔ [6743/6761] Built ToroidalQueens.HeatBarrier
+✔ [6744/6761] Built ToroidalQueens.PointwiseNetStage
+✔ [6745/6761] Built ToroidalQueens.PointwiseAssembly
+✔ [6746/6761] Built ToroidalQueens.LocalEstimates
+✔ [6747/6761] Built ToroidalQueens.PointwiseNetDerivative
+✔ [6748/6761] Built ToroidalQueens.HeatTrace
+✔ [6749/6761] Built ToroidalQueens.Pointwise
+✔ [6750/6761] Built ToroidalQueens.LocalLimit
+✔ [6751/6761] Built ToroidalQueens.PointwiseNetSet
+✔ [6752/6761] Built ToroidalQueens.PointwiseNetControl
+✔ [6753/6761] Built ToroidalQueens.HeatCompare
+✔ [6754/6761] Built ToroidalQueens.PointwiseNet
+✔ [6755/6761] Built ToroidalQueens.HeatInitial
+✔ [6756/6761] Built ToroidalQueens.HeatGuard
+✔ [6757/6761] Built ToroidalQueens.HeatLocalization
+✔ [6758/6761] Built ToroidalQueens.Sharp
+✔ [6759/6761] Built ToroidalQueens.Stirling
+✔ [6760/6761] Built ToroidalQueens
+Build completed successfully.
+'ToroidalQueens.symmetric_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToroidalQueens.polya' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToroidalQueens.squarefree_coefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToroidalQueens.classify_phase' depends on axioms: [propext, Quot.sound]
+'ToroidalQueens.circle_phase_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToroidalQueens.total_phase_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToroidalQueens.tensor_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToroidalQueens.count_by_origin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToroidalQueens.count_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToroidalQueens.normalized_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToroidalQueens.coefficient_iff_firstCorrection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToroidalQueens.relative_of_coefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToroidalQueens.twist_boardPolynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToroidalQueens.squarefree_twist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToroidalQueens.coeff_phaseSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToroidalQueens.split_coefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToroidalQueens.coefficient_of_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToroidalQueens.relative_of_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToroidalQueens.near_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToroidalQueens.stability_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToroidalQueens.stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToroidalQueens.pointwise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToroidalQueens.pointwise_net' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToroidalQueens.Heat.flow_solves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToroidalQueens.Heat.flow_final' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToroidalQueens.Heat.comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToroidalQueens.Heat.Params.Valid.compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToroidalQueens.localization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToroidalQueens.Local.local_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToroidalQueens.local_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToroidalQueens.admissible_neBot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToroidalQueens.sharp_asymptotic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToroidalQueens.ratio_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToroidalQueens.asymptotic_equivalent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToroidalQueens.toroidal_n_queens' depends on axioms: [propext, Classical.choice, Quot.sound]
+'full_statement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToroidalQueens.exponential_asymptotic' depends on axioms: [propext, Classical.choice, Quot.sound]
+Kernel replay passed for 1481 declarations from 108 modules.
+Rechecked 1121 theorem declarations. Excluded 88 unsafe axiom entries.

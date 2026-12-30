@@ -1,0 +1,105 @@
+time_utc	role	event	detail_or_recipient
+00:36:57.305	user	transcript entry 1	Original problem and proposed directions, see ORIGINAL_PROMPT.txt
+00:37:01.368	lead	transcript entry 2	I’ll start by checking the current status of the problem and locating the primary papers. I’ll set up shared research notes and divide the first investigations among independent agents so we can compare approaches and check each other’s arguments.
+00:37:07.880	lead	write	graph/README.md
+00:37:14.205	lead	assignment	fourier
+00:37:20.176	lead	assignment	structure
+00:37:22.481	fourier	search query	toroidal N queens sharp asymptotic Green 97 Eberhard Manners Mrazovic solution 2026
+00:37:22.481	fourier	search query	Fourier toroidal N queens asymptotic constant complete mappings Eberhard Manners Mrazovic additive triples bijections count sharp
+00:37:24.083	fourier	search return	Includes Additive triples of bijections, or the toroidal semiqueens problem
+00:37:25.513	structure	progress	I’ll check the primary sources, then work out which linear and quadratic symmetries survive the permutation constraint and what scale of cancellation the count needs.
+00:37:25.584	lead	assignment	matching
+00:37:31.517	matching	search	Toroidal queens and matching enumeration
+00:37:38.405	lead	search query	toroidal queens permutations sharp asymptotic formula conjecture problem 97 Green 2026 toroidal n-queens number solutions
+00:37:38.405	lead	search query	2026 toroidal queens asymptotic enumeration multiplicative constant Fourier sharp toroidal n queens arxiv asymptotics estimates
+00:37:38.405	lead	search query	Eberhard Manners Mrazović bijections triples number toroidal queens problem Fourier permutations
+00:37:40.294	fourier	message call	lead
+00:37:41.775	user	transcript entry 3	When you are done, push to jamesleng100/Toroidal-N-Queens github.
+00:37:46.916	lead	transcript entry 4	I’ll push the research, proofs, experiments, and verification notes to `jamesleng100/Toroidal-N-Queens` when the work is ready. I’ll check the repository layout and access now so the final push preserves any existing work.
+00:37:52.532	fourier	search query	asymptotic toroidal queens Eberhard conjecture sharp e -3/2 n³ Fourier toroidal
+00:37:52.532	fourier	search query	torodial queens 2026 arxiv toroidal permutations orthomorphisms still open arbitrary asymptotic lower bound constant
+00:37:52.532	fourier	search query	queens permutations sharp asymptotic toroidal N queens arithmetic factor quadratic conjecture
+00:37:53.663	fourier	search return	Return from the 00:37:52 query batch
+00:38:07.533	structure	message call	lead
+00:38:24.105	fourier	search query	steepest descent phase contour permanent e^z/z² coefficient van der waerden asymptotic Latin square transversal saddle point method
+00:38:24.105	fourier	search query	asymptotic enumeration hypergraph matching saddle point permanent permutation matrices high-dimensional contour cluster expansion
+00:38:25.276	fourier	search return	Includes NIST Digital Library of Mathematical Functions §2.4, Contour Integrals
+00:38:31.742	structure	message call	lead
+00:38:40.278	lead	source lookup	Search for queens in Green’s problem list
+00:38:42.713	fourier	message call	lead
+00:38:44.026	lead	source lookup	Hexagon landing page for Pei
+00:38:48.698	lead	message call	fourier
+00:38:59.826	fourier	message call	lead
+00:39:09.715	structure	source extract	Pei, pages 18–26 requested
+00:39:13.007	matching	message call	lead
+00:39:18.349	lead	transcript entry 5	Green’s Problem 97 explicitly identifies the sharp toroidal count as open. I found no later solution in the searches so far. I also retrieved Pei’s 73-page paper from Hexagon and confirmed write access to the empty GitHub repository. I’ll continue checking recent work while developing the estimates.
+00:39:21.053	fourier	source lookup	Requested arXiv PDFs 1510.05987, 1704.02407 and 2209.02180
+00:39:42.946	fourier	source lookup	arXiv 2209.02180
+00:40:08.276	lead	source extract	Pei, lines 1381–1710 requested in the saved extraction
+00:40:19.997	lead	source extract	Pei, lines 1710–2317
+00:40:30.179	lead	source extract	Pei, lines 2318–2756
+00:40:36.143	lead	source extract	Pei, lines 2757–3470
+00:40:39.733	fourier	message call	lead
+00:40:48.555	fourier	source lookup	arXiv 2209.02180
+00:41:02.107	matching	message call	lead
+00:41:10.234	structure	message call	lead
+00:41:11.214	fourier	message call	lead
+00:41:26.014	lead	message call	structure
+00:41:27.671	matching	message call	lead
+00:41:29.818	lead	message call	fourier
+00:41:47.980	structure	not dispatched	not-dispatched/004147-structure-bessel.py
+00:41:54.404	structure	message call	lead
+00:42:07.982	lead	message call	structure
+00:42:19.214	structure	message call	lead
+00:42:23.386	structure	message call	lead
+00:42:45.755	lead	transcript entry 6	I have a candidate route to the full formula. It uses a Gaussian coefficient integral and a change of contour to isolate quadratic phases. The independent Fourier calculation predicts the same correction factor, \(e^{-3/2}\). The key checks are whether the contour controls the exponentially small scale and whether the remaining terms can be summed uniformly for composite orders.
+00:42:49.378	structure	message call	lead
+00:42:51.323	fourier	not dispatched	not-dispatched/004251-fourier_sparse.md
+00:43:24.917	lead	write	checkpoints/root-01.md and graph/root.tsv
+00:43:25.312	lead	write return	Successful exit for checkpoint and graph
+00:43:27.564	fourier	write	proofs/fourier_sparse.md, first part
+00:43:34.284	lead	message call	matching
+00:43:37.941	lead	message call	structure
+00:43:44.556	matching	not dispatched	not-dispatched/004344-matching_partial.md
+00:43:47.518	lead	read return	partials/004347-fourier_sparse.md
+00:43:48.247	matching	read return	Directory listing and checkpoints/root-01.md
+00:43:58.003	structure	not dispatched	not-dispatched/004358-structure-gradient-stability.md and 004358-structure.tsv
+00:44:01.181	structure	read return	Directory listing and checkpoints/root-01.md
+00:44:02.432	fourier	append	proofs/fourier_sparse.md
+00:44:18.191	matching	message call	lead
+00:44:25.578	fourier	append and write	proofs/fourier_sparse.md and graph/fourier.tsv
+00:44:32.486	structure	write	proofs/structure-gradient-stability.md, first part
+00:44:32.864	fourier	message call	lead
+00:44:37.065	fourier	read return	proofs/fourier_sparse.md
+00:44:44.801	fourier	message call	lead
+00:44:50.184	lead	not dispatched	not-dispatched/004450-contour.md
+00:44:58.839	lead	message call	fourier
+00:45:01.598	matching	saved draft	partials/004501-matching-part1.md
+00:45:13.890	structure	append and write	partials/004513-structure-gradient-stability.md before patch, and graph/structure.tsv
+00:45:24.782	lead	write	proofs/contour.md, first part
+00:45:46.775	matching	write	proofs/matching_partial.md, first part
+00:45:54.300	structure	message call	lead
+00:45:58.479	fourier	not dispatched	not-dispatched/004558-fourier-comparison.py
+00:46:00.423	lead	transcript entry 7	The sparse calculation now covers supports up to a fixed fraction of \(n\). It gives \(e^{-3/2}+O(1/n)\) for one localized contribution. I’m writing out the contour argument that would justify adding \(n^3\) such contributions and discarding the rest. That step is still under review.
+00:46:00.588	lead	not dispatched	not-dispatched/004600-contour-part2.md
+00:46:03.017	fourier	calculation	experiments/fourier-comparison.py
+00:46:03.575	fourier	return	experiments/fourier-comparison.out
+00:46:04.997	lead	message call	structure
+00:46:08.070	lead	message call	matching
+00:46:17.309	structure	not dispatched	Same patch as at 00:46:31
+00:46:26.358	matching	not dispatched	not-dispatched/004626-matching-part2.md
+00:46:31.245	structure	patch	proofs/structure-gradient-stability.md
+00:46:41.113	lead	append	proofs/contour.md, second part
+00:46:48.214	matching	append	proofs/matching_partial.md, second part
+00:47:09.059	fourier	write and calculation	experiments/fourier_coefficients.py
+00:47:11.470	matching	append	proofs/matching_partial.md, third part
+00:47:13.254	fourier	return	experiments/fourier_coefficients.out
+00:47:20.081	structure	calculation	experiments/structure-comparison.py
+00:47:20.497	structure	return	experiments/structure-comparison.out
+00:47:27.538	lead	append	proofs/contour.md, last part
+00:47:27.874	lead	write return	Successful exit for last part of proofs/contour.md
+00:47:32.501	lead	read return	proofs/structure-gradient-stability.md and proofs/fourier_sparse.md
+00:47:38.075	matching	append	proofs/matching_partial.md, fourth part
+00:47:38.604	matching	write return	Last matching section in this time window
+00:47:38.710	lead	read return	proofs/contour.md and graph/{fourier,root,structure}.tsv
+00:47:43.936	lead	transcript entry 8	I now have a complete candidate proof of \(T(n)=n^3(n!)^3 n^{-2n}\big(e^{-3/2}+O(1/n)\big)\) for every \((n,6)=1\). The extra factor of \(n\) beyond the ordinary Fourier arcs comes from compatible quadratic phases. The proof is in `proofs/contour.md` and its two companion notes. I’m treating it as provisional until independent adversarial reviews and computational checks are complete.
