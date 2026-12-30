@@ -13,6 +13,7 @@ example : 25 ∣ T 25 := order_dvd_count 25
 
 example : Nat.card {p : PhaseTuple 25 UnitAddCircle // Compatible p} = 15625 := by
   rw [circle_phase_count (n := 25) (by decide)]
+  norm_num
 
 example : MvPolynomial.coeff (squarefree (ZMod 1))
     (boardPolynomial ℂ (ZMod 1) ^ 1) = 1 := by
@@ -33,3 +34,6 @@ example (h : CoefficientEstimate) : RelativeAsymptotic := relative_of_coefficien
 #print axioms ToroidalQueens.normalized_ratio
 #print axioms ToroidalQueens.coefficient_iff_firstCorrection
 #print axioms ToroidalQueens.relative_of_coefficient
+#print axioms ToroidalQueens.twist_boardPolynomial
+#print axioms ToroidalQueens.squarefree_twist
+#print axioms ToroidalQueens.coeff_phaseSum
