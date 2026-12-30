@@ -84,7 +84,7 @@ theorem indicator_product (a b : G → G) :
   unfold permIndicator GoodPair
   split_ifs <;> simp_all
 
-theorem listing_sum (G : Type*) [AddCommGroup G] [Fintype G] :
+theorem listing_sum (G : Type*) [AddCommGroup G] [Fintype G] [DecidableEq G] :
     (∑ a : G → G, ∑ b : G → G,
       permIndicator a * permIndicator b * permIndicator (a + b) * permIndicator (a - b)) =
       Fintype.card (Listing G) := by
@@ -103,6 +103,6 @@ theorem symmetric_count (n : ℕ) [NeZero n] :
     n.factorial * T n =
       ∑ a : ZMod n → ZMod n, ∑ b : ZMod n → ZMod n,
         permIndicator a * permIndicator b * permIndicator (a + b) * permIndicator (a - b) := by
-  rw [listing_sum, listing_card]
+  exact (listing_card n).symm.trans (listing_sum (ZMod n)).symm
 
 end ToroidalQueens

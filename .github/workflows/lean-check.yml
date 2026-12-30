@@ -6,7 +6,7 @@ permissions:
   contents: read
 jobs:
   lean:
-    if: github.event.created && github.repository == 'jamesleng100/Toroidal-N-Queens'
+    if: github.event.before == '05622a3e0c403310553f33a9e24547634a1a4c96' && github.repository == 'jamesleng100/Toroidal-N-Queens'
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
@@ -20,8 +20,12 @@ jobs:
           curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
           export PATH="$HOME/.elan/bin:$PATH"
           lake update
-          lake exe cache get
+          echo 'MANIFEST BEGIN'
+          cat lake-manifest.json
+          echo
+          echo 'MANIFEST END'
           lake build
           echo 'import ToroidalQueens' > /tmp/Audit.lean
           echo '#print axioms ToroidalQueens.symmetric_count' >> /tmp/Audit.lean
+          echo '#print axioms ToroidalQueens.polya' >> /tmp/Audit.lean
           lake env lean /tmp/Audit.lean
