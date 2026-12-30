@@ -14,7 +14,7 @@ $$
 
 This holds uniformly for primes and admissible composites. Equivalently, the leading term is $(2\pi)^{3/2}e^{-3/2} n^{9/2}(n/e^3)^n$. The count is zero at the other orders. The proof through $2/n$ uses no computational input.
 
-**Status.** This is an AI-generated research draft. Several independent AI reviewers checked the argument, including [review A](notes/review_elementary_A.md) and [review B](notes/review_elementary_B.md) of the short proof. These checks do not constitute human peer review or machine verification in a proof assistant. The [literature review](sources/literature.md) documents the open question and the search for prior results. No worldwide priority claim is made.
+**Status.** This is an AI-generated research draft. The [Lean 4 formalization](lean/README.md) covers the exact counting identities, Pólya's criterion and the classification of compatible phases. The sharp asymptotic remains to be proved in Lean. Several independent AI reviewers checked the written argument, including [review A](notes/review_elementary_A.md) and [review B](notes/review_elementary_B.md) of the short proof. Human peer review remains outstanding. The [literature review](sources/literature.md) documents the open question and the search for prior results. No worldwide priority claim is made.
 
 ## Where the constants come from
 
@@ -41,6 +41,7 @@ The [long manuscript](paper/toroidal-queens.tex) contains an alternative contour
 
 | Material | Location |
 |---|---|
+| Lean 4 formalization and build instructions | [Lean project](lean/README.md) and [axiom audit](lean/Audit.lean) |
 | Sources, open status and the role of the Type II analogy | [Literature](sources/literature.md) and [reading notes on Pei](sources/pei.md) |
 | Fourier contributions, normalized uniformity estimates and inverse theorem | [Sparse projections](paper/sparse.tex), [cubic uniformity](paper/cube.tex), [quadratic correlations](paper/inverse.tex) |
 | Arithmetic dependence | [Connected expansion](paper/expansion.tex), [index bounds](paper/index.tex), [coefficient periods](paper/periods.tex) |
