@@ -38,7 +38,8 @@ theorem avg_nn (hs : S.Nonempty) (L : ℝ) (r s : ι → ℂ) : 0 ≤ avg S L r 
 
 theorem avg_sum (hs : S.Nonempty) (L : ℝ) (r : ι → ℂ) : ∑ s ∈ S, avg S L r s = 1 := by
   unfold avg
-  rw [← sum_div, div_self (partition_pos hs L r).ne']
+  rw [← sum_div]
+  exact div_self (partition_pos hs L r).ne'
 
 theorem partition_zero (S : Finset (ι → ℂ)) (L : ℝ) :
     partition S L 0 = (S.card:ℝ) := by
@@ -93,8 +94,8 @@ theorem J.partition_log (hs : S.Nonempty) (L : ℝ) (r d : ι → ℂ) :
     rw [sum_div, mul_sum]
     exact sum_congr rfl fun _ _ => by ring
   apply (hj.log (fun h => (partition_pos hs L (line r d h)).ne')).congr
-  · rw [line_zero]; exact h1
-  · rw [line_zero]
+  · simp only [line_zero]; exact h1
+  · simp only [line_zero]
     exact congrArg₂ (· - ·) h2 (congrArg (· ^ 2) h1)
 
 @[simp] theorem spread_zero (S : Finset (ι → ℂ)) (L : ℝ) (r : ι → ℂ) :

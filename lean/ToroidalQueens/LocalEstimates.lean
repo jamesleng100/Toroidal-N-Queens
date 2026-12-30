@@ -29,7 +29,7 @@ theorem scale_choice (hm : 0 < m) (hr : 1 ≤ r) (hn : 2 * (m : ℝ) * r^6 ≤ n
     rw [hs, ← pow_mul, le_div_iff₀ hp, mul_comm]
     exact hn
   have hq : 0 ≤ q := Real.sqrt_nonneg _
-  refine ⟨q,by nlinarith,?_⟩
+  refine ⟨q,le_of_pow_le_pow_left₀ (by decide : (2 : ℕ) ≠ 0) hq hs',?_⟩
   rw [hs, mul_div_cancel₀ _ hp.ne']
 
 theorem sample_tail (hc : n.Coprime 2) (e : Fin m ↪ ZMod n) (hm : 0 < m)
@@ -51,7 +51,7 @@ private theorem paired_error (hc : n.Coprime 2) (e : Fin m ↪ ZMod n)
     r * (∑ u : Sample m n with Paired univ u, |value e u - wick univ u|) ≤
       4 * (cap m * (n : ℝ)^m) := by
   have hr₀ : 0 ≤ r := by linarith
-  have hrm : r^0 ≤ (m : ℝ) := by rw [pow_zero]; exact_mod_cast hm
+  have hrm : r^0 ≤ (m : ℝ) := by rw [pow_zero]; exact_mod_cast (show 1 ≤ m from hm)
   have hrq : r ≤ q := by
     exact le_trans (by simpa only [pow_one] using
       (pow_le_pow_right₀ hr (show 1 ≤ 3 by decide))) hq
@@ -80,7 +80,7 @@ private theorem unpaired_error (hc : n.Coprime 2) (e : Fin m ↪ ZMod n)
     r * (∑ u : Sample m n with ¬Paired univ u, |value e u - wick univ u|) ≤
       cap m * (n : ℝ)^m := by
   have hq₁ : 1 ≤ q := (one_le_pow₀ hr).trans hq
-  have hrm : r^0 ≤ (m : ℝ) := by rw [pow_zero]; exact_mod_cast hm
+  have hrm : r^0 ≤ (m : ℝ) := by rw [pow_zero]; exact_mod_cast (show 1 ≤ m from hm)
   let A := univ.filter (fun u : Sample m n => ¬Paired univ u)
   have hA (u) (hu : u ∈ A) :
       (6*m+1)*Fintype.card (Order m) ≤ 3*(∑ p, gains u p) + 0 * ∑ p, reps u p := by
@@ -105,10 +105,10 @@ theorem sample_error (hc : n.Coprime 2) (e : Fin m ↪ ZMod n)
     r * |(∑ u : Sample m n, value e u) - pairMain m * (n : ℝ)^m| ≤
       errConst m * (n : ℝ)^m := by
   have hr₀ : 0 ≤ r := by linarith
-  have hm₁ : (1 : ℝ) ≤ m := by exact_mod_cast hm
+  have hm₁ : (1 : ℝ) ≤ m := by exact_mod_cast (show 1 ≤ m from hm)
   have hrn : r ≤ (n : ℝ) := by
-    have h : r ≤ r^6 := by simpa only [pow_one] using pow_le_pow_right₀ hr
-      (show 1 ≤ 6 by decide)
+    have h : r ≤ r^6 := by
+      simpa only [pow_one] using (pow_le_pow_right₀ hr (show 1 ≤ 6 by decide))
     nlinarith [mul_le_mul_of_nonneg_right hm₁ (show 0 ≤ r^6 by positivity)]
   obtain ⟨q,hq,hb⟩ := scale_choice hm hr hn
   have hp := paired_error hc e hm hr hq hb

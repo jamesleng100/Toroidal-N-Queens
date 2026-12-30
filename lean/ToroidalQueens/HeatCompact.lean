@@ -21,6 +21,7 @@ theorem polynomial_tail (k : ℕ) (a b C u : ℝ) (ha : 0 < a) (hu : 0 < u) :
   apply le_of_eq
   rw [mul_pow]
   field_simp
+  ring
 
 variable {I : Type} [Fintype I]
 
@@ -51,8 +52,10 @@ theorem max_score {f : Family I} {B : Barrier I} (hf : Grow f) (hb : Coercive B)
   refine ⟨p,hsub hp,?_⟩
   rintro ⟨t,y,r⟩ (ht : t ∈ Icc (0:ℝ) 1)
   by_cases h : R ≤ radius y r
-  · apply le_trans _ (hm h0)
-    apply le_trans _ (hbig _ h)
+  · change score f B (t,y,r) ≤ score f B p
+    have hm0 : score f B (1,0,0) ≤ score f B p := hm h0
+    apply le_trans _ (le_trans (hbig _ h) hm0)
+    change ‖f t y r‖ * Real.exp (-B t y r) ≤ _
     exact mul_le_mul (hk t ht y r) (Real.exp_le_exp.mpr (by linarith [hb t ht y r]))
       (Real.exp_pos _).le ((norm_nonneg _).trans (hk t ht y r))
   · apply hm

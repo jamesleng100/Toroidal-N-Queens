@@ -56,7 +56,10 @@ theorem norm_form_le (D : Design I) {r a b c : I → ℂ}
     rw [Design.form, Design.form, sum_mul]
     refine sum_congr rfl fun p _ => ?_
     simp only [Pi.smul_apply, smul_eq_mul]
-    field_simp <;> ring
+    calc
+      _ = r (D.x p) * a (D.y p) * b (D.z p) * c (D.t p) *
+          ((L:ℂ)⁻¹ * (L:ℂ))^3 := by rw [inv_mul_cancel₀ hz, one_pow, mul_one]
+      _ = _ := by ring
   rw [h, norm_mul, norm_pow, Complex.norm_of_nonneg hL.le]
   exact mul_le_mul_of_nonneg_right
     (norm_tri_le D (normalized_E hL ha) (normalized_E hL hb) (normalized_E hL hc)

@@ -66,13 +66,14 @@ theorem flow_final (n : ℕ) [NeZero n] (P : Poly n) :
   · have hev (i : Positions n) : e i = 1 := rfl
     have hdim : Fintype.card (Label (ZMod n)) = 4*n := size n
     simp only [Pi.zero_apply, hev, factor, pow_one, mul_zero, Complex.ofReal_one,
-      Complex.ofReal_natCast, mul_one, Nat.sub_self, pow_zero, zero_add, prod_const, card_univ,
+      Complex.ofReal_natCast, Nat.cast_one, mul_one, Nat.sub_self, pow_zero, zero_add, prod_const, card_univ,
       hdim, functional]
     change _ = coeff e P / _
     rw [show 4*n = 2*n + 2*n by omega, pow_add, one_div, inv_pow]
-    field_simp
+    field_simp <;> ring
   · intro m _ hne
     have he : ∃ i, m i ≠ 1 := by
+      classical
       by_contra! hall
       apply hne
       ext i

@@ -76,6 +76,7 @@ private theorem estimate_empty (m n : ℕ) [NeZero n] :
   have hw (u : Sample m n) : wick ∅ u = 1 := by
     simp [wick,hp,sign,active,pairFactor]
   simp [WickEstimate, hw, pairScale, pairMain, allowance, Sample, Fintype.card_fun]
+  positivity
 
 private theorem estimate_all (hc : n.Coprime 2) (s : Finset (Fin m)) : WickEstimate n s := by
   induction s using Finset.strongInductionOn with
@@ -93,15 +94,16 @@ private theorem estimate_all (hc : n.Coprime 2) (s : Finset (Fin m)) : WickEstim
     have hB : ((s.erase i).card : ℝ) * B ≤
         (Fintype.card (Pick n) : ℝ)^2 * (allowance m s.card * pairScale n s) := by
       rw [card_erase_of_mem hi]
-      unfold B
-      rw [← mul_assoc, ← mul_assoc]
-      refine (mul_le_mul_of_nonneg_right (allowance_step m hcard) hS).trans_eq ?_
-      unfold S
-      ring
+      calc
+        _ = ((s.card-1 : ℕ) : ℝ)*(8+12*(m : ℝ))*allowance m (s.card-2)*S := by
+          unfold B
+          ring
+        _ ≤ allowance m s.card * S := mul_le_mul_of_nonneg_right (allowance_step m hcard) hS
+        _ = _ := by unfold S; ring
     have hY : ((s.erase i).card : ℝ) * Y =
         (Fintype.card (Pick n) : ℝ)^2 * (pairMain s.card * pairScale n s) := by
       unfold Y
-      rw [card_erase_of_mem hi, ← mul_assoc, ← mul_assoc, pairMain_step hcard]
+      rw [card_erase_of_mem hi, ← pairMain_step hcard]
       unfold S
       ring
     have ht := wick_fold (s.erase i) (fun j => branch n (rest s i j) abs)

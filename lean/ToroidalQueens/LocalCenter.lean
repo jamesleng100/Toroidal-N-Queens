@@ -29,7 +29,7 @@ theorem centered_eq (d : Dir) (x : ZMod n) :
   have hn : (n : ℂ) ≠ 0 := by exact_mod_cast NeZero.ne n
   have h (y : ZMod n) :
       (atom y x : ℂ) / n = (if y = x then 1 else 0) - ((1 : ℝ) : ℂ) / (n : ℂ) := by
-    by_cases h : y = x <;> simp [atom, h, sub_div, hn]
+    by_cases h : y = x <;> simp [atom, h, sub_div, hn, neg_div]
   simp only [centered, mean, lin, h, map_sub, sum_sub_distrib]
   congr 1
   rw [sum_eq_single x]
@@ -50,7 +50,9 @@ theorem flat_eq (n : ℕ) [NeZero n] :
   have hn : (n : ℂ) ≠ 0 := by exact_mod_cast NeZero.ne n
   simp only [flat, mean_eq, prod_mul_distrib, prod_const, card_univ, Dir, Fintype.card_fin,
     ← map_pow, ← mul_assoc, ← map_mul]
-  have h : ((n : ℂ)^2)⁻¹ = (n : ℂ)^2 * (n : ℂ)⁻¹^4 := by field_simp
+  have h : ((n : ℂ)^2)⁻¹ = (n : ℂ)^2 * (n : ℂ)⁻¹^4 := by
+    field_simp
+    ring
   rw [h]
 
 def activity (u : Pick n) (d : Dir) (y : ZMod n) : ℝ :=
@@ -61,7 +63,15 @@ def piece (u : Pick n) : Poly n := ∏ d, lin d (activity u d)
 private theorem lin_activity (u : Pick n) (d : Dir) :
     lin d (activity u d) =
       if u.2 = some d then mean n d else centered d (lab d u.1) := by
-  by_cases h : u.2 = some d <;> simp [activity, h, mean, centered]
+  by_cases h : u.2 = some d
+  · rw [if_pos h, mean]
+    apply congrArg (lin d)
+    funext y
+    rw [activity, if_pos h]
+  · rw [if_neg h, centered]
+    apply congrArg (lin d)
+    funext y
+    rw [activity, if_neg h]
 
 theorem board_sub_flat (hc : n.Coprime 2) :
     boardPolynomial ℂ (ZMod n) - flat n = ∑ u : Pick n, piece u := by

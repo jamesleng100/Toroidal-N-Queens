@@ -70,7 +70,7 @@ theorem covariance (v : ι → ℂ) (i k : ι) :
     (∑ j, proj v j i * conj (proj v j k)) +
     (∑ j, comp v j i * conj (comp v j k)) = if i = k then 1 else 0 := by
   simp only [comp, Pi.sub_apply, map_sub, sub_mul, mul_sub, sum_sub_distrib, proj_sq]
-  simp [axis, proj_star]
+  simp [axis, proj_star, eq_comm (a:=k) (b:=i)]
   <;> ring
 
 theorem proj_trace (v : ι → ℂ) : ∑ j, energy (proj v j) ≤ 1 := by
@@ -106,6 +106,7 @@ private theorem dot_expand (P : ι → ι → ℂ) (x : ι → ℂ) :
   change (energy (fun j => dot (P j) x) : ℂ) = _
   rw [cast_energy]
   simp only [dot, map_sum, map_mul, starRingEnd_self_apply, sum_mul, mul_sum]
+  conv_rhs => rw [sum_comm]
   rw [sum_comm]
   apply sum_congr rfl
   intro i _

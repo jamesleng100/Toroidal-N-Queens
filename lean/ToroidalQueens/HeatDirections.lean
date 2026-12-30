@@ -66,6 +66,7 @@ theorem xw_sum (v : ι → ℂ) (ε : ℝ) (hε : 0 < ε) (i k : ι) :
   have h (x y : ℂ) : ((ε⁻¹ : ℝ):ℂ) * x * conj ((ε:ℂ)*y) = x * conj y := by
     rw [map_mul, Complex.conj_ofReal, Complex.ofReal_inv]
     field_simp
+    ring
   simp_rw [h, contract, ← mul_add, ← mul_sum, sum_add_distrib, covariance]
   split <;> norm_num
 

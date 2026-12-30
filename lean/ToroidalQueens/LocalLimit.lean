@@ -5,9 +5,30 @@ import ToroidalQueens.LocalRatios
 /-!
 # The local limit
 
-For each fixed positive degree m choose r arbitrarily large and then
-let n exceed 2mr⁶. The normalized error is at most a constant depending
-on m divided by r. For the geometric tail choose r once and for all.
+The local calculation works along all positive odd orders. The proof
+uses that any two different directions label every cell uniquely.
+
+* `local_identity` extracts the four permutation averages exactly.
+  In degree m, each row picks a cell and one of five masks. At least
+  three directions remain active, and the summand `value` is a product
+  of four centered moments. Division by the fourth power of the
+  permutation density has already taken place.
+* With q² = n/(2m), `value_bound` saves a factor q for each active
+  direction label that occurs only once. For each ordering of the rows,
+  `sum_bill` bounds the cost of repetitions, charging q² per direction
+  seen before, up to two directions, and m extra for a repeated cell.
+  Averaging over orderings in `sum_bill_lower` gives a gain on every
+  assignment except disjoint pairs. The extra charge for a repeated
+  cell supplies a geometric estimate even when there are many pairs.
+* For paired assignments, `value_paired` and `wick_estimate` give the
+  leading contribution. A pair contributes +1 for the full mask and
+  −1 for each of the four other masks, giving a signed sum of −3.
+  In particular, the contributions at even degrees sum to exp(−3/2).
+* For fixed positive m, `sample_error` bounds the error after scaling
+  by a constant depending on m divided by r whenever n ≥ 2mr⁶ and
+  r ≥ 1. For the geometric tail, `sample_tail` uses a fixed r large
+  enough to dominate the exponential growth of the coarse bounds.
+  `summed_limit` then permits a fixed small proportional cutoff.
 -/
 
 noncomputable section
@@ -32,7 +53,8 @@ theorem scaledRows_zero (N : OddOrder) : scaledRows N 0 = 1 := by
   have h (u : Sample 0 N.val) : value (rows h0) u = 1 := by
     have ha (d : Dir) : active u univ d = ∅ := by
       exact eq_empty_of_forall_not_mem fun i => Fin.elim0 i
-    simp [value, ha]
+    unfold value
+    exact prod_eq_one fun d _ => by rw [ha, moment_empty]
   rw [scaledRows, dif_pos h0]
   simp [h, Sample, Fintype.card_fun]
 
@@ -81,18 +103,18 @@ theorem term_sum {δ : ℝ} (hδ : 0 < δ) (hd : δ ≤ width) :
     Tendsto (fun N : OddOrder => ∑ m ∈ range (cut δ N + 1), term N.val m) growing
       (𝓝 (Real.exp (-(3 : ℝ)/2))) := by
   obtain ⟨R,hR⟩ := exists_nat_gt (slope^2)
-  refine summed_limit R hδ envelope_nonneg (fun N => term N.val) term_limit ?_ ?_
+  refine summed_limit R hδ envelope_nonneg (fun N k => term N.val k) term_limit ?_ ?_
   · intro N m h
     rcases Nat.eq_zero_or_pos m with rfl | hm
     · simp [term_factor, scaledRows_zero, chooseRatio]
-    have hr : (1 : ℝ)^2 ≤ m := by rw [one_pow]; exact_mod_cast hm
+    have hr : (1 : ℝ)^2 ≤ m := by rw [one_pow]; exact_mod_cast (show 1 ≤ m from hm)
     simpa only [div_one] using term_bound N hm le_rfl
       (cut_le hδ hd N h) hr (cut_small hδ hd N h)
   · intro N m h hm
     have hr : slope^2 ≤ (m : ℝ) := hR.le.trans (by exact_mod_cast hm)
     have hm' : 0 < m := by
       have h₁ := (one_le_pow₀ slope_ge).trans hr
-      exact_mod_cast (show (1 : ℝ) ≤ m from h₁)
+      exact (show 1 ≤ m by exact_mod_cast h₁)
     simpa only [envelope_div] using term_bound N hm' slope_ge
       (cut_le hδ hd N h) hr (cut_size hδ hd N h)
 

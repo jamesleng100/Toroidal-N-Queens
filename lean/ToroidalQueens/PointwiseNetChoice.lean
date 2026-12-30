@@ -23,7 +23,7 @@ private theorem scalar_step {A t s d C X U : ℝ} (hA : 0 < A) (ht : t * A ≤ 8
       ((div_le_div_of_nonneg_right hs' hA.le).trans hd) hC
     _ ≤ (A^2 * U + 2 * (A * X)) * (s / A) :=
       mul_le_mul_of_nonneg_right h (div_nonneg hs hA.le)
-    _ = (s*A) * U + 2 * (s * X) := by field_simp <;> ring
+    _ = (s*A) * U + 2 * (s * X) := by field_simp; ring
     _ ≤ _ := add_le_add (mul_le_mul_of_nonneg_right
       ((mul_le_mul_of_nonneg_right hs' hA.le).trans ht) hU) le_rfl
 
@@ -74,7 +74,8 @@ theorem choose_atom (M : I → J → ℂ) (a : I → ℂ) (r : J → ℂ)
     rw [← E_add]
     exact congrArg E (sub_add_cancel _ _).symm
   have hc : C < C * ((E a + 1)/4) := by
-    nlinarith only [hC, mul_le_mul_of_nonpos_left ha hC.le]
+    have hr : (E a + 1)/4 < 1 := by linarith only [ha]
+    simpa only [mul_one] using mul_lt_mul_of_neg_left hr hC
   have hz : C = E r + 16 * HS M - E b := rfl
   linarith only [he, hs, hc, hz, E_nn u]
 

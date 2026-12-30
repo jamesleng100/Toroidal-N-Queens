@@ -32,7 +32,7 @@ theorem cap_bound (m : ℕ) :
   unfold cap envelope
   rw [mul_pow, mul_pow, mul_div_assoc, ← he]
   exact mul_le_mul_of_nonneg_left
-    (Real.pow_div_factorial_le_exp (Nat.cast_nonneg m) m) (by unfold base; positivity)
+    (Real.pow_div_factorial_le_exp (m : ℝ) (Nat.cast_nonneg m) m) (by unfold base; positivity)
 
 variable {m n : ℕ} {r δ : ℝ}
 
@@ -79,5 +79,6 @@ theorem envelope_div : envelope/slope = 1/2 := by
   have h : envelope ≠ 0 := by unfold envelope base; positivity
   unfold slope
   field_simp
+  ring
 
 end ToroidalQueens.Local

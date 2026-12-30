@@ -37,7 +37,9 @@ theorem coarse_bound (hc : n.Coprime 6) (m : ℕ) {ε : ℝ} (hε : 0 < ε) (hε
   have hc2 : n.Coprime 2 := hc.of_dvd_right (by decide)
   let D := energy y + energy r
   have hz : energy (y+r) ≤ 2*D := by
-    simpa [arg, D, Pi.add_def] using energy_arg (ε:=1) zero_le_one le_rfl y r
+    have h : arg 1 y r = y + r := by funext i; simp [arg]
+    rw [← h]
+    exact energy_arg zero_le_one le_rfl y r
   have hw : energy (arg ε y r) ≤ 2*D := energy_arg hε.le hε' y r
   have hD : 0 ≤ D := add_nonneg (energy_nn y) (energy_nn r)
   have ht := mul_le_mul_of_nonneg_left

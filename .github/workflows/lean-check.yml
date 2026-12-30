@@ -6,7 +6,7 @@ permissions:
   contents: read
 jobs:
   lean:
-    if: github.event.before == '468971014e3123345e7fbc54e3296d2d62c6d167' && github.repository == 'jamesleng100/Toroidal-N-Queens'
+    if: github.event.before == 'bdb5277ef7f4e688029e2131be02db3083cb368a' && github.repository == 'jamesleng100/Toroidal-N-Queens'
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
@@ -107,5 +107,11 @@ jobs:
           print('SECONDARY DIAGNOSTICS FOR BLOCKED MODULES ONLY')
           with ThreadPoolExecutor(max_workers=4) as pool:
               list(pool.map(sequence,['Heat','Local','PointwiseNet','Pointwise']))
-          exit(not all(results.values()))
+          print('Checking the replay script',flush=True)
+          syntax = subprocess.run(['lean', '-j1','Replay.lean']).returncode
+          if all(results.values()) and syntax==0:
+              subprocess.run(['lean','-j1','-o',str(build.parent/'ToroidalQueens.olean'),'ToroidalQueens.lean'],check=True)
+              subprocess.run(['lean','-j1','Audit.lean'],check=True)
+              subprocess.run(['lean','--run','Replay.lean'],check=True)
+          exit(syntax or not all(results.values()))
           PY

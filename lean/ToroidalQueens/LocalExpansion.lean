@@ -51,6 +51,7 @@ private theorem padded_average (h : m ≤ n) (u : Fin m → Pick n) (d : Dir) :
   have hf : (n.factorial : ℝ) ≠ 0 := by positivity
   simp only [hp, density, moment]
   field_simp
+  ring
 
 private theorem coeff_padded (h : m ≤ n) (u : Fin m → Pick n) :
     coeff (squarefree (ZMod n)) ((∏ d, mean n d) ^ (n-m) * ∏ i, piece (u i)) =
