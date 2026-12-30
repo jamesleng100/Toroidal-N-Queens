@@ -52,7 +52,7 @@ theorem chooseRatio_limit (m : ℕ) :
       rw [Nat.cast_sub (by omega), Nat.cast_add, Nat.cast_one]
       unfold f
       field_simp
-      <;> ring
+      ring
     rw [h, div_pow, div_right_comm, chooseRatio]
     exact div_le_div_of_nonneg_right (Nat.pow_le_choose m n) (by positivity)
   · filter_upwards [eventually_ge_atTop 1] with n hn

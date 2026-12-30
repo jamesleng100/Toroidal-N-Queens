@@ -49,6 +49,7 @@ theorem dot_comp (v : ι → ℂ) (j : ι) : dot (comp v j) v = 0 := by
       rw [mul_sum]
       exact sum_congr rfl fun i _ => by unfold proj; ring
 
+omit [DecidableEq ι] in
 theorem proj_star (v : ι → ℂ) (j k : ι) : conj (proj v j k) = proj v k j := by
   simp [proj, mul_comm]
 
@@ -71,7 +72,6 @@ theorem covariance (v : ι → ℂ) (i k : ι) :
     (∑ j, comp v j i * conj (comp v j k)) = if i = k then 1 else 0 := by
   simp only [comp, Pi.sub_apply, map_sub, sub_mul, mul_sub, sum_sub_distrib, proj_sq]
   simp [axis, proj_star, eq_comm (a:=k) (b:=i)]
-  <;> ring
 
 theorem proj_trace (v : ι → ℂ) : ∑ j, energy (proj v j) ≤ 1 := by
   by_cases h : energy v = 0

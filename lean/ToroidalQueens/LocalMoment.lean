@@ -21,16 +21,19 @@ theorem atom_sum (x : ZMod n) : ∑ y, atom x y = 0 := by
 
 variable (e : I ↪ ZMod n) (s : Finset I) (f : I → ZMod n)
 
+omit [DecidableEq I] in
 @[simp] theorem moment_empty : moment e ∅ f = 1 := by
   have hn : (n.factorial : ℝ) ≠ 0 := by positivity
   simp [moment, Fintype.card_perm, ZMod.card, hn]
 
+omit [DecidableEq I] in
 theorem moment_congr {g : I → ZMod n} (h : ∀ i ∈ s, f i = g i) :
     moment e s f = moment e s g := by
   unfold moment
   congr 1
   exact sum_congr rfl fun π _ => prod_congr rfl fun i hi => by rw [h i hi]
 
+omit [DecidableEq I] in
 theorem moment_relabel (τ : Equiv.Perm (ZMod n)) :
     moment e s f = moment e s (τ ∘ f) := by
   unfold moment

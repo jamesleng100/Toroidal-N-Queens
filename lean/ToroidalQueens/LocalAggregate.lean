@@ -19,6 +19,7 @@ namespace ToroidalQueens.Local
 
 variable {m n : ℕ} [NeZero n] {q r : ℝ}
 
+omit [NeZero n] in
 theorem solos_eq (u : Sample m n) :
     solos u = ∑ d, (singles (active u univ d) (labels u d)).card := by
   simp only [solos, lone, card_filter]

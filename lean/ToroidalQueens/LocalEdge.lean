@@ -84,9 +84,10 @@ def maskSign : Mask → ℝ
 private theorem sign_product (t : Mask) :
     (∏ d, if t = some d then (1 : ℝ) else -1) = maskSign t := by
   cases t with
-  | none => simp (config := {decide := true}) only [Fin.prod_univ_four, maskSign, if_true, if_false] <;> norm_num
-  | some d => fin_cases d <;> simp (config := {decide := true}) only [Fin.prod_univ_four, maskSign, if_true, if_false] <;> norm_num
+  | none => simp (config := {decide := true}) only [Fin.prod_univ_four, maskSign, if_true, if_false]; norm_num
+  | some d => fin_cases d <;> simp (config := {decide := true}) only [Fin.prod_univ_four, maskSign, if_true, if_false]; norm_num
 
+omit [NeZero n] in
 private theorem active_rest (d : Dir) :
     active u (rest s i j) d = ((active u s d).erase i).erase j := by
   ext k

@@ -26,7 +26,7 @@ theorem coefficient_even (k : ℕ) :
     rw [Nat.mul_succ, h, ih, pow_succ, Nat.factorial_succ]
     push_cast
     field_simp
-    <;> ring
+    ring
 
 theorem coefficient_odd (k : ℕ) : coefficient (2*k+1) = 0 := by
   have h (k : ℕ) : pairMain (2*k+1) = 0 := by

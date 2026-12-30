@@ -63,20 +63,24 @@ theorem dot_act (M : I → J → ℂ) (a : I → ℂ) (v : J → ℂ) :
   simp only [act, dot, sum_mul, Complex.re_sum, Pi.smul_apply, smul_eq_mul]
   rw [sum_comm]
 
+omit [Fintype J] in
 theorem act_add (M : I → J → ℂ) (a b : I → ℂ) :
     act M (a+b) = act M a + act M b := by
   funext j
   simp only [act, Pi.add_apply, add_mul, sum_add_distrib]
 
+omit [Fintype J] in
 theorem act_scale (M : I → J → ℂ) (a : I → ℂ) (t : ℂ) :
     act M (t • a) = t • act M a := by
   funext j
   simp only [act, Pi.smul_apply, smul_eq_mul, mul_assoc, mul_sum]
 
+omit [Fintype J] in
 theorem act_zero (M : I → J → ℂ) : act M 0 = 0 := by
   funext j
   simp [act]
 
+omit [Fintype J] in
 theorem act_sum {K : Type} [Fintype K] (M : I → J → ℂ) (a : K → I → ℂ) :
     act M (∑ k, a k) = ∑ k, act M (a k) := by
   funext j

@@ -38,6 +38,7 @@ theorem Params.Valid.step (hp : p.Valid (Fintype.card ι)) (hn : p.n = n)
     exact p.spatial_exp hs t y r (mainDir v j) (restDir v j)
   · rw [he, hn, Complex.ofReal_mul, Complex.ofReal_ofNat]
 
+omit [DecidableEq ι] in
 theorem continuous_evolution (n : ℕ) (P : MvPolynomial ι ℂ) (ε : ℝ) :
     Continuous (fun x : Space ι => evolution n P ε x.1 x.2.1 x.2.2) := by
   unfold evolution flow

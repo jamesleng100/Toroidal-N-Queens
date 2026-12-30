@@ -73,6 +73,7 @@ def gain (u : Sample m n) (i : Fin m) (p : Order m) : ℕ :=
 def rep (u : Sample m n) (i : Fin m) (p : Order m) : ℕ :=
   duplicate u (past p i) (u i).1
 
+omit [NeZero n] in
 private theorem visible_pos (u : Sample m n) {i j : Fin m} {p : Order m}
     (h : hits (u i) (u j)) (hj : j ∈ past p i) :
     0 < (visible u (past p i) (u i).1).card := by

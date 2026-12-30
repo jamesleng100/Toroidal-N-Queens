@@ -12,6 +12,7 @@ namespace ToroidalQueens.Local
 variable {m n : ℕ} [NeZero n]
 variable {s : Finset (Fin m)} {i j : Fin m} {u v : Sample m n}
 
+omit [NeZero n] in
 private theorem wick_congr (h : ∀ k ∈ s, u k = v k) : wick s u = wick s v := by
   have hp : Paired s u ↔ Paired s v := by
     simp +contextual [Paired,h]

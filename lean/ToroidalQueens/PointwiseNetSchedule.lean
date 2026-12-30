@@ -57,7 +57,7 @@ private theorem approximation_le {n k α : ℝ} (hn : 0 ≤ n) (hn' : n ≤ 16*k
     _ ≤ 320 * (1056*k)^2 / k^3 := by
       exact div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_left
         (pow_le_pow_left₀ (by positivity) ht 2) (by norm_num)) (by positivity)
-    _ = 320 * 1056^2 / k := by field_simp <;> ring
+    _ = 320 * 1056^2 / k := by field_simp; ring
     _ ≤ _ := by
       rw [div_le_iff₀ hk, mul_comm (α^2)]
       exact (div_le_iff₀ (pow_pos hα 2)).mp h

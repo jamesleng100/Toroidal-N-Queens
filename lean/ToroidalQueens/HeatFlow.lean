@@ -22,6 +22,7 @@ theorem flow_solves (D : Frame I A) (n : ℕ) [NeZero n] (P : MvPolynomial I ℂ
   intro m _
   exact (D.product univ (fun i => m i) hn).scale _
 
+omit [DecidableEq I] in
 theorem flow_initial (n : ℕ) (P : MvPolynomial I ℂ) (z w : I → ℂ) :
     flow n P 0 z w = (n:ℂ)^(2*n) * (eval z P * ∏ i, w i) := by
   have hv : eval z P = ∑ m ∈ P.support, coeff m P * ∏ i, z i ^ m i := by
@@ -70,7 +71,8 @@ theorem flow_final (n : ℕ) [NeZero n] (P : Poly n) :
       hdim, functional]
     change _ = coeff e P / _
     rw [show 4*n = 2*n + 2*n by omega, pow_add, one_div, inv_pow]
-    field_simp <;> ring
+    field_simp
+    ring
   · intro m _ hne
     have he : ∃ i, m i ≠ 1 := by
       classical

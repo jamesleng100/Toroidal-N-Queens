@@ -76,7 +76,7 @@ theorem form_tri (u a b c : I → ℂ) : D.form u a b c = ∑ j, u j * D.tri a b
     _ = ∑ p, F (D.rows p) := by
       have h (p : I × I) : D.rows p = (D.x p, D.y p) := rfl
       simp only [form, F, Equiv.symm_apply_apply]
-      <;> simp only [h]
+      simp only [h]
     _ = ∑ p, F p := D.rows.bijective.sum_comp F
     _ = _ := by
       rw [Fintype.sum_prod_type]

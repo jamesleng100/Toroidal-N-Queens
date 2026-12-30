@@ -92,6 +92,7 @@ def moment (e : I ↪ ZMod n) (s : Finset I) (f : I → ZMod n) : ℝ :=
 def singles (s : Finset I) (f : I → ZMod n) : Finset I :=
   s.filter fun i => ∀ j ∈ s, i ≠ j → f i ≠ f j
 
+omit [NeZero n] in
 theorem mem_singles {s : Finset I} {f : I → ZMod n} {i : I} :
     i ∈ singles s f ↔ i ∈ s ∧ (∀ j ∈ s, i ≠ j → f i ≠ f j) := mem_filter
 

@@ -20,7 +20,8 @@ theorem cap_eq (m n : ℕ) :
   congr 1
   ring
 
-theorem scale_choice (hm : 0 < m) (hr : 1 ≤ r) (hn : 2 * (m : ℝ) * r^6 ≤ n) :
+omit [NeZero n] in
+theorem scale_choice (hm : 0 < m) (hn : 2 * (m : ℝ) * r^6 ≤ n) :
     ∃ q : ℝ, r^3 ≤ q ∧ 2*(m : ℝ)*q^2 = n := by
   have hp : 0 < 2*(m : ℝ) := by positivity
   let q := Real.sqrt ((n : ℝ)/(2*m))
@@ -35,7 +36,7 @@ theorem scale_choice (hm : 0 < m) (hr : 1 ≤ r) (hn : 2 * (m : ℝ) * r^6 ≤ n
 theorem sample_tail (hc : n.Coprime 2) (e : Fin m ↪ ZMod n) (hm : 0 < m)
     (hr : 1 ≤ r) (hrm : r^2 ≤ (m : ℝ)) (hn : 2 * (m : ℝ) * r^6 ≤ n) :
     r^m * |∑ u : Sample m n, value e u| ≤ cap m * (n : ℝ)^m := by
-  obtain ⟨q,hq,hb⟩ := scale_choice hm hr hn
+  obtain ⟨q,hq,hb⟩ := scale_choice hm hn
   have hq₁ : 1 ≤ q := (one_le_pow₀ hr).trans hq
   have hr₀ : 0 ≤ r := by linarith
   refine le_trans (mul_le_mul_of_nonneg_left (abs_sum_le_sum_abs _ _) (by positivity)) ?_
@@ -110,7 +111,7 @@ theorem sample_error (hc : n.Coprime 2) (e : Fin m ↪ ZMod n)
     have h : r ≤ r^6 := by
       simpa only [pow_one] using (pow_le_pow_right₀ hr (show 1 ≤ 6 by decide))
     nlinarith [mul_le_mul_of_nonneg_right hm₁ (show 0 ≤ r^6 by positivity)]
-  obtain ⟨q,hq,hb⟩ := scale_choice hm hr hn
+  obtain ⟨q,hq,hb⟩ := scale_choice hm hn
   have hp := paired_error hc e hm hr hq hb
   have hu := unpaired_error hc e hm hr hq hb
   have h := add_le_add hp hu

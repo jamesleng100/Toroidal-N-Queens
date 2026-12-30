@@ -44,6 +44,7 @@ theorem sample (M : I → J → ℂ) (a : I → ℂ)
     rw [smul_sub, ← mul_smul, inv_mul_cancel₀ hn', one_smul]
   rw [decode, act_scale, act_sum, he, E_scale, norm_inv, Complex.norm_natCast]
   apply (mul_le_mul_of_nonneg_left hw (sq_nonneg (m:ℝ)⁻¹)).trans_eq
-  field_simp <;> ring
+  field_simp
+  ring
 
 end ToroidalQueens.PNet

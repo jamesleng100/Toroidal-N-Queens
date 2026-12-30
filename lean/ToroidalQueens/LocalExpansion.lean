@@ -82,7 +82,7 @@ theorem term_eq (hc : n.Coprime 2) (h : m ≤ n) :
   simp only [coeff_padded h, Complex.ofReal_mul, Complex.ofReal_div, Complex.ofReal_pow,
     Complex.ofReal_natCast, Complex.ofReal_sum, ← mul_sum]
   field_simp
-  <;> ring
+  ring
 
 theorem local_identity (hc : n.Coprime 2) (h : m ≤ n) :
     functional (localPolynomial n m) / (localScale n : ℂ) =

@@ -33,6 +33,7 @@ private theorem sign_mul (x : ℝ) :
   · simp [sign, hx, abs_of_nonneg hx]
   · simp [sign, hx, abs_of_neg (lt_of_not_ge hx)]
 
+omit [Fintype J] in
 theorem two_axes (z : ℂ) (u : J → ℂ) :
     ∃ b c : Axis, z • u =
       ((|z.re| : ℝ) : ℂ) • (axis b • u) + ((|z.im| : ℝ) : ℂ) • (axis c • u) := by

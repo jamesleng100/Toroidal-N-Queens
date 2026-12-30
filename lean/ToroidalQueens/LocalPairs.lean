@@ -37,6 +37,7 @@ def pairMain : ℕ → ℝ
   | 1 => 0
   | k+2 => (-3) * (k+1 : ℝ) * pairMain k
 
+omit [NeZero n] in
 theorem paired_couples {s : Finset (Fin m)} {u : Sample m n}
     (h : Paired s u) (d : Dir) : Couples (active u s d) (labels u d) := by
   intro i hi

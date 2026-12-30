@@ -21,9 +21,11 @@ abbrev Sample (m n : ℕ) := Fin m → Pick n
 
 def hits (x y : Pick n) : Prop := ∃ d, lab d x.1 = lab d y.1
 
+omit [NeZero n] in
 theorem hits_symm {x y : Pick n} (h : hits x y) : hits y x :=
   h.imp fun _ he => he.symm
 
+omit [NeZero n] in
 theorem hits_self (x : Pick n) : hits x x := ⟨0,rfl⟩
 
 /-- Every row belongs to a pair of identical picks, and different pairs
@@ -56,6 +58,7 @@ def coin (q : ℝ) (u : Sample m n) (s : Finset (Fin m)) (x : Cell n) : ℝ :=
 def bill (q : ℝ) (u : Sample m n) (p : Order m) : ℝ :=
   ∏ i, coin q u (past p i) (u i).1
 
+omit [NeZero n] in
 theorem coin_nonneg {q : ℝ} (hq : 0 ≤ q)
     (u : Sample m n) (s : Finset (Fin m)) (x : Cell n) :
     0 ≤ coin q u s x := by unfold coin; positivity

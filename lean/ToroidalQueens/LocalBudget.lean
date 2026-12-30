@@ -16,6 +16,7 @@ namespace ToroidalQueens.Local
 
 variable {m n : ℕ} [NeZero n]
 
+omit [NeZero n] in
 private theorem coin_update (q : ℝ) (u : Sample m n) (s : Finset (Fin m))
     {i : Fin m} (hi : i ∉ s) (v : Pick n) (x : Cell n) :
     coin q (update u i v) s x = coin q u s x := by

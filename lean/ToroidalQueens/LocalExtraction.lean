@@ -25,6 +25,7 @@ def plane (d : Dir) (w : ZMod n → ZMod n → ℝ) : Poly n :=
 private def exponent (d : Dir) (v : ZMod n → ZMod n) : Label (ZMod n) →₀ ℕ :=
   ∑ i, Finsupp.single (d,v i) 1
 
+omit [NeZero n] in
 private theorem prod_monomial' {I : Type} (s : Finset I)
     (u : I → (Label (ZMod n) →₀ ℕ)) (a : I → ℂ) :
     (∏ i ∈ s, monomial (u i) (a i)) = monomial (∑ i ∈ s, u i) (∏ i ∈ s, a i) := by

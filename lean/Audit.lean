@@ -78,3 +78,4 @@ theorem full_statement :
 #print axioms ToroidalQueens.asymptotic_equivalent
 #print axioms ToroidalQueens.toroidal_n_queens
 #print axioms full_statement
+#print axioms ToroidalQueens.exponential_asymptotic

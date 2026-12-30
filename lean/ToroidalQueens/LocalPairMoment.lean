@@ -11,8 +11,8 @@ namespace ToroidalQueens.Local
 
 variable {m n : ℕ} [NeZero n] {s : Finset (Fin m)} {f : Fin m → ZMod n} {i j : Fin m}
 
-private theorem couples_erase (h : Couples s f) (hi : i ∈ s) (hj : j ∈ s)
-    (hji : j ≠ i) (he : f j = f i)
+omit [NeZero n] in
+private theorem couples_erase (h : Couples s f) (he : f j = f i)
     (hu : ∀ k ∈ s, k ≠ i → f k = f i → k = j) :
     Couples ((s.erase i).erase j) f := by
   intro k hk
@@ -25,6 +25,7 @@ private theorem couples_erase (h : Couples s f) (hi : i ∈ s) (hj : j ∈ s)
   exact ⟨l,mem_erase.mpr ⟨hlj,mem_erase.mpr ⟨hli,hl⟩⟩,hlk,hl',
     fun a ha => hl'' a (mem_erase.mp (mem_erase.mp ha).2).2⟩
 
+omit [NeZero n] in
 private theorem singleton_partner (hi : i ∈ s) (hj : j ∈ s)
     (hji : j ≠ i) (he : f j = f i)
     (hu : ∀ k ∈ s, k ≠ i → f k = f i → k = j) :
@@ -60,7 +61,7 @@ theorem couples_moment (hq : 1 ≤ q) (hm : 2 * (m : ℝ) * q^2 ≤ n)
     have ha := singleton_moment e hq hm ⟨j,hs⟩
     have hb := singleton_moment e hq hm ⟨i,ht⟩
     have hc := ih _ (Finset.ssubset_of_subset_of_ssubset (erase_subset _ _) (erase_ssubset hi))
-      (couples_erase h hi hj hji he hu)
+      (couples_erase h he hu)
     let t := (s.erase i).erase j
     have hct : t.card + 1 = (s.erase i).card :=
       card_erase_add_one (mem_erase.mpr ⟨hji,hj⟩)

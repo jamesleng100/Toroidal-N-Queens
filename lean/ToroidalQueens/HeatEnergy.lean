@@ -51,7 +51,6 @@ private theorem J.square (x d : ℂ) :
   apply H.congr
   · simp [Complex.mul_re]; ring
   · simp [Complex.mul_re, Complex.normSq_apply, ← Complex.normSq_eq_norm_sq]
-    <;> ring
 
 theorem J.energy_line (x d : ι → ℂ) :
     J (fun h => energy (line x d h)) (2 * innerR d x) (2 * energy d) := by

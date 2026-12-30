@@ -42,7 +42,7 @@ theorem J.affine_pow (x : ℂ) (m : ℕ) :
     refine ⟨c * x + 2 * m * x^(m-1), fun d => ?_⟩
     simp only [pow_succ, Nat.succ_sub_one, Nat.cast_succ]
     apply ((hc d).mul (J.affine x d)).congr
-    · cases m <;> simp [pow_succ] <;> ring
+    · cases m <;> simp [pow_succ]; ring
     · simp only [Complex.ofReal_zero, zero_mul, add_zero]
       ring
 
