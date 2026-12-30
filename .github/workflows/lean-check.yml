@@ -6,7 +6,7 @@ permissions:
   contents: read
 jobs:
   lean:
-    if: github.event.before == '6bfb67e38e5bf068f189e76f2e26fe8f6deb51c5' && github.repository == 'jamesleng100/Toroidal-N-Queens'
+    if: github.event.before == '7d6a310cad86505314accd1462ac4f42b926baf5' && github.repository == 'jamesleng100/Toroidal-N-Queens'
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
@@ -35,10 +35,10 @@ jobs:
           def check(m):
               start = time.time()
               try:
-                  proc = subprocess.run(['lean','-j1','-o',str(build/(m+'.olean')),str(src[m])],text=True,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,timeout=70)
+                  proc = subprocess.run(['lean','-j1','-o',str(build/(m+'.olean')),str(src[m])],text=True,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,timeout=65)
                   code, out = proc.returncode, proc.stdout
               except subprocess.TimeoutExpired:
-                  code, out = 1, f'ToroidalQueens/{m}.lean:1:0: error: compile time > 70s'
+                  code, out = 1, f'ToroidalQueens/{m}.lean:1:0: error: compile time > 65s'
               print('✖' if code else '✔', 'ToroidalQueens.'+m, ('%.1fs' % (time.time()-start)), flush=True)
               if code:
                   print(out[:16000],flush=True)

@@ -62,7 +62,7 @@ private theorem lin_activity (u : Pick n) (d : Dir) :
       if u.2 = some d then mean n d else centered d (lab d u.1) := by
   by_cases h : u.2 = some d <;> simp [activity, h, mean, centered]
 
-set_option maxHeartbeats 2000000 in
+set_option maxHeartbeats 500000 in
 private theorem cell_expansion (p : Cell n) :
     let Y := fun d => centered d (lab d p)
     let M := mean n
@@ -78,10 +78,10 @@ private theorem cell_expansion (p : Cell n) :
     rw [centered_eq, sub_add_cancel]
   change X ((0 : Dir),lab 0 p) * X (1,lab 1 p) * X (2,lab 2 p) * X (3,lab 3 p) = _
   rw [h, h, h, h]
-  norm_num [piece, lin_activity, Fintype.sum_option, Fin.sum_univ_four, Fin.prod_univ_four]
+  simp (config := {decide := true}) only [piece, lin_activity, Fintype.sum_option, Fin.sum_univ_four, Fin.prod_univ_four, if_true, if_false]
   ring
 
-set_option maxHeartbeats 1200000 in
+set_option maxHeartbeats 500000 in
 theorem board_sub_flat (hc : n.Coprime 2) :
     boardPolynomial ℂ (ZMod n) - flat n = ∑ u : Pick n, piece u := by
   have hS (d : Dir) : (∑ p : Cell n, centered d (lab d p)) = 0 := by

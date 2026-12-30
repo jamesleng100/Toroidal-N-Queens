@@ -48,8 +48,8 @@ theorem high_bound (w : Window δ η q) (hV : 0 ≤ V) (hγ : γ ≤ δ/128)
       _ ≤ 2 * ((4 * η^3 + 2 * γ) * V) + (1 + γ) * V :=
         add_le_add (mul_le_mul_of_nonneg_left hx (by norm_num)) ha
       _ = (2 * (4 * η^3 + 2 * γ) + (1 + γ)) * V := by ring
-      _ ≤ _ := mul_le_mul_of_nonneg_right (by linarith only
-        [mul_le_mul_of_nonneg_right hlog w.pos.le, w.cubic, w.pos, hγ]) hV
+      _ ≤ _ := mul_le_mul_of_nonneg_right
+        (by linarith only [mul_le_mul_of_nonneg_right hlog w.pos.le, w.cubic, w.pos, hγ]) hV
 
 /-- The phase count is polynomial, so half of the remaining exponential
 gain absorbs it uniformly in the order. -/
@@ -64,7 +64,7 @@ theorem absorb {b : ℝ} (hb : 0 < b) :
     exact (div_le_iff₀ (pow_pos hb _)).mp
       (hM.le.trans (by exact_mod_cast (le_trans (le_max_left M 1) hn)))
   have h : 1 + (n:ℝ)^3 ≤ Real.exp (b*n) := by
-    apply le_trans _ (Real.pow_div_factorial_le_exp (by positivity : 0 ≤ b * n) 4)
+    refine le_trans ?_ (Real.pow_div_factorial_le_exp (b*n) (by positivity) 4)
     norm_num [Nat.factorial]
     linarith only [pow_le_pow_left₀ zero_le_one h₁ 3,
       mul_le_mul_of_nonneg_right h₂ (pow_nonneg (Nat.cast_nonneg n : 0 ≤ (n:ℝ)) 3)]

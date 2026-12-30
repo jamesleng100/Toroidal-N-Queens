@@ -45,7 +45,7 @@ private theorem alphabet_le {n k c : ℝ} (hn : 1 ≤ n) (hn' : n ≤ 16*k^4)
     _ ≤ (c*k)^9 / (Nat.factorial 9:ℝ) := by
       rw [le_div_iff₀ (by positivity)]
       linarith only [mul_le_mul_of_nonneg_right he (pow_nonneg hk' 8)]
-    _ ≤ _ := Real.pow_div_factorial_le_exp (mul_nonneg hc.le hk') 9
+    _ ≤ _ := Real.pow_div_factorial_le_exp (c*k) (mul_nonneg hc.le hk') 9
 
 private theorem approximation_le {n k α : ℝ} (hn : 0 ≤ n) (hn' : n ≤ 16*k^4)
     (hk : 0 < k) (hα : 0 < α) (h : 320 * 1056^2 / α^2 ≤ k) :
@@ -62,10 +62,10 @@ private theorem approximation_le {n k α : ℝ} (hn : 0 ≤ n) (hn' : n ≤ 16*k
       rw [div_le_iff₀ hk, mul_comm]
       exact (div_le_iff₀ (pow_pos hα 2)).mp h
 
-theorem schedule {α λ' : ℝ} (hα : 0 < α) (hλ : 0 < λ') :
+theorem schedule {α rate : ℝ} (hα : 0 < α) (hλ : 0 < rate) :
     ∃ N : ℕ, ∀ n : ℕ, N ≤ n → ∃ m : ℕ, 0 < (m:ℝ) ∧ (m:ℝ) ≤ n ∧
-      320 * (66 * (n:ℝ) / m)^2 / m ≤ α^2 ∧ count n m ≤ Real.exp (λ' * n) := by
-  let c := λ'/3
+      320 * (66 * (n:ℝ) / m)^2 / m ≤ α^2 ∧ count n m ≤ Real.exp (rate * n) := by
+  let c := rate/3
   have hc : 0 < c := by unfold c; positivity
   let A := 320 * 1056^2 / α^2
   let B := 76032 * (Nat.factorial 9:ℝ) / c^9
@@ -100,7 +100,7 @@ theorem schedule {α λ' : ℝ} (hα : 0 < α) (hλ : 0 < λ') :
       _ ≤ _ := count_le hn' hm
       _ ≤ Real.exp (c*k) ^ (k^3*3) :=
         pow_le_pow_left₀ (by unfold alphabet; positivity) ha _
-      _ = Real.exp (λ' * (k:ℝ)^4) := by
+      _ = Real.exp (rate * (k:ℝ)^4) := by
         rw [← Real.exp_nat_mul]
         congr 1
         unfold c

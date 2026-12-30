@@ -21,7 +21,7 @@ private theorem obstruction_sum {I : Type} [Fintype I] {x d : I → ℝ} {B M : 
 
 theorem wick_step {I : Type} [Fintype I] (m n : ℝ) (x d : I → ℝ) (Y M : ℝ)
     (hm : 0 ≤ m) (hn : 0 ≤ n) (hM : 0 ≤ M)
-    (hD : ∀ i, 0 ≤ d i ∧ d i ≤ n^2 ∧ d i ≤ m*4*n)
+    (hD : ∀ i, 0 ≤ d i ∧ d i ≤ m*4*n)
     (hX : (∑ i, |x i|) ≤ M) (hY : |(∑ i, x i) - Y| * n ≤ M) :
     (∑ i, (n^2 - d i) * (|x i| + 4 * |-x i|)) ≤ (8+12*m)*M*n^2 ∧
     |(∑ i, (n^2 - d i) * (x i + 4 * (-x i))) - (-3)*Y*n^2| * n ≤
@@ -37,7 +37,7 @@ theorem wick_step {I : Type} [Fintype I] (m n : ℝ) (x d : I → ℝ) (Y M : �
       _ ≤ 5*n^2*M := by gcongr
       _ ≤ _ := by linarith [mul_nonneg hM (sq_nonneg n), show 0 ≤ m*M*n^2 by positivity]
   · have hδ := obstruction_sum (B := m*4*n) (d := d) (by positivity)
-      (fun i => ⟨(hD i).1,(hD i).2.2⟩) hX
+      hD hX
     have he :
         (∑ i, (n^2 - d i) * (x i + 4 * (-x i))) - (-3)*Y*n^2 =
           (-3*n^2)*((∑ i, x i)-Y) + 3*∑ i, d i*x i := by
@@ -53,8 +53,8 @@ theorem wick_step {I : Type} [Fintype I] (m n : ℝ) (x d : I → ℝ) (Y M : �
       mul_le_mul_of_nonneg_right hδ hn, mul_nonneg hM (sq_nonneg n)]
 
 theorem wick_fold {I : Type} (s : Finset I) (f g : I → ℝ) (n B Y : ℝ) (hn : 0 ≤ n)
-    (h : ∀ i ∈ s, f i ≤ B ∧ |g i - Y|*n ≤ B) :
-    (∑ i ∈ s, f i) ≤ s.card*B ∧ |(∑ i ∈ s, g i) - s.card*Y|*n ≤ s.card*B := by
+    (h : ∀ i ∈ s, f i ≤ B ∧ |g i - Y| *n ≤ B) :
+    (∑ i ∈ s, f i) ≤ s.card*B ∧ |(∑ i ∈ s, g i) - s.card*Y| *n ≤ s.card*B := by
   have hc (b : ℝ) : (s.card : ℝ)*b = ∑ _i ∈ s, b := by simp [nsmul_eq_mul]
   rw [hc, hc Y]
   constructor
@@ -64,3 +64,36 @@ theorem wick_fold {I : Type} (s : Finset I) (f g : I → ℝ) (n B Y : ℝ) (hn 
     rw [sum_mul]
     exact sum_le_sum fun i hi => (h i hi).2
 
+/-- A convenient common bound on the two induction constants. -/
+def allowance (m : ℕ) : ℕ → ℝ
+  | 0 => 1
+  | 1 => 1
+  | k+2 => ((k : ℝ)+1)*(8+12*(m : ℝ))*allowance m k
+
+theorem allowance_nonneg (m k : ℕ) : 0 ≤ allowance m k := by
+  induction k using Nat.twoStepInduction with
+  | zero => simp [allowance]
+  | one => simp [allowance]
+  | more k ih _ => rw [allowance]; positivity
+
+theorem pairMain_step {l : ℕ} (hl : 0 < l) :
+    ((l-1 : ℕ) : ℝ)*(-3)*pairMain (l-2) = pairMain l := by
+  match l with
+  | 0 => omega
+  | 1 => norm_num [pairMain]
+  | k+2 =>
+    rw [pairMain, show k+2-1 = k+1 by omega, show k+2-2 = k by omega]
+    push_cast
+    ring
+
+theorem allowance_step (m : ℕ) {l : ℕ} (hl : 0 < l) :
+    ((l-1 : ℕ) : ℝ)*(8+12*(m : ℝ))*allowance m (l-2) ≤ allowance m l := by
+  match l with
+  | 0 => omega
+  | 1 => norm_num [allowance]
+  | k+2 =>
+    rw [show k+2-1 = k+1 by omega, show k+2-2 = k by omega, allowance]
+    push_cast
+    exact le_rfl
+
+end ToroidalQueens.Local

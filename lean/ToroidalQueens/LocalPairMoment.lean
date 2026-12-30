@@ -59,7 +59,7 @@ theorem couples_moment (hq : 1 ≤ q) (hm : 2 * (m : ℝ) * q^2 ≤ n)
     obtain ⟨hs,ht⟩ := singleton_partner hi hj hji he hu
     have ha := singleton_moment e hq hm ⟨j,hs⟩
     have hb := singleton_moment e hq hm ⟨i,ht⟩
-    have hc := ih _ (ssubset_of_subset_of_ssubset (erase_subset _ _) (erase_ssubset hi))
+    have hc := ih _ (Finset.ssubset_of_subset_of_ssubset (erase_subset _ _) (erase_ssubset hi))
       (couples_erase h hi hj hji he hu)
     let t := (s.erase i).erase j
     have hct : t.card + 1 = (s.erase i).card :=
@@ -75,7 +75,7 @@ theorem couples_moment (hq : 1 ≤ q) (hm : 2 * (m : ℝ) * q^2 ≤ n)
     rw [show ∀ a b c d : ℝ, -(a+b+c) - -d = -(a+b+(c-d)) from
       fun a b c d => by ring, abs_neg]
     have hq' : 0 ≤ q := by linarith
-    have hh (a b c : ℝ) : |a+b+c|*q ≤ |a|*q + |b|*q + |c|*q := by
+    have hh (a b c : ℝ) : |a+b+c| *q ≤ |a| *q + |b| *q + |c| *q := by
       rw [← add_mul, ← add_mul]
       exact mul_le_mul_of_nonneg_right
         ((abs_add_le _ _).trans (add_le_add (abs_add_le _ _) le_rfl)) hq'
@@ -87,7 +87,7 @@ theorem couples_moment (hq : 1 ≤ q) (hm : 2 * (m : ℝ) * q^2 ≤ n)
 private theorem prod_error {I : Type} (s : Finset I) (x y : I → ℝ)
     {K : ℝ} (hK : 1 ≤ K) (hq : 1 ≤ q)
     (hx : ∀ i, |x i| ≤ K) (hy : ∀ i, |y i| = 1)
-    (hxy : ∀ i, |x i-y i|*q ≤ K) :
+    (hxy : ∀ i, |x i-y i| *q ≤ K) :
     |(∏ i ∈ s, x i) - (∏ i ∈ s, y i)| * q ≤ (s.card : ℝ)*K^s.card := by
   have hq' : 0 ≤ q := by linarith
   have hK' : 0 ≤ K := by linarith

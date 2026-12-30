@@ -63,7 +63,7 @@ private theorem duplicate_bound (hq : 1 ≤ q)
   have ha := h _ (erase_ssubset hi) hi'
   have hb := h _ (erase_ssubset hj) hj'
   have hc := h ((s.erase i).erase j)
-    (ssubset_of_subset_of_ssubset (erase_subset _ _) (erase_ssubset hi))
+    (Finset.ssubset_of_subset_of_ssubset (erase_subset _ _) (erase_ssubset hi))
     (subset_erase.mpr ⟨hi',(subset_erase.mp hj').2⟩)
   have hs := card_pos.mpr ⟨i,hi⟩
   have hpow : (4 : ℝ) ^ s.card = 4 ^ (s.card - 1) * 4 := by
@@ -94,7 +94,7 @@ theorem moment_bound (hq : 1 ≤ q) (hs : 2*(s.card : ℝ)*q^2 ≤ n) :
     rcases eq_empty_or_nonempty s with h | ⟨i,hi⟩
     · simp [h, singles]
     by_cases hu : ∀ j ∈ s, i ≠ j → f i ≠ f j
-    · have hn : (0 : ℝ) < n := by positivity
+    · have hn : (0 : ℝ) < n := by exact_mod_cast Nat.pos_of_ne_zero (NeZero.ne n)
       apply absorb_singleton hq (Nat.cast_nonneg _) hn hs (by positivity) (by positivity)
       let b := (s.erase i).image f
       calc

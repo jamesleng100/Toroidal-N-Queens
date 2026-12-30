@@ -25,7 +25,8 @@ theorem form_le (hc : n.Coprime 2) (f g h k : ZMod n → ℂ)
     ‖form f g h k‖ ≤ a*b*c*d := by
   let z (i : Label (ZMod n)) := ![f,g,h,k] i.1 i.2
   have he : B z = form f g h k := by
-    simp only [B, boardPolynomial, cellMonomial, map_sum, map_mul, eval_X] <;> rfl
+    simp only [B, boardPolynomial, cellMonomial, map_sum, map_mul, eval_X]
+    rfl
   apply (sq_le_sq₀ (norm_nonneg _) (mul_nonneg (mul_nonneg (mul_nonneg ha hb) hc') hd)).mp
   rw [← he]
   have ht : ‖B z‖^2 ≤ energy f * energy g * (energy h * energy k) := tensor_bound hc z
@@ -52,7 +53,6 @@ theorem form_block (z : Label (ZMod n) → ℂ) (v : Parameters n) :
 private theorem constant_form (hc : n.Coprime 2) (f g h k : ZMod n → ℂ) :
     form (constantPart f) (constantPart g) h k =
       ((n : ℂ)^2)⁻¹ * ((∑ x, f x) * (∑ x, g x) * (∑ x, h x) * (∑ x, k x)) := by
-  have hn : (n : ℂ) ≠ 0 := by exact_mod_cast NeZero.ne n
   calc
     _ = ∑ p : ZMod n × ZMod n,
         avg f * avg g * h (diagonals p).1 * k (diagonals p).2 := by
@@ -61,8 +61,8 @@ private theorem constant_form (hc : n.Coprime 2) (f g h k : ZMod n → ℂ) :
       (diagonals_bijective hc).sum_comp (fun p => avg f * avg g * h p.1 * k p.2)
     _ = _ := by
       rw [Fintype.sum_prod_type]
-      simp only [← mul_sum, ← sum_mul, avg]
-      field_simp <;> ring
+      simp only [← mul_sum, ← sum_mul, avg, div_eq_mul_inv, ← inv_pow]
+      ring
 
 private theorem form_vanish (f g h k : ZMod n → ℂ) :
     form (centered f) (centered g) (constantPart h) (constantPart k) = 0 ∧

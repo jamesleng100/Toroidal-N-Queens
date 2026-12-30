@@ -23,9 +23,12 @@ private theorem coin_update (q : ℝ) (u : Sample m n) (s : Finset (Fin m))
     update_of_ne (ne_of_mem_of_not_mem hj hi) _ _
   have hvis : visible (update u i v) s x = visible u s x := by
     ext d
-    simp +contextual [visible, labels, h]
+    simp only [visible,mem_filter,mem_univ,true_and,labels]
+    exact exists_congr fun j => and_congr_right fun hj => by rw [h j hj]
   have hdup : duplicate (update u i v) s x = duplicate u s x := by
-    simp +contextual [duplicate, h]
+    have he : (∃ j ∈ s, x = (update u i v j).1) ↔ ∃ j ∈ s, x = (u j).1 :=
+      exists_congr fun j => and_congr_right fun hj => by rw [h j hj]
+    simp only [duplicate,he]
   rw [coin, coin, hdup, seen, seen, hvis]
 
 private def partBill (q : ℝ) (p : Order m) (s : Finset (Fin m)) (u : Sample m n) : ℝ :=
@@ -39,7 +42,7 @@ private theorem part_update (q : ℝ) (p : Order m) (s : Finset (Fin m))
   congr 1
   refine prod_congr rfl fun j hj => ?_
   obtain ⟨hne,hj⟩ := mem_erase.mp hj
-  have hmj : i ∉ past p j := fun h => (hmax j hj).not_gt (mem_past.mp h)
+  have hmj : i ∉ past p j := fun h => (not_lt_of_ge (hmax j hj)) (mem_past.mp h)
   rw [coin_update _ _ _ hmj, update_of_ne hne]
 
 theorem pick_card_real (n : ℕ) [NeZero n] :
@@ -66,6 +69,7 @@ private theorem sum_part {q : ℝ} (hq : 1 ≤ q) (hm : (m : ℝ)*q^2 ≤ n)
     rcases eq_empty_or_nonempty s with h | h
     · simp [h, partBill]
     obtain ⟨i,hi,hmax⟩ := s.exists_max_image p h
+    have hn := Nat.pos_of_ne_zero (NeZero.ne n)
     have hpick : (0 : ℝ) < Fintype.card (Pick n) := by rw [pick_card_real]; positivity
     apply le_of_mul_le_mul_left _ hpick
     rw [← sum_update _ i]

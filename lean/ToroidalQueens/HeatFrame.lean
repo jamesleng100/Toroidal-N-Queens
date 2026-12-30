@@ -65,7 +65,7 @@ theorem wx (i j : I) :
     ∑ a, (D.μ a : ℂ) * D.w a i * D.x a j = if i = j then 2 else 0 := by
   calc
     _ = ∑ a, (D.μ a : ℂ) * D.x a j * D.w a i := sum_congr rfl fun a _ => by ring
-    _ = _ := by rw [D.xw, eq_comm (a:=j) (b:=i)]
+    _ = _ := by simp only [D.xw, eq_comm (a:=j) (b:=i)]
 
 variable {D} {s : Finset I} {n t : ℝ} {z w : I → ℂ} {f g : Family I}
 

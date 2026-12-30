@@ -38,8 +38,7 @@ theorem two_axes (z : ℂ) (u : J → ℂ) :
       ((|z.re| : ℝ) : ℂ) • (axis b • u) + ((|z.im| : ℝ) : ℂ) • (axis c • u) := by
   refine ⟨(sign z.re, true), (sign z.im, false), ?_⟩
   rw [← mul_smul, ← mul_smul, ← add_smul]
-  simp only [axis, ite_true, Bool.false_eq_true, ite_false, ← mul_assoc,
-    sign_mul, mul_one, Complex.re_add_im]
+  simp [axis, ← mul_assoc, sign_mul, Complex.re_add_im]
 
 def amp (n k : ℕ) : ℝ := 8 * (n:ℝ) / ((k:ℝ) + 1)
 
