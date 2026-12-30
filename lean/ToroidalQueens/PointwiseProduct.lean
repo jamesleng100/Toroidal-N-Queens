@@ -44,7 +44,7 @@ theorem prod_sqrt_norm_le (z : Label (ZMod n) → ℂ) :
       single_le_sum (f := fun i => ‖z i‖^2) (fun i _ => sq_nonneg _) (mem_univ _)
     have hz : ‖z (0,0)‖ = 0 := by nlinarith
     rw [prod_eq_zero (f := fun i => Real.sqrt (n:ℝ) * ‖z i‖)
-      (mem_univ (0,0)) (by rw [hz, mul_zero])]
+      (mem_univ (0,0)) (by simp only [hz, mul_zero])]
     positivity
 
 end ToroidalQueens

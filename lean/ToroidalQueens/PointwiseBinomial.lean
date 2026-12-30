@@ -50,7 +50,7 @@ theorem part_le {n : ℕ} (a x : ℂ) {s : Finset ℕ} (hs : s ⊆ range (n+1)) 
       intro j _ _
       unfold g
       positivity
-    _ = _ := by rw [← sum_mul, add_pow]; rfl
+    _ = _ := by rw [← sum_mul, add_pow]
 
 variable {n : ℕ} [NeZero n]
 

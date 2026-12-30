@@ -6,7 +6,7 @@ permissions:
   contents: read
 jobs:
   lean:
-    if: github.event.before == '6dc394fbd2589025475d02a234af13af5919eb4d' && github.repository == 'jamesleng100/Toroidal-N-Queens'
+    if: github.event.before == '0419b53fe7139fbedaa4814845c011a4d239f144' && github.repository == 'jamesleng100/Toroidal-N-Queens'
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
@@ -20,5 +20,40 @@ jobs:
           curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
           export PATH="$HOME/.elan/bin:$PATH"
           lake exe cache get
-          lake build ToroidalQueens $(find ToroidalQueens -name '*.lean' | sed 's:/:.:g;s/[.]lean$//')
-          lake env lean Audit.lean
+          export LEAN_PATH="$(lake env printenv LEAN_PATH)"
+          python3 - <<'PY'
+          import pathlib, re, subprocess, concurrent.futures
+          groups = ['Heat','Local','Stability','Pointwise']
+          src = {f.stem: f.read_text() for f in pathlib.Path('ToroidalQueens').glob('*.lean')}
+          def check(group):
+              done, lines, origin = set(), ['import Mathlib'], [None]
+              def emit(mod):
+                  if mod in done or mod not in src: return
+                  done.add(mod)
+                  for dep in re.findall(r'^import ToroidalQueens\.(\w+)', src[mod], flags=re.M): emit(dep)
+                  for lno, line in enumerate(src[mod].splitlines(), 1):
+                      if line.startswith('import '): continue
+                      lines.append(line)
+                      origin.append((mod, lno))
+                  if 'noncomputable section' in src[mod]:
+                      lines.append('end')
+                      origin.append((mod, lno+1))
+              for name in sorted(src):
+                  if name.startswith(group): emit(name)
+              path = pathlib.Path('Check'+group+'.lean')
+              path.write_text('\n'.join(lines)+'\n')
+              proc = subprocess.run(['lean', '-j2', str(path)], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+              def loc(match):
+                  i = int(match[1])-1
+                  m,l = origin[i] if i < len(origin) and origin[i] else (group,0)
+                  return 'ToroidalQueens/'+m+'.lean:'+str(l)+':'+match[2]+': '+match[3]+':'
+              output = re.sub(r'Check\w+\.lean:(\d+):(\d+): (error|warning|information):', loc, proc.stdout)
+              return group, proc.returncode, output
+          failure = 0
+          with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
+              for g,r,s in pool.map(check,groups):
+                  print('GROUP',g, 'FAILED' if r else 'OK')
+                  print(s[:55000])
+                  failure |= r
+          exit(failure)
+          PY

@@ -169,7 +169,11 @@ lemma err_choose_const {f : A → ℂ} (hf : av (fun x => ‖f x‖^2) = 1) :
     ∃ c : ℂ, ‖c‖ = 1 ∧ err f (fun _ => c) = 2 - 2 * ‖av f‖ := by
   obtain ⟨c,hc,h⟩ := Complex.exists_norm_mul_eq_self (av f)
   refine ⟨c,hc,?_⟩
-  rw [err_const hf hc, ← h, mul_comm c, mul_assoc, mul_cj hc, mul_one, Complex.ofReal_re]
+  have hm : av f * conj c = (‖av f‖ : ℂ) := by
+    calc
+      _ = c * (‖av f‖ : ℂ) * conj c := congrArg (fun z => z * conj c) h.symm
+      _ = _ := by rw [mul_comm c, mul_assoc, mul_cj hc, mul_one]
+  rw [err_const hf hc, hm, Complex.ofReal_re]
 
 lemma av_sq_lower {f : A → ℂ} (hf : av (fun x => ‖f x‖^2) = 1)
     {c : ℂ} (hc : ‖c‖ = 1) :

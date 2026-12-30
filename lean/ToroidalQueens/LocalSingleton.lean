@@ -16,12 +16,6 @@ namespace ToroidalQueens.Local
 
 variable {I : Type} [DecidableEq I] {n : ℕ} [NeZero n]
 
-def singles (s : Finset I) (f : I → ZMod n) : Finset I :=
-  s.filter fun i => ∀ j ∈ s, i ≠ j → f i ≠ f j
-
-theorem mem_singles {s : Finset I} {f : I → ZMod n} {i : I} :
-    i ∈ singles s f ↔ i ∈ s ∧ (∀ j ∈ s, i ≠ j → f i ≠ f j) := mem_filter
-
 private theorem singles_update (s : Finset I) (f : I → ZMod n) (i : I) {j : I} (hj : j ∈ s) :
     (singles s f).card ≤ (singles s (update f i (f j))).card + 2 := by
   have hs : ((singles s f).erase i).erase j ⊆ singles s (update f i (f j)) := by

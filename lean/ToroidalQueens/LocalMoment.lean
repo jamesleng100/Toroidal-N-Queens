@@ -16,14 +16,8 @@ namespace ToroidalQueens.Local
 
 variable {I : Type} [DecidableEq I] {n : ℕ} [NeZero n]
 
-def atom (x y : ZMod n) : ℝ := (if x = y then (n : ℝ) else 0) - 1
-
 theorem atom_sum (x : ZMod n) : ∑ y, atom x y = 0 := by
   simp [atom, sum_sub_distrib, ZMod.card]
-
-/-- The row embedding specifies the ordered sample. -/
-def moment (e : I ↪ ZMod n) (s : Finset I) (f : I → ZMod n) : ℝ :=
-  (∑ π : Equiv.Perm (ZMod n), ∏ i ∈ s, atom (π (e i)) (f i)) / (n.factorial : ℝ)
 
 variable (e : I ↪ ZMod n) (s : Finset I) (f : I → ZMod n)
 

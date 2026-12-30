@@ -28,6 +28,7 @@ theorem cell_card (n : ℕ) [NeZero n] : Fintype.card (Cell n) = n^2 := by
 
 theorem mask_card : Fintype.card Mask = 5 := by simp [Mask, Dir]
 
+omit [NeZero n] in
 theorem coprime_two (hc : n.Coprime 6) : n.Coprime 2 :=
   (Nat.coprime_mul_iff_right.mp (show n.Coprime (2 * 3) from hc)).1
 
@@ -71,6 +72,35 @@ theorem lab_sum₂ (hc : n.Coprime 2) {d e : Dir} (he : d ≠ e)
     {R : Type*} [CommSemiring R] (f g : ZMod n → R) :
     (∑ x : Cell n, f (lab d x) * g (lab e x)) = (∑ t, f t) * (∑ u, g u) := by
   have h := (lab_bijective hc he).sum_comp (fun p : Cell n => f p.1 * g p.2)
-  simpa [Fintype.sum_prod_type, sum_mul, mul_sum] using h
+  rw [sum_mul]
+  simpa only [Fintype.sum_prod_type, mul_sum] using h
+
+abbrev Pick (n : ℕ) := Cell n × Mask
+
+theorem pick_card (n : ℕ) [NeZero n] : Fintype.card (Pick n) = n^2 * 5 := by
+  unfold Pick
+  rw [Fintype.card_prod, cell_card, mask_card]
+
+def atom (x y : ZMod n) : ℝ := (if x = y then (n : ℝ) else 0) - 1
+
+variable {I : Type} [DecidableEq I]
+
+/-- The row embedding specifies the ordered sample. -/
+def moment (e : I ↪ ZMod n) (s : Finset I) (f : I → ZMod n) : ℝ :=
+  (∑ π : Equiv.Perm (ZMod n), ∏ i ∈ s, atom (π (e i)) (f i)) / (n.factorial : ℝ)
+
+def singles (s : Finset I) (f : I → ZMod n) : Finset I :=
+  s.filter fun i => ∀ j ∈ s, i ≠ j → f i ≠ f j
+
+theorem mem_singles {s : Finset I} {f : I → ZMod n} {i : I} :
+    i ∈ singles s f ↔ i ∈ s ∧ (∀ j ∈ s, i ≠ j → f i ≠ f j) := mem_filter
+
+def active (u : I → Pick n) (s : Finset I) (d : Dir) : Finset I :=
+  s.filter fun i => (u i).2 ≠ some d
+
+def labels (u : I → Pick n) (d : Dir) (i : I) := lab d (u i).1
+
+def value [Fintype I] (e : I ↪ ZMod n) (u : I → Pick n) : ℝ :=
+  ∏ d, moment e (active u univ d) (labels u d)
 
 end ToroidalQueens.Local
